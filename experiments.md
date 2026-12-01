@@ -31,16 +31,37 @@ ArgRewrite criteria: prompt, thesis, claim, evidence, reasoning, organization, r
 
 ## Split
 
-Planned 80/10/10 on ArgRewrite, split by writer so all three drafts of one student land in the same bucket. Roughly 69 train, 8 validation, 9 test writers. Use a fixed seed and record it here once generated.
+80/20 on ArgRewrite by writer, so all three drafts of one student land in the same bucket: 69 train writers, 17 test writers. The test set is not graded until the metadata is frozen.
 
-| Seed | Train writers | Val writers | Test writers | Manifest path |
+The training set is further divided into three random chunks of about 23 writers for the round-based flow below. There is no separate validation set; each round's held-back chunk plays that role. Use a fixed seed and record it here once generated.
+
+| Seed | Train writers | Chunk sizes | Test writers | Manifest path |
 |---|---|---|---|---|
-| not yet generated | | | | |
+| not yet generated | 69 | 23 / 23 / 23 | 17 | |
+
+First pass uses draft 1 only, since expert feedback exists only for draft 1 and a writer's three drafts are correlated. Drafts 2 and 3 are a later experiment.
+
+## Alignment flow
+
+Rounds of error analysis on the training chunks.
+
+1. Grade chunk 1 with the rubric-only baseline. Compare to human scores per criterion.
+2. Rank criteria by how often and in which direction the AI disagrees with the humans. A disagreement counts when the AI differs from the human by one or more points on the 1-4 scale. Ignore criteria where the AI-human gap is no larger than the gap between the two human raters.
+3. Write metadata targeting the top disagreements. Two forms, since ArgRewrite has a rubric but no reference answer:
+   - **Notes per criterion.** For example "Evidence: graders awarded 3 when a claim had one relevant direct quotation even if the connection was not spelled out."
+   - **Anchor examples.** A training essay excerpt at each score level for a criterion, with its human score.
+4. Grade chunk 2 with the aligned grader. If agreement improved on the targeted criteria without regressing elsewhere, keep the metadata. Refine and repeat on chunk 3.
+5. Freeze the metadata. Grade the test set once with both graders. That is the headline number.
+
+Improvements between chunks are partly the notes fitting this prompt. That is expected for course-specific alignment, but only the test-set run is reported as the result.
 
 ## Metrics
 
-- **Score agreement.** Per criterion and total: mean absolute error against human score, exact-match rate, and quadratic weighted kappa. Report against each human rater separately and against their average, since the two raters disagree with each other and that disagreement is the ceiling.
-- **Human-human baseline.** Agreement between the `c_` and `m_` raters on the same split, so AI-human agreement has a reference point. The `Kappas` sheet in `scores.xlsx` has the authors' numbers.
+- **Quadratic weighted kappa.** Headline metric. Per criterion and on the total out of 40, AI versus each human rater and versus their average. Weighted so a two-point miss costs more than a one-point miss. Report next to the human-human kappa for the same criterion as the ceiling; the `Kappas` sheet in `scores.xlsx` has the authors' numbers.
+- **Spearman rho.** Rank agreement on totals. Catches whether the AI orders essays the same way as humans. Blind to constant bias, so always pair with the signed error below. Coarse on single criteria because of ties on a 4-point scale.
+- **Mean signed error and mean absolute error.** Per criterion. Signed error gives the direction of the gap, which decides what a note should say. Absolute error is the plain size of the gap.
+- **Exact-match rate.** Per criterion. Easy to explain on demo day.
+- **Confidence intervals.** Bootstrap over writers for every test-set number. With 17 test writers the intervals will be wide; do not read differences of a few hundredths as real.
 - **Feedback quality.** Not yet defined. Options from the charter: human visual inspection on a sample, or a separate model prompted as a judge comparing AI feedback to the expert feedback.
 - **Metadata usage.** How often the aligned grader reports applying each note, and whether applied notes correlate with moving the score toward the human.
 
@@ -66,14 +87,15 @@ Newest first. One entry per run. Include the commit hash, model, dataset and spl
 ## Open questions
 
 - Which human rater, or the average, is the target the aligned grader should match?
+- Who writes the metadata in step 3 of the flow: a person reading the disagreements, the model given the disagreements and expert feedback, or the model with a person editing? Plan is to try by hand first, then automate.
 - Should draft 2 and draft 3 be graded with the draft 1 expert feedback as context, or treated as independent essays?
-- How much of the training set does the metadata generator need to see at once? All 69 writers' draft 1 feedback is about 86 short documents, which fits in one prompt.
 - Judge model for feedback quality: same model as the grader or a different one?
 
 ## Planned experiments
 
-1. **Baseline.** Rubric-only grader on the ArgRewrite test set. Establishes the gap to human scores before any alignment.
-2. **Hand-written metadata.** One person reads a sample of training-set feedback and writes 3-5 notes by hand. Checks whether the mechanism moves scores at all before automating it.
-3. **Model-written metadata.** Prompt the model with training-set essays, scores, and expert feedback to write the notes itself. Compare against experiment 2.
-4. **Validation tuning.** Iterate on the metadata using the validation set only. Do not look at test.
-5. **Final test.** One run on the test set with the frozen metadata. Report alongside the human-human baseline.
+1. **Loader and split.** Script that joins essays, scores, and expert feedback by writer, and writes the seeded 80/20 manifest with training chunks.
+2. **Round 1 baseline.** Rubric-only grader on chunk 1, draft 1. Produces the first disagreement table.
+3. **Hand-written metadata.** One person reads the chunk 1 disagreements and expert feedback and writes notes or anchors. Checked on chunk 2. Confirms the mechanism moves scores before automating it.
+4. **Model-written metadata.** The model is given the same disagreements and feedback and writes the metadata itself. Checked on chunk 2 or 3, compared against experiment 3.
+5. **Final test.** One run on the 17 test writers with frozen metadata, both graders, all metrics with bootstrap intervals, next to the human-human ceiling.
+6. **Later.** Drafts 2 and 3, and whether draft 1 feedback as context helps on them.
