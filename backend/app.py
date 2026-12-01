@@ -55,11 +55,11 @@ def compare():
     if not q: return jsonify(error='Unknown question'),404
     if not isinstance(response,str) or not response.strip() or len(response)>10000: return jsonify(error='Enter a response of 1–10,000 characters.'),400
     if not has_credentials():
-        if response.strip()!=q['examples'][0]['response']: return jsonify(error='Live grading requires ANTHROPIC_API_KEY. Load the prepared example to explore the cached demo.'),503
-        def cached(aligned):
+        if response.strip()!=q['examples'][0]['response']: return jsonify(error='Live grading requires ANTHROPIC_API_KEY. Load the prepared example to explore the offline demo.'),503
+        def offline(aligned):
             scores=[3,2] if aligned else [2,1]
             return dict(total=sum(scores),items=[dict(id=r['id'],score=s,explanation=q['metadata'][0]['note'] if aligned else 'Illustrative baseline: incomplete match to the reference wording or final answer.') for r,s in zip(q['rubric'],scores)],feedback='Credit reflects the demonstrated reasoning and course convention.' if aligned else 'Develop the explanation and check the final answer.',usedMetadata=['note-1'] if aligned else [])
-        return jsonify(mode='Cached illustration · synthetic data',basic=cached(False),aligned=cached(True))
+        return jsonify(mode='Offline demo · synthetic data',basic=offline(False),aligned=offline(True))
     def safe(aligned):
         try: return grade(q,response,aligned)
         except GradingError as e: return {'error':str(e)}

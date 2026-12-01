@@ -52,7 +52,7 @@ Newest first. One entry per run. Include the commit hash, model, dataset and spl
 
 - Commit: uncommitted at time of writing.
 - Change: `backend/app.py` now calls the Anthropic SDK with structured outputs. Dropped temperature, added refusal fallback.
-- Validation: 5 backend unit tests pass in cached mode. Request shape verified with a mock transport. No live grading call made yet.
+- Validation: 5 backend unit tests pass in offline demo mode. Request shape verified with a mock transport. No live grading call made yet.
 - Numbers: none.
 - Next: run one live comparison on the synthetic fixtures to confirm end to end.
 

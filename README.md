@@ -2,7 +2,7 @@
 
 Research prototype for aligning AI grading with a course's own history of human grading. A React frontend and a Flask backend compare two graders side by side on the same student response: a rubric-only baseline, and an aligned grader that also receives human-readable notes about how course staff applied the rubric in the past.
 
-All questions, conventions, and cached scores in `backend/questions.json` are synthetic. Cached comparisons illustrate behavior and are not measured accuracy results. No submissions are persisted. See `experiments.md` for what has been tested and what is planned.
+All questions, conventions, and offline demo scores are synthetic. Offline demo comparisons illustrate behavior and are not measured accuracy results. No submissions are persisted. See `experiments.md` for what has been tested and what is planned.
 
 ## Repository layout
 
@@ -21,9 +21,9 @@ experiments.md      experiment log and plan
 
 ## Prerequisites
 
-- Python 3.10 or newer (developed on 3.12)
+- Conda (Miniconda or Anaconda)
 - Node.js 18 or newer with npm
-- An Anthropic API key for live grading. The cached demo works without one.
+- An Anthropic API key for live grading. The offline demo works without one.
 
 ## Environment setup
 
@@ -32,8 +32,8 @@ From the repository root.
 **1. Python backend**
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
+conda create -n coursealigned python=3.12
+conda activate coursealigned
 pip install -r backend/requirements.txt
 ```
 
@@ -58,7 +58,7 @@ Two terminals, both from the repository root.
 Backend:
 
 ```sh
-source .venv/bin/activate
+conda activate coursealigned
 python backend/app.py
 ```
 
@@ -70,8 +70,8 @@ npm run dev
 
 Open http://127.0.0.1:5173. Choose a question, load the prepared example or type a response, and press "Compare graders".
 
-- **Without an API key**, only the prepared example works and the backend returns a cached, hand-written comparison labeled "Cached illustration".
-- **With an API key**, any response is sent to Anthropic twice, once per grader, and the cards show live scores, per-item explanations, feedback, and which metadata notes the aligned grader applied.
+- **Without an API key**, only the prepared example works and returns a hard-coded "Offline demo" result.
+- **With an API key**, any response is graded live by both graders.
 
 Never enter sensitive student information in this demo.
 
@@ -82,10 +82,10 @@ Never enter sensitive student information in this demo.
 
 ## Tests
 
-Backend unit tests run in cached mode and make no network calls:
+Backend unit tests run in offline demo mode and make no network calls:
 
 ```sh
-source .venv/bin/activate
+conda activate coursealigned
 python -m unittest discover -s backend
 ```
 
@@ -137,7 +137,3 @@ Essays are real student writing. Keep them out of slides, shared docs, and git.
 ### Planned
 
 The train, validation, and test split is not generated yet. The plan is 80/10/10 by writer, so all drafts from one student fall in the same bucket. The split manifest and a loader script will live under `backend/` and be documented here when added. Other candidate datasets are listed in `experiments.md`.
-
-## Notes on the grader
-
-The backend calls the Anthropic Messages API with a JSON schema so responses are always well-formed. Thinking is adaptive at `medium` effort. If the model declines a request, the API retries on Anthropic's default fallback model inside the same call; if the whole chain declines, the card shows an explanatory error. Alignment notes are authored fixtures for now; automatic optimization and held-out evaluation are future work tracked in `experiments.md`.
