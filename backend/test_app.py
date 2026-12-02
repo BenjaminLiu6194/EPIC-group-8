@@ -12,7 +12,8 @@ from unittest.mock import patch
 import app as appmod
 from app import app, validate, validate_feedback
 
-NO_KEY = {'ANTHROPIC_API_KEY': '', 'ANTHROPIC_AUTH_TOKEN': ''}
+NO_KEY = {'ANTHROPIC_API_KEY': '', 'ANTHROPIC_AUTH_TOKEN': '', 'FIREWORKS_API_KEY': ''}  # no credentials for either provider
+WITH_KEY = {'ANTHROPIC_API_KEY': 'test', 'FIREWORKS_API_KEY': 'test'}  # credentials for whichever provider .env selects
 ds = appmod.datasets
 REAL_AVAILABLE, REAL_TEXT = ds.available, ds.text  # captured before any patch
 RUBRIC = appmod.ASSIGNMENTS['essay-1']['rubric']
@@ -167,7 +168,7 @@ class CourseTests(Base):
         self.assertEqual(self.client.post('/api/assignments/essay-1/compare', json={}).status_code, 400)
         self.assertEqual(self.client.post('/api/assignments/essay-1/compare', json={'submissionId': '9'}).status_code, 404)
 
-    @patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'})
+    @patch.dict('os.environ', WITH_KEY)
     def test_grade_one_live_mocked(self):
         def fake_grade(ctx, text, md):
             return {'items': [{'id': c, 'score': 2, 'explanation': 'e'} for c in CIDS], 'feedback': 'f', 'usedMetadata': [], 'total': 20}
@@ -181,7 +182,7 @@ class CourseTests(Base):
         self.assertEqual(self.client.get('/api/course').json['assignments'][0]['graded'], 1)
         self.assertEqual(self.client.get('/api/course').json['assignments'][0]['status'], 'AI graded')
 
-    @patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'})
+    @patch.dict('os.environ', WITH_KEY)
     def test_compare_live_mocked_returns_human(self):
         def fake_grade(ctx, text, md):
             return {'items': [{'id': c, 'score': 2, 'explanation': 'e'} for c in CIDS], 'feedback': 'f', 'usedMetadata': [], 'total': 20}
@@ -312,12 +313,12 @@ class UploadTests(Base):
         r = self.client.post('/api/assignments/essay-1/calibrate', data={'file': (io.BytesIO(b'x'), 'u.zip')}, content_type='multipart/form-data')
         self.assertEqual(r.status_code, 503)
 
-    @patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'})
+    @patch.dict('os.environ', WITH_KEY)
     def test_live_endpoint_bad_zip_is_400(self):
         r = self.client.post('/api/assignments/essay-1/calibrate', data={'file': (io.BytesIO(b'x'), 'u.zip')}, content_type='multipart/form-data')
         self.assertEqual(r.status_code, 400)
 
-    @patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'})
+    @patch.dict('os.environ', WITH_KEY)
     def test_live_endpoint_end_to_end_mocked(self):
         import calibrate
         rows = self.header() + '\n' + '\n'.join(f'{i},' + ','.join(['2'] * 20) for i in range(1, 7)) + '\n'
