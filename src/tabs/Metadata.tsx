@@ -16,22 +16,23 @@ export default function Metadata({ a }: { a: Assignment }) {
       <p className="small">What the aligned grader reads in addition to the rubric. Notes are plain sentences about how course staff applied the rubric; anchors are scored excerpts from past essays.</p>
       <ErrorBox msg={error} />
       {loading && <Loading />}
-      {md && !md.notes.length && !md.anchors.length && (
+      {md && !md.notes.length && !md.anchors.length && !(md.referenceEdits || []).length && (
         <div className="notice">
           <p><b>No calibration metadata yet.</b> Run <a href={href('assignments', a.id, 'calibrate')}>Calibrate</a> to derive it from past graded work.</p>
         </div>
       )}
-      {md && (md.notes.length > 0 || md.anchors.length > 0) && (
+      {md && (md.notes.length > 0 || md.anchors.length > 0 || (md.referenceEdits || []).length > 0) && (
         <>
           <p className="small">
-            {md.notes.length} notes · {md.anchors.length} anchors{md.droppedAnchors ? ` (${md.droppedAnchors} anchors dropped: essay text not found under data/)` : ''}
+            {md.notes.length} notes · {md.anchors.length} anchors{md.referenceEdits?.length ? ` · ${md.referenceEdits.length} accepted-answer edits` : ''}{md.droppedAnchors ? ` (${md.droppedAnchors} anchors dropped: essay text not found under data/)` : ''}
             {md.generatedFrom ? ` · generated from ${JSON.stringify(md.generatedFrom)}` : md.source ? ` · from ${md.source}` : ''}
             {gradedAligned.length ? ` · usage counted over ${gradedAligned.length} aligned results` : ''}
           </p>
           {criteria.map(c => {
             const notes = md.notes.filter(n => keyOf(n) === c.id);
             const anchors = md.anchors.filter(x => keyOf(x) === c.id);
-            if (!notes.length && !anchors.length) return null;
+            const edits = (md.referenceEdits || []).filter(e => e.criterion === c.id);
+            if (!notes.length && !anchors.length && !edits.length) return null;
             return (
               <div className="block" key={c.id}>
                 <h3>{c.label}</h3>
@@ -41,6 +42,13 @@ export default function Metadata({ a }: { a: Assignment }) {
                     <p className="small">
                       {n.id}{n.round ? ` · round ${n.round}` : ''}{n.evidence ? ` · ${n.evidence}` : ''}{gradedAligned.length ? ` · applied in ${usage(n.id)} of ${gradedAligned.length}` : ''}
                     </p>
+                  </div>
+                ))}
+                {(md.referenceEdits || []).filter(e => e.criterion === c.id).map(e => (
+                  <div className="note" key={e.id}>
+                    <p className="eyebrow">ACCEPTED ANSWER{e.round ? ` · ROUND ${e.round}` : ''}</p>
+                    <div className="feedbackbox"><p>{e.text}</p></div>
+                    {e.original && <p className="small">Original reference: {e.original}</p>}
                   </div>
                 ))}
                 {anchors.map(x => (

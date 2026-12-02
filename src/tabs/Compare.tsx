@@ -63,10 +63,10 @@ function EssayCompare({ a, initialSid }: { a: Assignment; initialSid?: string })
             {rows?.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
           </select>
           <div className="editorhead">
-            <label htmlFor="essay">Essay</label>
+            <label htmlFor="essay">Submission</label>
             {edited && sid && <button className="link" onClick={() => setText(original)}>Restore original</button>}
           </div>
-          <textarea id="essay" className="tall" value={text} maxLength={20000} onChange={e => { setText(e.target.value); setResult(null); }} placeholder="Paste an essay…" />
+          <textarea id="essay" className="tall" value={text} maxLength={20000} onChange={e => { setText(e.target.value); setResult(null); }} placeholder="Paste a submission…" />
           {edited && sid && <p className="small">Edited: human scores no longer apply and are hidden.</p>}
           <button className="primary" disabled={busy || !text.trim()} onClick={run}>{busy ? 'Comparing graders…' : 'Compare graders'}</button>
         </section>

@@ -1,6 +1,6 @@
 // Typed wrappers over the Flask API. Every call returns parsed JSON or throws an Error with the server's message.
 
-export type RubricItem = { id: string; label: string; min?: number; max: number; levels?: Record<string, string> };
+export type RubricItem = { id: string; label: string; min?: number; max: number; levels?: Record<string, string>; question?: string; reference?: string };
 export type GraderResult = {
   total: number;
   items: { id: string; score: number; explanation: string }[];
@@ -39,6 +39,7 @@ export type Course = {
 export type Assignment = AssignmentSummary & {
   prompt?: string;
   promptNote?: string;
+  hidden?: boolean;
   rubricNote?: string;
   rubric?: RubricItem[];
   reference?: string[];
@@ -62,7 +63,8 @@ export type Submission = {
   result: Comparison | null;
 };
 export type Note = { id: string; criterion?: string | null; note: string; evidence?: string; round?: number };
-export type Anchor = { id: string; criterion?: string; score: number; writer: number; draft?: number; excerpt: string; comment?: string };
+export type Anchor = { id: string; criterion?: string; score: number; writer: number | string; draft?: number; excerpt: string; comment?: string };
+export type ReferenceEdit = { id: string; criterion?: string; round?: number; text: string; original?: string };
 export type MetricBlock = { signed: number; mae: number; qwk: number | null; spearman: number | null; ci95?: { signed?: number[]; mae: number[]; qwk: number[]; spearman: number[] } | null };
 export type CalibrationReport = {
   n: number;
@@ -72,7 +74,7 @@ export type CalibrationReport = {
   criteria: { id: string; signed: number; mae: number; humanHumanMae: number; excess: number }[] | null;
   source: string;
 };
-export type Metadata = { notes: Note[]; anchors: Anchor[]; generatedFrom?: Record<string, unknown> | null; droppedAnchors?: number; source?: string; log?: string[]; report?: CalibrationReport | null };
+export type Metadata = { notes: Note[]; anchors: Anchor[]; referenceEdits?: ReferenceEdit[]; generatedFrom?: Record<string, unknown> | null; droppedAnchors?: number; source?: string; log?: string[]; report?: CalibrationReport | null };
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
   const r = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...init });
