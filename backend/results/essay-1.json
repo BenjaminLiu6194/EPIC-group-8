@@ -1,0 +1,2252 @@
+{
+ "assignment": "essay-1",
+ "source": "data/runs/final-test (experiment 5, 2026-12-01)",
+ "config": {
+  "assignment": "essay-1",
+  "draft": 1,
+  "writers": [
+   3,
+   8,
+   9,
+   10,
+   20,
+   26,
+   29,
+   38,
+   44,
+   50,
+   58,
+   70,
+   71,
+   79,
+   84,
+   100,
+   101
+  ],
+  "chunks": [
+   "test"
+  ],
+  "model": "claude-opus-5-5",
+  "metadata": true,
+  "metadataPath": "backend/metadata/essay-1.json",
+  "metadataEntries": 15,
+  "both": true,
+  "date": "2026-12-01T19:03"
+ },
+ "summary": {
+  "n": 17,
+  "basic": {
+   "mae": 4.147058823529412,
+   "signed": 3.3823529411764706,
+   "qwk": 0.40880989180834615,
+   "spearman": 0.6745132158286996,
+   "ci95": {
+    "qwkVsMean": [
+     0.15211970074812975,
+     0.585288640595903
+    ],
+    "maeVsMean": [
+     3.1470588235294117,
+     5.117647058823529
+    ],
+    "spearmanVsMean": [
+     0.28368362552806814,
+     0.8653393490733716
+    ],
+    "resamples": 1000
+   }
+  },
+  "aligned": {
+   "mae": 2.7941176470588234,
+   "signed": -0.08823529411764706,
+   "qwk": 0.5202693023922076,
+   "spearman": 0.5449952131700335,
+   "ci95": {
+    "qwkVsMean": [
+     0.19954489760196037,
+     0.7020933977455717
+    ],
+    "maeVsMean": [
+     1.8823529411764706,
+     3.764705882352941
+    ],
+    "spearmanVsMean": [
+     0.08190990617615374,
+     0.8151169838142412
+    ],
+    "resamples": 1000
+   }
+  },
+  "humanHuman": {
+   "mae": 3.588235294117647,
+   "qwk": 0.5392074520882645,
+   "spearman": 0.6283969772837527
+  }
+ },
+ "results": {
+  "3": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "The essay stays focused on self-driving cars and takes a stance, but it does not meet every part of the prompt. It never draws evidence from the assigned reading, and it does not clearly address an opposing view. This fits 'responds to one but not all parts; stays focused.'"
+     },
+     {
+      "id": "thesis",
+      "score": 4,
+      "explanation": "The thesis is clear and nuanced, taking a specific stance for self-driving cars: 'though it is not perfect, the prospect of driver-less roads would mark a definitive improvement over our current conditions.'"
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "There are two distinct, clear claims, both easy to locate and aligned with the thesis: human fallibility/safety and less restrictive transportation access. Neither is tied to the assigned reading, so the essay meets 'align with either the thesis or the reading, but not both.'"
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "The safety claim rests on one unattributed statistic (33,000 fatal accidents). The access claim relies on hypothetical scenarios rather than evidence. Nothing is quoted or acknowledged from the reading, so the evidence lacks relevance and credibility."
+     },
+     {
+      "id": "reasoning",
+      "score": 4,
+      "explanation": "Both claims receive thoughtful, elaborated analysis. Examples include contrasting human lapses with machine consistency, and working through how car sharing and flexible public routes could extend mobility to children, seniors, and low-income people."
+     },
+     {
+      "id": "organization",
+      "score": 4,
+      "explanation": "The essay has an introduction, two body paragraphs that each make a distinct claim, and a conclusion, all in a logical sequence. The conclusion is brief but present."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "The essay acknowledges and partly answers objections. It concedes safety gains are 'not yet certain' and that low-income people could not afford their own self-driving car, then responds with car sharing. However, it never develops a substantive opposing viewpoint on whether these cars should be allowed, so the rebuttal is not fully elaborated."
+     },
+     {
+      "id": "precision",
+      "score": 4,
+      "explanation": "Word choice is specific and sophisticated throughout, for example 'fallibility,' 'incontrovertible,' and 'de facto restriction.'"
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear, but some are awkward or incomplete. For instance, 'If large buses or a huge fleet of public cars were to have flexible routes that could give people...' does not resolve grammatically, so 'all sentences are clear' does not quite apply."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "There are several errors that do not interfere with meaning: 'human driver tend,' 'Lift' for Lyft, inconsistent dash punctuation, the nonstandard 'transportational,' and missing commas."
+     }
+    ],
+    "feedback": "Your writing is strong. The thesis is nuanced, the vocabulary is precise, and your two claims about safety and accessibility are well developed with thoughtful reasoning. The biggest gap is evidence: the prompt asks you to support claims with the assigned article, yet you never quote or cite it. Your 33,000 statistic needs a source. Replace hypothetical scenarios with direct quotations or specific details from the reading. You should also add a dedicated paragraph that presents a real opposing argument, such as liability, hacking, job loss, or crash incidents involving autonomous vehicles, and then explain in detail why it is not convincing. Finally, proofread for agreement errors ('human driver tend'), sentence fragments, and brand names (Lyft).",
+    "usedMetadata": [],
+    "total": 33
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Takes a clear pro stance and stays focused, but the reading is never explicitly cited and opposing views appear only as brief concessions. Two of the three parts are met, which fits level 3."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The introduction states a clear stance: driver-less roads would be 'a definitive improvement' despite imperfections. It is somewhat qualified, but conventional rather than original or nuanced, so level 3."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "There are two distinct, clear claims (safety through removing human fallibility, and broader access to transportation), both aligned with the thesis. Their connection to the assigned reading is not shown, which fits level 3."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "The safety claim has one statistic (33,000 fatal accidents), but it is unattributed. The accessibility claim relies on hypothetical scenarios rather than evidence from the reading, so evidence is thin and unacknowledged (level 2)."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "Both claims get cause-and-effect explanation, including a step-by-step mechanism for car sharing and flexible routes. Some links stay speculative ('makes the prospect seem likely'), so reasoning is supported but not fully elaborated (level 3)."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "Has an introduction, two body paragraphs with distinct claims, and a conclusion in a logical order. Given strict course norms and the short, thin conclusion, the lower level was chosen."
+     },
+     {
+      "id": "rebuttal",
+      "score": 1,
+      "explanation": "Opposing views appear only as one-sentence concessions folded into the writer's own argument ('Although it is not yet certain...', 'Although it is likely that one who cannot afford...'). No opposing position is named and answered, which the norms treat as level 1."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Word choice is often specific ('fallibility', 'de facto restriction', 'chronic pain from arthritis'). Some phrasing is general or informal ('point A to point B', 'transportational'), so level 3."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear and varied. A few slips occur, such as 'human driver tend' and the garbled 'If large buses... that could give people...' sentence, plus some overlong sentences, which fits level 3."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "Slips are scattered within fluent prose: 'human driver tend', 'Lift' for Lyft, 'more safe', 'affording to own', and some missing commas. They do not interfere with meaning (level 3)."
+     }
+    ],
+    "feedback": "Your stance is clear and the two body arguments (safety and accessibility) are well developed, especially the car-sharing mechanism. To improve: cite the assigned reading directly with quotations and attribute your statistics; add a dedicated paragraph that names an opposing argument and refutes its specific reasons; and proofread for agreement errors and overlong sentences.",
+    "usedMetadata": [
+     "norms-1",
+     "rebuttal-1",
+     "prompt-2",
+     "reasoning-2",
+     "conventions-2",
+     "fluency-1",
+     "rebuttal-a1"
+    ],
+    "total": 27
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "8": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "The essay stays focused on self-driving cars and takes a stance against them. It does not meet all parts of the prompt, however. It makes almost no explicit use of evidence from the reading, and its handling of an opposing view is thin."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The thesis is stated near the beginning: \"Though I strongly advocate the research in this area, I do not strongly agree with the implementation of self-driving vehicles.\" It indicates a stance with some nuance (research yes, implementation no). The hedged wording (\"do not strongly agree\") keeps it from being fully clear and specific, so it fits level 3."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "There are multiple distinct claims that align with the thesis: unreliable infrastructure, GPS and weather limits, imperfect algorithms, user reluctance with technology, prohibitive cost, and doubtful accident reduction. They are not clearly tied to the assigned reading, and several are bundled within one paragraph, so they meet level 3 but not level 4."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "No quotations or specific details from the reading are given. Support comes mainly from personal experience (Himalayan roads) and general assertions such as \"we have seen many cases.\" Claims like cost and user reluctance have no real evidence, so fewer than half of the claims are credibly supported."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "Reasoning connects ideas to the claims, for example GPS dependence leading to failure in remote or bad-weather areas, and malfunction plus lack of manual control leading to accidents. Some links are underdeveloped, such as cost, which is asserted rather than explained. This fits level 3."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "The essay has an introduction, body, and conclusion. However, the second paragraph mixes several claims, and the third combines user reluctance with cost, so not all body paragraphs make one distinct claim. The progression is inconsistent."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "The final body paragraph acknowledges the opposing view that self-driving cars reduce accidents and argues against it with malfunction risk and reported crashes. The counterargument is not fully explained or supported, so it fits level 3."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Some word choices are specific (\"machine learning,\" \"GPS,\" \"civil infrastructure\"). Others are vague or misused, such as \"at its panache,\" \"somewhat skeptical,\" \"mundane job which we need to do compute,\" and \"major issues.\""
+     },
+     {
+      "id": "fluency",
+      "score": 2,
+      "explanation": "A noticeable number of sentences are hard to follow, for example \"growing worldwide economy can cheaper cars have helped the gap and luxury to drive a car,\" \"mundane job which we need to do compute on daily basis,\" and \"GPS are not very reliable to weather conditions.\" The overall point remains understandable."
+     },
+     {
+      "id": "conventions",
+      "score": 2,
+      "explanation": "Errors are frequent: missing articles (\"mundane task for others,\" \"on daily basis\"), \"it has been always been,\" \"self-driving vehicles is,\" \"not a very feasible idea the grand scale,\" and a missing space after a period. They rarely block meaning."
+     }
+    ],
+    "feedback": "You take a defensible, somewhat nuanced position: support research but oppose implementation now. You also offer several distinct reasons, and your personal Himalayan perspective is an original angle. To improve:\n(1) Draw directly on the assigned article. Quote or paraphrase specific facts and statistics for each claim.\n(2) Give each body paragraph a single claim with its own topic sentence. Your second and third paragraphs each combine multiple claims.\n(3) Develop your rebuttal by citing specific accident cases and explaining why they outweigh projected safety gains.\n(4) Proofread for grammar and sentence clarity, especially articles, subject-verb agreement, and garbled sentences such as the one beginning \"Most of us millennials.\"",
+    "usedMetadata": [],
+    "total": 27
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Stays on self-driving cars, takes an against-implementation stance, and gestures at the reading and an opposing view. However, a long generic preamble comes before the thesis and references to the reading are thin, so it meets level 3 rather than 4."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "'I do not strongly agree with the implementation of self-driving vehicles' signals a stance, but it is hedged and buried at the end of a preamble. It is a brief stance statement, not a clear, nuanced one."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "Distinct claims (infrastructure/GPS/weather limits, user reluctance, cost, accident risk) align with the thesis. Their link to the reading is vague, and the cost claim is tucked into another paragraph."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "There are no quotations and only general references ('tested\u2026 in the United States', 'many cases' of accidents). The user-reluctance and cost claims have no supporting evidence, so evidence is weak or missing for much of the essay."
+     },
+     {
+      "id": "reasoning",
+      "score": 2,
+      "explanation": "Only the malfunction and accident point and the GPS point carry partial explanation, and the GPS link is admitted to be 'indirect'. Cost and reluctance are bare assertions, so reasoning is thin overall."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "Has an introduction, body, and conclusion. The second paragraph meanders through a personal anecdote, and the third paragraph combines two claims, so progression is inconsistent."
+     },
+     {
+      "id": "rebuttal",
+      "score": 2,
+      "explanation": "The fourth paragraph names the opposing argument (praised accident reduction) and answers it briefly with malfunction risk. It is a named but underdeveloped response."
+     },
+     {
+      "id": "precision",
+      "score": 2,
+      "explanation": "Word choice is often general or misused ('at its panache', 'somewhat skeptical', 'somewhat financially not feasible'). Wording is mostly general."
+     },
+     {
+      "id": "fluency",
+      "score": 2,
+      "explanation": "Awkward or garbled phrasing recurs across the essay ('growing worldwide economy can cheaper cars have helped the gap', 'need to do compute', 'not very reliable to weather', 'not a very feasible idea the grand scale'). The overall point remains followable."
+     },
+     {
+      "id": "conventions",
+      "score": 2,
+      "explanation": "Missing articles, agreement errors ('self-driving vehicles is'), 'capable to operate', a missing verb ('this more like a job'), comma splices, and a missing space recur in most paragraphs. Meaning is mostly recoverable."
+     }
+    ],
+    "feedback": "You take a defensible position: research self-driving cars, but don't deploy them widely yet. Your Himalayan-roads example is a memorable, original angle. To strengthen the essay:\n\n1. State your thesis earlier and more directly, and cut the general preamble.\n2. Support each claim with specific quotations or details from the assigned article, especially for the cost and user-reluctance points.\n3. Give each claim its own paragraph, and explain step by step how the evidence supports it.\n4. Develop your rebuttal on accident reduction with concrete cases from the reading.\n5. Proofread for missing articles, subject-verb agreement, and garbled sentences.",
+    "usedMetadata": [
+     "norms-1",
+     "prompt-2",
+     "rebuttal-1",
+     "reasoning-2",
+     "fluency-1",
+     "conventions-2",
+     "conventions-a1"
+    ],
+    "total": 24
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "9": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "The essay takes a stance on self-driving cars, stays mostly on topic, and addresses an opposing view. However, it barely uses evidence from the reading, so it responds to some but not all parts of the prompt (Level 3)."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The opening sentence clearly takes a pro stance and lists its benefits. It is a straightforward list rather than a nuanced or original statement (Level 3)."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "The thesis previews four claims, but commute time and transportation for the disabled are never developed. The body paragraph blends insurance, vehicle prices, and mass transit into one chain, so the claims are not clearly located or distinct (Level 2)."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "The only concrete evidence is the DOT's $9.2 million value of a life. Most claims, such as lower premiums, cheaper vehicles, and transit savings, rest on assertion rather than evidence from the reading (Level 2)."
+     },
+     {
+      "id": "reasoning",
+      "score": 2,
+      "explanation": "There are some causal chains, such as safer roads leading to lower premiums and less transit spending leading to taxpayer savings. These are speculative leaps that are not explained, and several claims have no reasoning at all (Level 2)."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "There is an introduction, a short body, and a conclusion. The body paragraphs are not organized around the distinct claims named in the thesis, and the order of ideas jumps around (Level 2)."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "It acknowledges job losses in transit and taxi work and counters that new jobs will be created. The counter is asserted with little elaboration on why the concern is unconvincing (Level 3)."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Some word choices are specific, such as \"positive correlation,\" \"mitigating,\" and \"caveat.\" Others are general, such as \"other opportunities\" and \"profound impact on economies\" (Level 3)."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear. A few are not, including the fragment beginning \"From having to wake up earlier\" and the convoluted insurance-premium sentence (Level 3)."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "There are several errors: unnecessary commas (\"each, and every,\" \"supporters, and people\"), \"oppose of,\" a subject-verb error (\"Self-driving vehicles is\"), and fragments. These errors do not impede meaning (Level 3)."
+     }
+    ],
+    "feedback": "Your stance is clear and your thesis previews several benefits, which is a good start. To strengthen the essay:\n- Give each claim from your thesis its own body paragraph, including the two you never developed: commute time and access for disabled riders.\n- Support each claim with specific quotations or data from the article. Right now the $9.2 million figure is your only evidence.\n- Explain how the evidence proves each claim, rather than linking predictions such as lower insurance premiums, cheaper cars, and transit savings without support.\n- Expand your rebuttal by showing why new jobs would offset the losses.\n- Proofread for extra commas, for errors such as \"oppose of\" and \"vehicles is,\" and for sentence fragments.",
+    "usedMetadata": [],
+    "total": 26
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 4,
+      "explanation": "Takes a pro stance from the opening, cites the reading (the DOT's $9.2 million value of a life), and engages an opposing concern about jobs. Focus on self-driving cars is sustained throughout. Per the course norm, thin citation and a weak rebuttal are still accepted for a 4."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The opening sentence clearly states a pro stance and lists four benefits. It is a brief list-style statement rather than a nuanced or original thesis, which fits level 3."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "The thesis promises four claims: fatalities, commute time, mass-transit costs, and options for the disabled. Commute time and the disabled are never developed. The body blends safety, insurance, vehicle prices, and transit savings in one paragraph, so the claims are not clearly distinct or fully connected to the thesis."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "The only concrete evidence from the reading is the $9.2 million statistic. Most claims, including insurance premiums, falling vehicle prices, and new jobs, are asserted without supporting evidence."
+     },
+     {
+      "id": "reasoning",
+      "score": 2,
+      "explanation": "Paragraph 2 attempts a cause-and-effect chain from safer roads to lower premiums to public savings, but it makes unsupported leaps, such as savings being 'passed down' to governments. Other points rely on emphatic certainty ('will undoubtedly be created', 'will continuously plummet'). Choosing the lower level when torn, this fits level 2."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "There is an introduction, two body paragraphs, and a conclusion. However, paragraph 2 mixes several claims, and the body does not follow the sequence announced in the thesis. This is inconsistent progression, matching level 3."
+     },
+     {
+      "id": "rebuttal",
+      "score": 2,
+      "explanation": "A separate paragraph names a specific counter-concern (job losses in transit and taxi services) and answers it with new employment fields. The answer is a brief assertion rather than an elaborated refutation, so level 2."
+     },
+     {
+      "id": "precision",
+      "score": 2,
+      "explanation": "Wording is often general or imprecise, for example 'positive correlation with the daily lives', 'plentiful amount of vehicles', and 'At least one of these options directly relates to each, and every person'. Specific terms appear only occasionally, so level 2."
+     },
+     {
+      "id": "fluency",
+      "score": 2,
+      "explanation": "Awkward or ungrammatical phrasing recurs across the essay. Examples include the fragment 'From having to wake up...', 'people that oppose of', 'Self-driving vehicles is the way', the closing fragment 'Therefore, making the roads safer', and an overloaded run-on in paragraph 2. This matches the course norm for a 2."
+     },
+     {
+      "id": "conventions",
+      "score": 2,
+      "explanation": "Errors form a recurring pattern rather than isolated slips. Commas are repeatedly misplaced before 'and' ('each, and every', 'City buses, and trains', 'supporters, and people'). There are also agreement errors ('Self-driving vehicles is', 'effect that it will have'), fragments, and 'its occupants' for plural vehicles."
+     }
+    ],
+    "feedback": "You take a clear pro stance and make good use of the DOT value-of-life figure. To strengthen the essay, develop each claim from your thesis in its own paragraph; commute time and accessibility for the disabled are promised but never discussed. Support each claim with specific evidence from the reading, and explain the logical steps between cause and effect instead of asserting outcomes. Expand your rebuttal by presenting the opposing view in its strongest form and refuting it with evidence. Finally, proofread for unnecessary commas before 'and', subject-verb agreement, and sentence fragments.",
+    "usedMetadata": [
+     "norms-1",
+     "prompt-2",
+     "rebuttal-1",
+     "reasoning-2",
+     "fluency-1",
+     "conventions-2"
+    ],
+    "total": 24
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "10": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Stays focused on self-driving cars, takes a stance, and addresses opposing views. It does not meet every part of the prompt: the stance is not stated near the beginning, and evidence from the reading is thin. This matches 'responds to one but not all parts; stays focused.'"
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The stance is clear but brief: the pros are valid and the cons can be addressed, leading to 'I recommend the gradual adoption.' It emerges only in paragraph two and the conclusion rather than as a clear opening statement, so it falls short of the nuanced, well-placed thesis required for a 4."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "The essay rests mainly on one claim repeated through examples: the cons can be fixed over time. A second claim, that the pros will not change, appears only in the conclusion. Claims are present but not developed as multiple distinct points."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "Reading-based evidence is limited to a general summary of the article's pros and cons, with no direct quotations or specific details. Support comes mostly from outside analogies (early computers, military drones). The claim that the pros will not change has no evidence."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "The cost and cybersecurity rebuttals include reasoning by analogy that connects the evidence to the claim. That reasoning is not fully elaborated; for example, the drone claim is asserted rather than explained. The claim that the pros will not change is unsupported, so 3 fits better than 4."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "There is an introductory summary, a single long body paragraph, and a short conclusion. The body is not organized into paragraphs built around distinct claims, and the introduction lacks a thesis."
+     },
+     {
+      "id": "rebuttal",
+      "score": 4,
+      "explanation": "The essay directly takes on the opposing view by naming specific cons (high cost, cybersecurity). It explains why each is unconvincing, using the falling cost of computers and successfully secured military systems. This is an elaborated rebuttal."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Word choice is often specific ('cybersecurity,' 'legal ramifications,' 'infrastructure'). It is at times informal or vague ('hot topic,' 'technical hangups,' 'a few tens of years,' 'something similar')."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear. Some are awkward or hard to follow, e.g., 'several very critical pieces of infrastructure are operated and they have been largely protected' and 'Although several more examples... it is unnecessary seeing that they are quite similar.'"
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "Several errors that do not interfere with meaning: an unnecessary comma after the title, 'in depth' unhyphenated, a missing space in 'hangups,and,' and an incomplete/garbled 'Although...' sentence."
+     }
+    ],
+    "feedback": "You engage thoughtfully with the article's cons and rebut them persuasively with analogies, which is the strongest part of the essay. To improve: (1) State your thesis clearly in the first paragraph instead of saving your recommendation for the end. (2) Organize the body into separate paragraphs, each built around one distinct claim, such as safety benefits, cost will fall, and security can be managed. (3) Support each claim with specific evidence from the article, including direct quotations, not only outside analogies. (4) Develop and support your claim that the pros will remain valid. (5) Proofread for comma and spacing errors and incomplete sentences.",
+    "usedMetadata": [],
+    "total": 28
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Stays on topic, draws on the assigned article, and engages opposing views. However, a long article-summary preamble comes before any stance, and the recommendation appears only in the final sentence. Per the norms, this holds the essay at 3."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "\"I recommend the gradual adoption of self-driving vehicles\" is a brief statement with a clear pro stance. It comes at the end rather than near the beginning, and it is not developed with nuance, so it fits level 3."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "The claims are that the pros are valid and unchanging and that the cons can be addressed. They are framed mainly as responses to cons rather than as multiple distinct, clearly located claims. The pros claim is only asserted."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "The reading is cited only in general summary, with no direct quotations or specifics. The supporting examples (room-sized computers, military drones) are general knowledge, not drawn from the reading. Evidence is thin and not credibly sourced."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "The cost argument has a clear cause-and-effect chain (new technology drops in price, as computers did), and the cybersecurity point has a logical analogy. The claim that the pros will not change is a bare assertion, so the reasoning is not elaborated throughout."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "There is an introduction, a body, and a conclusion in a logical sequence. However, the introduction is mostly summary, and a single body paragraph carries both examples rather than distinct claim-based paragraphs."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "The essay names specific opposing reasons (high cost, cybersecurity) and answers each with a counter-argument and an example. This goes beyond a concession, but the responses are speculative and brief, so it falls short of a strong, elaborated rebuttal."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Wording is often specific (\"sensor and computer package,\" \"legal ramifications\"). At times it is general or informal (\"very hot topic,\" \"hangups,\" \"the whole picture\")."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear and readable. A few are awkward, such as \"Although several more examples supporting the idea... it is unnecessary seeing that...\" and \"several very critical pieces of infrastructure are operated and...\"."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "Errors are scattered slips in fluent prose rather than a recurring pattern: a stray comma after the title, \"in depth\" missing a hyphen, \"hangups,and\" missing a space, and a sentence with a missing word."
+     }
+    ],
+    "feedback": "Your essay rebuts specific disadvantages from the article, and the falling-cost analogy is persuasive. To strengthen it, state your stance in the first paragraph instead of only in the last sentence. Condense the article summary. Give each claim its own body paragraph, including a developed argument for why the benefits are lasting. Support each point with direct quotations or specific details from the reading rather than outside general examples.",
+    "usedMetadata": [
+     "norms-1",
+     "prompt-2",
+     "rebuttal-1",
+     "reasoning-2",
+     "fluency-1",
+     "conventions-2",
+     "conventions-a3-1"
+    ],
+    "total": 28
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "20": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "The essay stays focused on self-driving cars and uses the reading. It includes claims, evidence, and an opposing view. However, it never clearly says whether self-driving cars should be allowed on public roads, so it misses one part of the prompt (Level 3)."
+     },
+     {
+      "id": "thesis",
+      "score": 2,
+      "explanation": "The thesis is that without more driver education, driverless cars will not be as beneficial as some think. This is nuanced, but it is conditional and does not clearly take a stance for or against allowing the cars, so the stance is unclear (Level 2)."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "The essay makes several distinct claims tied to the reading: training is still needed, disabled, elderly, or intoxicated people may be unable to take over, over-reliance erodes manual skills, and the name 'self-driving' is misleading. They are not all clearly connected to a firm thesis, and the education point repeats across paragraphs (Level 3)."
+     },
+     {
+      "id": "evidence",
+      "score": 3,
+      "explanation": "Each claim draws on the article and also cites Teletrac, and sources are acknowledged. The evidence is paraphrased and general rather than direct quotations or detailed examples (Level 3)."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "Reasoning connects evidence to claims. For example, it argues that over-reliance means drivers need both self-driving and conventional training. The analysis is brief and not fully elaborated in several places (Level 3)."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "There is an introduction, a body, and a concluding paragraph. However, several body paragraphs are a single sentence, and the progression is uneven: the benefits paragraph sits awkwardly after the cons. Not every paragraph develops a distinct claim (Level 3)."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "The essay states the article's view that no specialized DMV licensing would be needed and counters it by noting that training is still required. The refutation is brief and not fully elaborated (Level 3)."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Some word choices are specific, such as 'legal conundrums,' 'mediator,' and 'data security.' Others are general or assertive, such as 'clearly not the case' and 'the benefits are obvious' (Level 3)."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear. The sentence 'if a potential benefit is... that people who can't normally operate cars...' is structurally incomplete and confusing (Level 3)."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "There are several errors: 'there is both major benefits,' 'disable' for 'disabled,' and 'self-driving cars is.' None of them interfere with meaning (Level 3)."
+     }
+    ],
+    "feedback": "You engage thoughtfully with the reading and offer an original angle: driver education is the missing piece. To strengthen the essay, state a clear position on whether self-driving cars should be allowed on public roads, and keep that thesis central throughout. Combine your single-sentence paragraphs into fuller body paragraphs, each built around one distinct claim. Support those claims with direct quotations from the article, and explain each piece of evidence in more depth. Develop your rebuttal more fully. Finally, proofread for subject-verb agreement, such as 'there are both' and 'self-driving cars are,' and for word forms such as 'disabled.'",
+    "usedMetadata": [],
+    "total": 29
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "The essay takes a qualified skeptical position, draws on the reading, and engages an opposing claim, so it addresses the prompt's parts. However, a long, evenhanded pros/cons preamble comes before the thesis, which fits Level 3 rather than full, sustained focus."
+     },
+     {
+      "id": "thesis",
+      "score": 2,
+      "explanation": "The thesis says driverless cars 'will not be as beneficial as some might think' without more driver education. It is nuanced, but it never clearly states whether the writer is for or against allowing the cars on public roads, so it only somewhat shows a stance. Torn between 2 and 3, the lower level was chosen."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "There are several distinct claims tied to the reading: drivers still need training, disabled or elderly users may be unable to override, over-reliance erodes skills, and the name is misleading. They connect only loosely to a clear for/against thesis, and some are hard to locate in the short, fragmented paragraphs."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "The essay cites the Auto Insurance Center article and Teletrac, but only in brief, general paraphrase with no direct quotations. The final 'misleading name' claim and the benefits paragraph have little or no supporting evidence. This places it between Levels 2 and 3, and the lower level was chosen."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "Reasoning connects evidence to claims through clear cause-and-effect chains. Over-reliance leads to lost skills, which means more education is needed, and incapacitated users cannot take manual control. Secondary points, such as the benefits paragraph and the misleading name, are thinly explained."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "There is an introduction, a body, and a closing paragraph. However, the body is broken into a one-sentence paragraph and a benefits paragraph that do not make distinct claims, so the progression is inconsistent."
+     },
+     {
+      "id": "rebuttal",
+      "score": 2,
+      "explanation": "The essay names the article's claim that no special license would be needed and answers it with the training requirement. This goes beyond a folded-in concession. However, the opposing point is a minor one rather than the opposing stance on allowing the cars, and the response is fairly brief, so it fits the lower end of the 2\u20134 range."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Word choice is often specific ('legal conundrums,' 'mediator,' 'over-ride the system'). At other times it is general ('the benefits are obvious,' 'potential benefits')."
+     },
+     {
+      "id": "fluency",
+      "score": 2,
+      "explanation": "Awkward phrasing recurs across the essay. Examples include 'there is both major benefits,' the garbled conditional 'if a potential benefit is... that people who can't...,' 'self-driving cars is a misleading name,' and 'should a system fail... or an occurrence of.' The introduction also relies on dense colon-introduced lists, which the course did not reward as fluent."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "Errors such as agreement slips ('there is both,' 'cars is') and 'disable' for 'disabled' are scattered through otherwise fluent prose. They do not interfere with meaning."
+     }
+    ],
+    "feedback": "Your essay raises a thoughtful, original angle: self-driving cars may require more driver education, not less. That idea is worth developing.\n\nTo strengthen the essay:\n- **Thesis:** State plainly, near the start, whether you support or oppose allowing self-driving cars on public roads. Cut the long pros/cons preamble that delays your position.\n- **Paragraphs:** Combine the very short paragraphs so each body paragraph makes one clear claim.\n- **Evidence:** Support each claim with direct quotations or specific details from the reading. The 'misleading name' point especially needs evidence.\n- **Rebuttal:** Address a major opposing argument, such as the safety benefits, and explain in detail why it is unconvincing.\n- **Revision:** Proofread for agreement errors ('there is both,' 'cars is') and untangle long sentences, such as the one about disabled and elderly drivers.",
+    "usedMetadata": [
+     "norms-1",
+     "fluency-1",
+     "rebuttal-1",
+     "prompt-2",
+     "reasoning-2",
+     "conventions-2",
+     "conventions-a3-1",
+     "prompt-a3"
+    ],
+    "total": 26
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "26": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "The essay takes a stance, offers claims, and addresses opposing views, staying focused throughout. It does not clearly draw evidence from the assigned reading (no citations or attributions), so not every part of the prompt is met. This fits level 3."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The thesis appears near the beginning and states a clear pro stance: \"self driving cars are the way of the future... pros... vastly outweigh the cons.\" It is fairly general rather than nuanced or original, which matches level 3."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "Several claims are present: reduced accidents from distraction, cost savings, and existing autonomous features making the step smaller. However, they are bundled into one paragraph and are hard to locate as distinct paragraph claims. Their connection to the reading is not established, so the essay fits level 2 rather than 3."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "Evidence is thin and unattributed: distraction as a 'leading cause' and an unclear '9.2 million dollars saved for accidents.' There are no quotations or acknowledged sources from the reading, and the cost evidence is confusing. This fits level 2."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "Reasoning links the evidence to the claims: a computer does not get distracted, so there are fewer accidents; fewer accidents means money is freed for infrastructure. The explanations are brief and some are hard to follow (the money claim), which fits level 3."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "The essay has an introduction, one body paragraph, a rebuttal paragraph, and a conclusion. The body is not organized around distinct claims, since all the benefits sit in one paragraph, and the conclusion is thin. This fits level 2."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "Two counterarguments are addressed: loss of driving skills and computer malfunction. Each gets a response (annual tests; testing, plus humans 'malfunction' more). The responses are asserted rather than elaborated or supported, so level 3 applies."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Some word choices are specific ('autonomous braking,' 'liability,' 'infrastructure'). Others are general or informal ('multitude of ways,' 'many other... features,' exclamation, 'way of the future'), which fits level 3."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear. A few are awkward or unclear, such as the 9.2 million dollars sentence, a run-on comma splice, and 'not actually as big as a jump.' This fits level 3."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "There are several errors: 'there would no distraction,' 'breaking' for 'braking,' 'that computers do' for 'than,' 'less accidents,' 'Self driving cars is,' comma splices, and missing hyphens. None of these block meaning, which fits level 3."
+     }
+    ],
+    "feedback": "You take a clear pro stance and address counterarguments, which is a strong start. To improve:\n- Ground each claim in the assigned article with quotations or specific details, and say where they come from.\n- Give each claim its own body paragraph: safety, cost, and existing technology.\n- Clarify the 9.2 million dollar statistic.\n- Develop your rebuttals with evidence rather than assertion.\n- Proofread for errors such as 'braking,' 'than computers do,' 'fewer accidents,' and missing words.",
+    "usedMetadata": [],
+    "total": 27
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 4,
+      "explanation": "Fits level 4: the essay takes a clear pro stance and argues it in the body. It uses a figure apparently drawn from the reading ($9.2 million), and a full paragraph engages opposing views. Focus is sustained throughout. Citation is thin, but that is acceptable for a 4."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "Fits level 3: 'self driving cars are the way of the future. The pros... vastly outweigh the cons' clearly states a stance. It is broad and generic rather than nuanced or original, so it falls short of level 4."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "Fits level 2: safety, cost savings and the small technological step are all crowded into one body paragraph. They are not distinct, easily located claims, and their connection to the reading is loose."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "Fits level 2: the only concrete evidence is an unattributed '9.2 million dollars' figure. The other claims rest on general assertions ('one of the leading causes', 'most cars have sensors') without quotations or credible sourcing."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "Fits level 3: the safety claim has a cause-and-effect chain (no distraction, fewer accidents, money saved for infrastructure). The rebuttal offers brief logical links (annual tests, product testing, human fallibility). Some points are emphatic assertions ('easily', 'not a valid concern'), so it is not level 4."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "Fits level 3: the essay has an introduction, body, rebuttal and conclusion in a logical order. However, the single argument paragraph bundles several claims, so body paragraphs do not each make a distinct claim."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "Fits level 3: a dedicated paragraph names critics' specific concerns (loss of driving skill, software malfunction) and answers each. The responses are brief and not fully elaborated, so it does not reach level 4."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Fits level 3: some word choices are specific ('autonomous breaking', 'liability', 'infrastructure'). Others are general or informal ('things like', 'many ways', 'a multitude of ways', 'every year or so')."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Fits level 3: most sentences are clear. Slips such as comma splices, 'there would no distraction' and 'as big as a jump' cluster in one paragraph rather than recurring throughout."
+     },
+     {
+      "id": "conventions",
+      "score": 2,
+      "explanation": "Fits level 2: errors appear in most paragraphs. They include the missing hyphen in 'self driving' throughout, repeated comma splices, a missing verb, 'breaking' for 'braking', 'less accidents', 'that' for 'than', and 'Self driving cars is'. They rarely obscure meaning. Following course norms, this borderline case is scored at the lower level."
+     }
+    ],
+    "feedback": "Your stance is clear and you engage critics directly, which is a real strength. To improve, give each major claim its own paragraph and support it with quotations or clearly attributed details from the article. Proofread for comma splices, missing words, and hyphenation ('self-driving').",
+    "usedMetadata": [
+     "norms-1",
+     "prompt-2",
+     "reasoning-2",
+     "rebuttal-1",
+     "fluency-1",
+     "conventions-2",
+     "reasoning-a3",
+     "conventions-a3-1"
+    ],
+    "total": 28
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "29": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Stays focused on the prompt and addresses stance, claims, and rebuttal, but evidence from the reading is thin (one reference to 'pro number 3'), so not all parts are fully met."
+     },
+     {
+      "id": "thesis",
+      "score": 4,
+      "explanation": "Clear, specific stance near the beginning: 'Self driving cars are beneficial to society because their potential benefits outweigh the solvable costs they pose.' It is nuanced by acknowledging that the costs are real but solvable."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "Claims are present: computers are not distracted, malfunctions are manageable, and the cons are solvable. They are bundled in one paragraph, are not easily located, and some, such as environment and mobility, are only listed. Connection to the reading is weak."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "Evidence is mostly personal ('I've read and heard numerous news stories') or an unsourced Maryland example. There is only one vague nod to the reading ('pro number 3'), with no quotations. Fewer than half of the claims have credible evidence from the reading."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "Some reasoning connects evidence to claims, such as 'People will continue to break the law... but a computer will not.' Other claims, like the environment, traffic, and mobility benefits, are asserted without explanation, and some solutions are hand-waved ('enough intelligent people')."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "Has an introduction and conclusion, but the body is a single long paragraph mixing several claims and the rebuttal. It is not organized around distinct claims."
+     },
+     {
+      "id": "rebuttal",
+      "score": 4,
+      "explanation": "Explains opposing views (malfunctions, inability to read human traffic signals) and elaborates on why they are unconvincing: cars already malfunction, maintenance can be mandated, and software solutions are possible."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Some specific word choices ('solvable costs', 'mobility for the elderly and disabled'), alongside general or informal phrases ('so wonderful', 'It's no secret', 'as they please')."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear. A few are awkward, e.g., 'fail to overcast a permanent reluctance for their existence' and 'Embed a software'."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "Several errors that do not interfere with meaning: 'breaks' for 'brakes', 'can not', a missing hyphen in 'self-driving', and some comma issues and run-ons."
+     }
+    ],
+    "feedback": "Your thesis is clear and thoughtfully qualified, and your rebuttal of the malfunction and traffic-signal concerns is a real strength. To improve, ground your claims in the assigned article with direct quotations or specific details and cite them, rather than relying on 'pro number 3' or news you have heard. Split the long body paragraph into separate paragraphs, each built around one distinct claim, and move the rebuttal into its own paragraph. Develop the benefits you only list, such as the environment, traffic, and mobility, with evidence and explanation. Finally, proofread for errors like 'breaks' (should be 'brakes') and 'self driving' (should be hyphenated).",
+    "usedMetadata": [],
+    "total": 29
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "The essay takes a pro stance, gestures at the reading ('pro number 3'), and engages opposing views. However, a long, evenhanded pros/cons preamble comes before the thesis, and the reading is used very thinly. That fits 3 better than full responsiveness."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The thesis 'benefits outweigh the solvable costs' states a clear pro stance. It is fairly brief and conventional rather than nuanced or original, so it matches level 3."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "The safety/distraction claim and the 'cons are solvable' claim run together in a single body paragraph. Other benefits (environment, mobility) are only listed. Claims are present but not distinct or easy to locate, which fits level 2."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "Support comes mostly from the Maryland example and anecdotal 'news stories'. There is only a vague nod to the reading ('pro number 3') and no quotations. Most claims lack relevant, acknowledged evidence from the reading."
+     },
+     {
+      "id": "reasoning",
+      "score": 2,
+      "explanation": "The distraction claim has a cause-and-effect chain, and the malfunction rebuttal makes a logical comparison. Other points are bare assertions, and the traffic-signal objection is waved off ('enough intelligent people\u2026 to figure this issue out'). Choosing the lower level when torn gives 2."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "There is an introduction and a conclusion, but the body is one long paragraph that mixes the claim, the rebuttal, and a list of benefits. It is not organized around distinct claims."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "The essay explicitly names opposing arguments (malfunctions, inability to read human traffic signals) and answers their specific reasons. Some answers are elaborated, but others are dismissive, so it falls short of a strong rebuttal."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Word choice is specific at times (texting laws, routine check-ups, software updates). Elsewhere it is general or informal ('so wonderful', 'countless benefits', 'It's no secret')."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences read clearly. There are a few awkward slips ('fail to overcast a permanent reluctance') and a comma splice, which fits level 3."
+     },
+     {
+      "id": "conventions",
+      "score": 2,
+      "explanation": "Errors form recurring patterns rather than isolated slips. 'Self driving' lacks a hyphen throughout, introductory and compound clauses repeatedly lack commas, there is a comma splice, and 'breaks' is used for 'brakes'. Meaning stays clear."
+     }
+    ],
+    "feedback": "Your stance is clear, and you deserve credit for explicitly naming and answering opposing arguments such as malfunctions and traffic signals. To strengthen the essay:\n- Shorten the evenhanded introduction so your thesis comes sooner.\n- Split the long body paragraph into separate paragraphs, each with its own distinct claim.\n- Support each claim with specific quotations from the assigned article rather than anecdotes.\n- Replace dismissals like 'intelligent people will figure it out' with real reasoning.\n- Proofread for hyphenation ('self-driving'), commas after introductory clauses, and homophones (brakes/breaks).",
+    "usedMetadata": [
+     "norms-1",
+     "fluency-1",
+     "rebuttal-1",
+     "prompt-2",
+     "reasoning-2",
+     "conventions-2",
+     "reasoning-a1-1",
+     "reasoning-a3"
+    ],
+    "total": 25
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "38": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Stays focused and addresses stance, thesis, claims, reasoning, and an opposing view. However, evidence from the assigned reading is nearly absent: only one Guardian reference. This fits 'responds to one but not all parts.'"
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The intro clearly sides against self-driving cars because 'more weaknesses and things that can go wrong with a computer than with a human.' The stance is clear but fairly general rather than nuanced or original, so it fits level 3."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "Three distinct, easily located claims: current car software errs, the systems are vulnerable to hackers, and computers cannot anticipate other drivers. They align with the thesis, but only the hacking claim connects to the reading, so it fits level 3."
+     },
+     {
+      "id": "evidence",
+      "score": 3,
+      "explanation": "Each claim has relevant support: a detailed personal anecdote, a brief Guardian attribution, and concrete observational examples. Little of it comes from the reading through quotation or detail, so it falls short of level 4."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "The reasoning connects evidence to claims, with strong elaboration in the anticipation paragraph and the platooning analogy. The jump from a driver-assist glitch to full self-driving is not fully explained, and the conclusion's logic is muddled, so it fits level 3."
+     },
+     {
+      "id": "organization",
+      "score": 4,
+      "explanation": "There is a clear introduction, three body paragraphs each making a distinct claim in a logical sequence, and a conclusion. The conclusion is brief but present, which meets level 4."
+     },
+     {
+      "id": "rebuttal",
+      "score": 4,
+      "explanation": "The fourth paragraph presents the proponents' view that computers are more aware and concedes their sensor abilities. It then explains in detail why they fall short at anticipating human drivers, which meets level 4."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Word choice is often specific (platooning, duct-taped bumper, untied branches). It is at times informal or general ('think they're great,' 'I've got a little story,' 'Sure'), so it fits level 3."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear. Some are awkward ('computers who've been trained to act like they can drive better'), and the final sentence is confusing, apparently saying the opposite of what was intended. This fits level 3."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "There are several errors: 'mislead' for 'misled,' 'who've' used for computers, faulty parallelism in 'provide more security risks,' and an apparently missing 'not' in the conclusion. These mostly do not obscure meaning, so it fits level 3."
+     }
+    ],
+    "feedback": "You take a clear stance and organize your essay well, with three distinct claims. Your rebuttal is strong: you concede what sensors can do, then explain why anticipating human drivers is still a weakness. Your personal examples are vivid. To improve, ground your claims in the assigned article using direct quotations and specific details, since the prompt asks for evidence from the reading. Explain more carefully how a driver-assist glitch predicts problems with fully autonomous cars. Develop your conclusion further and proofread it: 'computers are endowed with the ability to be truly conscious' likely should say they are NOT, and 'mislead' should be 'misled.' Finally, trim informal phrasing such as 'I've got a little story.'",
+    "usedMetadata": [],
+    "total": 32
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 4,
+      "explanation": "Takes a clear stance against self-driving cars, draws on the reading (the Guardian), and engages an opposing view. The focus is sustained, with the rental-car anecdote serving the argument. This meets the course's bar for all parts of the prompt even though citation is thin."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The thesis appears at the end of the introduction and clearly states an anti stance: 'there are more weaknesses and things that can go wrong with a computer than with a human.' It is clear but fairly general rather than nuanced or original, so it fits level 3."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "There are multiple distinct, clear claims: faulty driver-assist software, hacking and security risks, and computers' inability to anticipate other drivers. All align with the thesis. Only the security claim connects to the reading, so they align with the thesis but not both thesis and reading."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "Only the security claim uses the reading, through a brief Guardian attribution. The other claims rest on a personal anecdote about a driver-assist feature rather than a self-driving car, and on hypothetical personal observations. Fewer than half of the claims have credible, reading-based evidence."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "Two claims have developed mechanisms that connect evidence to claim: the platooning hack scenario and the step-by-step account of how a human driver reads cues. The rebuttal has a logical link. However, the anecdote's extension to full self-driving cars is asserted rather than explained, and the conclusion muddles the logic."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "There is an introduction, three body paragraphs with distinct claims, and a conclusion. However, the conclusion is a thin two sentences that contradicts the argument ('endowed with the ability to be truly conscious'), so the progression is inconsistent at the end."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "The fourth paragraph names the proponents' presumption that computers are more aware than distracted humans, concedes the sensor capabilities, and answers with a specific counter about anticipating driver behavior. This goes beyond a balanced survey. The elaboration is reasonable but not fully developed."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Word choice is often specific ('platooning pattern', 'punched the accelerator', the duct-tape bumper example). It is at times informal ('I've got a little story', 'Sure') or general ('things that can go wrong')."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "The prose is clean, varied, and readable, with a few slips such as 'computers who've been trained' and the confusing final sentence. This matches the course norm of 3 for readable prose with a few slips."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "Errors are scattered rather than patterned, such as 'mislead' for 'misled', 'who've' for computers, and an apparently missing 'not' in the conclusion. These are isolated slips in otherwise fluent prose."
+     }
+    ],
+    "feedback": "You take a clear position against self-driving cars and support it with distinct claims about software failure, hacking, and computers' inability to read other drivers. Your answer to proponents in paragraph four is a real strength. To improve, draw more evidence directly from the assigned article for each claim, using quotations rather than a brief 'According to the Guardian.' Also tie the rental-car anecdote more explicitly to fully autonomous vehicles. Finally, revise your conclusion: it currently says computers are 'endowed with the ability to be truly conscious,' which contradicts your argument, and it should restate your thesis and main points.",
+    "usedMetadata": [
+     "norms-1",
+     "prompt-2",
+     "rebuttal-1",
+     "reasoning-2",
+     "fluency-1",
+     "conventions-2"
+    ],
+    "total": 30
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "44": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 2,
+      "explanation": "The essay addresses self-driving cars but only partly meets the prompt. Most of it is a pros/cons summary rather than an argument. The stance comes late. There are no quotations or explicit references to the article, and the opposing view is not engaged as a rebuttal. This fits level 2: it responds to the prompt only partly."
+     },
+     {
+      "id": "thesis",
+      "score": 2,
+      "explanation": "The stance ('self driving cars are better for the world than they are worse') does not appear near the beginning, as the prompt requires. The introduction only notes that there are pros and cons, and the eventual statement is vague and not nuanced. This fits level 2: a stance is somewhat shown but stated unclearly."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "Two distinct, clear claims support the thesis in the final paragraph: eliminating human error and saving time. The essay's own stance and claims are not tied to the article, though the pros/cons summary appears to draw on it. This fits level 3: the claims align with the thesis but not clearly with both the thesis and the reading."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "There are no direct quotations, no specific examples, and no acknowledgment of the source. Support is general, for example 'many crashes are caused by poor drivers,' and the time claim rests on a saying. This fits level 2: evidence is weak and its connection to the claims is unclear."
+     },
+     {
+      "id": "reasoning",
+      "score": 2,
+      "explanation": "The reasoning is brief and mostly restates the claims, for example 'would be a huge win' and 'would be extremely helpful.' The point about more cars raising accident risk adds a little, but the analysis is not elaborated. This fits level 2."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "There is an introduction, a pros paragraph, a cons paragraph, and a stance paragraph that combines the claims with a conclusion. Body paragraphs are not organized around distinct claims, and there is no separate conclusion. This fits level 2."
+     },
+     {
+      "id": "rebuttal",
+      "score": 2,
+      "explanation": "Opposing views appear in the cons paragraph: cost, job loss, hacking, weather, and liability. The essay never explains why they are unconvincing, except an indirect privilege remark that concedes the cost issue rather than refuting it. This fits level 2: a brief acknowledgment only."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Some word choices are specific, such as 'fallibility of machines,' 'detection issues,' and 'drunk driving and texting and driving.' Others are general or informal, such as 'major pros and major cons,' 'a huge win,' 'cut out the middle man,' and 'better for the world than they are worse.' This fits level 3."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear. A few are awkward, such as 'many of the pros center preventing damage' and 'better for the world than they are worse.' This fits level 3."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "There are several errors: 'effect' used for 'affect' twice, a lowercase 'additionally,' a missing space in 'back.To,' 'self driving' without a hyphen, 'cutting out ... are,' and a missing preposition after 'center.' None of these interfere with meaning. This fits level 3."
+     }
+    ],
+    "feedback": "You show a solid grasp of the debate and summarize both sides clearly. To make this an argumentative essay, state your stance in the introduction instead of the last paragraph. Give each claim its own body paragraph, and support it with direct quotations or specific details from the article, naming the source. Then explain how that evidence proves your point instead of only calling the benefit 'a huge win.' Finally, pick one or two opposing arguments, such as cost or hacking, and explain why they don't outweigh your claims. Proofread for affect/effect and capitalization.",
+    "usedMetadata": [],
+    "total": 24
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "The essay stays on topic. However, the body surveys pros and cons evenhandedly and only reaches a verdict in the final paragraph. It never engages an opposing view as such and makes little visible use of the reading. That fits 'responds to one but not all parts' rather than full response."
+     },
+     {
+      "id": "thesis",
+      "score": 2,
+      "explanation": "The introduction only says there are 'major pros and major cons' and takes no stance. The stance ('self driving cars are better for the world than they are worse') appears late and is vague, not specific or nuanced. Since raters chose the lower level when torn, this is a 2."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "Claims about eliminating human error and saving time appear, but mostly within a list of pros. They are formally tied to the thesis only in the last paragraph. They are not easily located as distinct paragraph claims or clearly linked to the reading."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "There are no direct quotations, specific details, or acknowledged sources from the reading. Support is general assertion (e.g., 'Many crashes are caused by poor drivers'), so the connection to evidence is weak."
+     },
+     {
+      "id": "reasoning",
+      "score": 2,
+      "explanation": "Only the human-error point gets a brief causal link (more cars mean more chance of accidents, so removing human error is a win). The time claim rests largely on a saying, and other points are bare assertions."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "There is an intro, a pros paragraph, a cons paragraph, and a stance paragraph. The body paragraphs are not organized around distinct claims, and there is no separate conclusion; the final paragraph doubles as argument and conclusion."
+     },
+     {
+      "id": "rebuttal",
+      "score": 1,
+      "explanation": "The cons (cost, jobs, hacking, liability) are listed in a pros/cons survey but never answered. Per the rubric and course norms, explaining the other side without refuting it counts as no rebuttal."
+     },
+     {
+      "id": "precision",
+      "score": 2,
+      "explanation": "Word choices are mostly general or informal: 'great thing,' 'huge win,' 'middle man costs,' 'better for the world than they are worse.'"
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear and readable, with occasional slips such as 'many of the pros center preventing damage.'"
+     },
+     {
+      "id": "conventions",
+      "score": 2,
+      "explanation": "Errors recur across most paragraphs:\n- 'effect' for 'affect' twice\n- a lowercase 'additionally'\n- inconsistent 'self driving' with no hyphen\n- agreement error 'cutting out the human errors are'\n- a missing space after a period\n- missing commas\nThis looks like a recurring pattern rather than isolated slips."
+     }
+    ],
+    "feedback": "Your essay covers relevant ideas, but it reads as a pros/cons survey rather than an argument. State your position in the introduction, and give each body paragraph one distinct claim. Support each claim with specific quotations or details from the assigned article, and explain how that evidence proves the claim. Add a dedicated paragraph that names an opposing argument (such as cost or job loss) and directly explains why it is unconvincing. Finally, proofread for affect/effect, hyphenation, capitalization, and subject-verb agreement.",
+    "usedMetadata": [
+     "norms-1",
+     "prompt-2",
+     "rebuttal-1",
+     "rebuttal-a1-1",
+     "reasoning-2",
+     "fluency-1",
+     "conventions-2",
+     "prompt-a3"
+    ],
+    "total": 21
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "50": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Stays on topic, takes a stance, offers claims and evidence, and addresses opposing views. However, the thesis is not stated near the beginning; the introduction ends with questions. That leaves part of the prompt unmet, which fits Level 3."
+     },
+     {
+      "id": "thesis",
+      "score": 2,
+      "explanation": "The introduction poses questions rather than stating a stance. The position ('the pros outweigh the cons by far') appears only in the third paragraph and is generic rather than nuanced. Level 2: a stance is somewhat shown but unclear."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "There are multiple distinct claims: cost will fall, safety improves, efficiency rises, the elderly and disabled gain access, and new jobs emerge. They align with the thesis. However, they are crowded into one paragraph, so they are not each easily located, and their ties to the reading are not made explicit. This fits Level 3 better than Level 4."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "Only some claims have concrete evidence: the $395 calculator for cost and the 81% human-error statistic for safety. The efficiency, accessibility, and jobs claims rest on assertion or the airplane analogy. No sources or the article are acknowledged. Level 2."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "Reasoning links evidence to claims for cost (mass production lowers price), safety (machine consistency replaces human error), and jobs (someone must build and program the technology). Several explanations are brief, and the accessibility point is barely explained. Level 3."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "Has an introduction, a cons paragraph, a pros/rebuttal paragraph, and a conclusion, and the sequence is followable. The body paragraphs are pro/con lists rather than paragraphs built around one distinct claim each. Level 3."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "Lays out opposing views in a full paragraph: cost, glitches, hacking, GPS error, and job loss. It refutes cost and job loss with some explanation, but glitches and hacking are left largely unanswered. Level 3."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Some word choices are specific ('machine constancy,' 'integral,' 'mass produce'). Others are informal or general ('For starters,' 'strikes a cord,' 'Not to mention'). Level 3."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear. Some are awkward or confusing, such as 'Many jobs that human drivers would have been lost to computers who don't need it,' 'The cons start with advantages...,' and 'easier to difficult jobs.' Level 3."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "There are several errors: 'strikes a cord,' 'has to due with,' 'used be,' 'Wright Brother's,' 'every day problems,' and a missing space after a period. None of them obscures meaning. Level 3."
+     }
+    ],
+    "feedback": "You take a clear position by the end and handle the counterarguments thoughtfully, especially cost and job loss. Your hover board and airplane analogies make an engaging hook.\n\nTo strengthen the essay:\n- State your thesis at the end of the introduction instead of only posing questions.\n- Give each main claim its own body paragraph (cost, safety, accessibility, jobs).\n- Support each claim with quoted or specific evidence from the article, and name the article as your source.\n- Answer every opposing point you raise, including glitches and hacking.\n- Proofread for errors such as 'strikes a cord' (chord), 'has to due' (do), and 'used be' (used to be).",
+    "usedMetadata": [],
+    "total": 28
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Commits to a pro stance, uses figures that appear to come from the reading, and engages opposing points. However, a long generic preamble about hoverboards and the Wright brothers precedes any position, and the body opens with an evenhanded list of cons. Per course norms this holds the essay at level 3 rather than 4."
+     },
+     {
+      "id": "thesis",
+      "score": 2,
+      "explanation": "The introduction ends with questions rather than a thesis. The stance appears only in body paragraph 3 ('the pros outweigh the cons by far'). This somewhat shows a stance but is not a clear, early, nuanced statement (level 2)."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "Claims are present (cost will fall, fewer accidents, help for elderly and disabled people, new jobs). They are crammed into one paragraph as a list, so they are hard to locate and not each developed. This fits level 2 ('present but unclear or not fully connected')."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "Some figures are given ($100,000 system cost, 81% of accidents from human error, $395 calculators), but none are attributed to the reading. Several claims, such as higher speed limits and independence for the disabled, have no support. This is level 2, since course norms never awarded 4 and much of the support is missing."
+     },
+     {
+      "id": "reasoning",
+      "score": 2,
+      "explanation": "There are brief logical links: mass production lowers cost, and jobs shift to assembly and programming. Most points, however, are bare assertions or analogies (the airplane) without a developed cause-and-effect chain. Torn between 2 and 3, I applied the course norm of choosing the lower level."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "The essay has an introduction, a cons paragraph, a pros paragraph and a conclusion. The body paragraphs are organized by pros and cons rather than by distinct claims, and the main argument is packed into one paragraph (level 2)."
+     },
+     {
+      "id": "rebuttal",
+      "score": 2,
+      "explanation": "The essay surveys cons and then pivots, which course norms often score as 1. It does, however, explicitly name and answer specific opposing reasons: cost falls with mass production, and job loss is offset by new technical jobs. The responses are brief, which earns level 2."
+     },
+     {
+      "id": "precision",
+      "score": 2,
+      "explanation": "Word choice is mostly general or informal ('For starters', 'the cons make decent points', 'easier to difficult jobs') and at times misused ('remains to be the nourishment'). Specific diction is limited (level 2)."
+     },
+     {
+      "id": "fluency",
+      "score": 2,
+      "explanation": "Awkward or ungrammatical phrasing recurs across paragraphs. Examples include 'Many jobs that human drivers would have been lost to computers who don't need it', 'used be', 'The cons start with advantages' and 'easier to difficult jobs'. The argument stays followable, which fits level 2."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "There are scattered slips: 'strikes a cord', 'has to due with', 'Wright Brother's', 'everyday' for 'every day', a missing space and 'used be'. These are isolated typos and homophone errors in otherwise readable prose rather than a recurring pattern (level 3)."
+     }
+    ],
+    "feedback": "You clearly favor self-driving cars, and you answer two specific objections, cost and job loss, which strengthens your argument. To improve: replace the long hoverboard introduction with an explicit thesis in the first paragraph. Organize body paragraphs around single claims instead of a cons list followed by a pros list. Cite the reading by name for your statistics, and explain how each piece of evidence proves its claim. Proofread for errors such as 'strikes a cord', 'has to due with' and 'used be', and for awkward sentences such as the one about jobs lost to computers.",
+    "usedMetadata": [
+     "norms-1",
+     "prompt-2",
+     "rebuttal-1",
+     "reasoning-2",
+     "fluency-1",
+     "conventions-2",
+     "reasoning-a3",
+     "conventions-a3-1",
+     "rebuttal-a1-1"
+    ],
+    "total": 22
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "58": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Stays on the topic of self-driving cars throughout and addresses some parts of the prompt, including claims and opposing views. It misses others: no thesis near the beginning and no evidence from the reading. This fits level 3 better than full responsiveness."
+     },
+     {
+      "id": "thesis",
+      "score": 2,
+      "explanation": "The introduction only says the technology 'presents many important questions that first need answering', which is a vague, cautious position. A stance ('wait a decade') appears only in the conclusion. The stance is therefore unclear and not stated near the beginning."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "Several claims appear: safety, traffic, insurance, legal/moral blame, skill loss, hacking and weather. They argue both sides and are not clearly tied to a single thesis or to the assigned reading. Claims are present but not fully connected."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "There are no quotations or references to the assigned article. Support is general: hypothetical benefits and an unsourced mention that high-end cars can be hacked. Most claims lack relevant, credible evidence."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "Several claims are explained, such as computers lacking distractions or hacking endangering lives. Other explanations are thin, including skill loss, weather and GPS, and insurance. Reasoning is present but not fully elaborated."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "There is an introduction, a pro paragraph, a con paragraph and a conclusion, so the overall sequence is reasonable. However, the body paragraphs bundle many claims rather than each making one distinct claim."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "The essay acknowledges the opposing view (safety, traffic and cost benefits) and its reasons. It never explains why those benefits are unconvincing compared with the concerns, so the rebuttal is not elaborated."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Word choice is often specific, as in 'trolley problems', 'blame assignment' and 'GPS accuracy'. It is at times informal or general, as in 'I like my car', 'Rush hour might cease to exist!' and 'a ways off'."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear. A few are awkward or confusing, such as 'which is a problem is that system can't see roads' and the shift from 'This writer' to 'I'."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "There are several errors: 'don't worried', 'need to addressed', 'its probably', 'less accidents' and 'is' for 'if'. None of them obscures meaning."
+     }
+    ],
+    "feedback": "Your essay is thoughtful and readable, and you clearly understand the debate's main issues, both benefits and risks. To strengthen it:\n- State a clear stance in your introduction. Right now your position ('wait a decade') appears only at the end, and the essay reads more like a pros-and-cons overview than an argument.\n- Cite specific evidence from the assigned article, using quotations or detailed examples, for each claim.\n- Give each body paragraph one distinct claim instead of grouping many ideas together.\n- Treat the benefits as the opposing view and explain directly why they don't outweigh your concerns.\n- Proofread for errors such as 'don't worried', 'need to addressed', 'its' versus 'it's', and 'less' versus 'fewer'.",
+    "usedMetadata": [],
+    "total": 27
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Stays on topic and covers pros and cons, but the body surveys both sides evenhandedly. It reaches only a hedged verdict ('wait a decade') in the conclusion and never draws explicitly on the reading. That fits 'responds to one but not all parts' rather than all parts."
+     },
+     {
+      "id": "thesis",
+      "score": 2,
+      "explanation": "The introduction says only that self-driving cars raise 'many important questions that first need answering.' This somewhat signals caution but takes no clear stance for or against, so it is unclear."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "Several points appear (safety, traffic, insurance, liability, hacking, weather). They are presented as a pros/cons list rather than distinct claims supporting a thesis, so they are not fully connected to a stance."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "Support is general assertion with no quotations or specific references to the reading. The example of hackable high-end cars is vague, so fewer than half the claims have credible, specific evidence."
+     },
+     {
+      "id": "reasoning",
+      "score": 2,
+      "explanation": "The safety and traffic-coordination points include brief explanation (computers do not get distracted or drunk), but most points are asserted, such as insurance savings, skill loss and weather. There is no rebuttal logic, so reasoning is thin."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "The essay has an introduction, a pros paragraph, a cons paragraph and a conclusion, with readable progression. However, the body paragraphs are organized as pros versus cons rather than distinct argumentative claims."
+     },
+     {
+      "id": "rebuttal",
+      "score": 1,
+      "explanation": "The essay surveys benefits, then pivots with 'However, there is always more than one side' to risks. It never names an opposing position and answers it, so this balanced pros/cons structure counts as no rebuttal."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Some word choices are specific ('trolley problems,' 'blame assignment,' 'neuter our own driving skills'). Others are general or informal ('I like my car,' 'Rush hour might cease to exist!')."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "The prose is mostly clear and varied, with a few slips ('They don't worried,' 'need to addressed,' 'a problem is that system can't see roads'). This is typical of a 3."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "Errors are scattered isolated slips in otherwise fluent prose rather than a recurring pattern. Examples include 'don't worried,' 'less accidents,' 'need to addressed,' 'its probably,' 'is' for 'if' and missing hyphens."
+     }
+    ],
+    "feedback": "Your writing is readable and you identify relevant issues such as liability, hacking and weather. However, the essay reads as a pros/cons survey rather than an argument. To strengthen it: state a clear stance in the introduction. Build each body paragraph around one claim that supports that stance. Quote or cite specific details from the assigned article. Explain in detail how that evidence proves each claim. Finally, dedicate a section to an opposing view and directly refute its reasons. Proofread for slips like 'don't worried' and 'its probably.'",
+    "usedMetadata": [
+     "norms-1",
+     "prompt-2",
+     "rebuttal-1",
+     "reasoning-2",
+     "fluency-1",
+     "conventions-2",
+     "rebuttal-a1-1",
+     "prompt-a3",
+     "conventions-a3-1"
+    ],
+    "total": 24
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "70": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 4,
+      "explanation": "Meets the level 4 descriptor. The essay addresses every part of the prompt: it states a thesis, makes multiple claims, supports them with cited evidence from the reading, explains that evidence, and addresses an opposing view. It stays focused on self-driving cars throughout."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "Fits level 3. The thesis clearly takes a pro stance: the positives outweigh the negatives and the cars allow society to progress. However, it is broad and generalized ('widened ability and benefit to each and every community') rather than nuanced or original."
+     },
+     {
+      "id": "claims",
+      "score": 4,
+      "explanation": "Fits level 4. There are two distinct, clear claims, each stated in its paragraph's topic sentence and each aligned with both the thesis and the reading: improved traffic conditions and efficiency, and algorithmic technology that reduces accidents. They overlap slightly in places but remain distinct."
+     },
+     {
+      "id": "evidence",
+      "score": 4,
+      "explanation": "Fits level 4. Each claim is backed by specific direct quotations from the reading, with paragraph citations and acknowledgment of the source (e.g., Eno Transportation, par. 13, 19, 28)."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "Fits level 3. Each piece of evidence is connected to its claim, but parts of the reasoning are weak or not fully explained. For example, raising speed limits is said to improve gasoline use without explanation, and the code is described as 'perfected to the point of flawlessness,' an overstatement rather than thoughtful, elaborated analysis."
+     },
+     {
+      "id": "organization",
+      "score": 4,
+      "explanation": "Fits level 4. The essay has a clear introduction, body, and conclusion with a logical sequence. Each body paragraph centers on a distinct idea: traffic, the rebuttal, and technology/safety."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "Fits level 3. The essay explains the opposing view (accidents are not eliminated, and drivers fear computer malfunction) with a quotation. Its counterargument rests on unsupported assertions, such as companies never releasing flawed products, and ends in a muddled explanation, so it does not fully show why the opposing reasons are unconvincing."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Fits level 3. Word choice is sometimes specific ('algorithms,' 'congestion,' 'stopping distance'). Elsewhere it relies on inflated or general phrasing such as 'huge,' 'gigantic,' 'exquisite,' and 'at a highly superior level never seen before.'"
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Fits level 3. Most sentences are clear, but several are hard to follow. Examples include 'could propose a gigantic threat for those driving for car accidents are still likely' and 'this percentage is so small due to there being no possible way to account for these situations.'"
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "Fits level 3. There are several errors that do not obscure meaning: 'Although, there is,' 'is surpasses,' 'at the sight of' (for 'at the sign of'), 'earlier enough,' and 'unable until it is too late.'"
+     }
+    ],
+    "feedback": "This is a well-focused pro argument with strong use of direct, cited quotations and a clear structure.\n\nTo improve:\n- Make your thesis more specific and nuanced, for example by naming the conditions under which self-driving cars should be allowed.\n- Avoid overstatements like 'flawless' code, which weaken your credibility.\n- Explain causal links more carefully, such as how higher speeds improve fuel use.\n- Strengthen the rebuttal with evidence instead of assumptions about companies.\n- Replace inflated words ('gigantic,' 'exquisite') with precise language.\n- Proofread for errors like 'is surpasses' and 'at the sight of.'",
+    "usedMetadata": [],
+    "total": 34
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 4,
+      "explanation": "Takes a pro stance in the introduction, quotes the reading throughout, and gives a full paragraph to an opposing view. The body argues one side with sustained focus, meeting all parts of the prompt (prompt-2)."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The intro states that self-driving cars' positives outweigh the negatives and benefit communities. The stance is clear but generic and inflated rather than nuanced or original, which fits the brief-statement level."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "The claims are distinct and tied to the thesis: improved traffic and commutes, and algorithm-driven accident reduction. However, the second claim's paragraph drifts back to traffic, so the claims are not fully distinct or cleanly located. Scored at the lower level per strict norms."
+     },
+     {
+      "id": "evidence",
+      "score": 3,
+      "explanation": "Each claim cites quotations from the reading with paragraph numbers, so all claims have relevant evidence. The quotes are spliced with ellipses and some are only loosely tied to the claim. Raters never gave 4 on evidence (norms-1)."
+     },
+     {
+      "id": "reasoning",
+      "score": 2,
+      "explanation": "Some links are offered: sensors let cars ride closer together, and cars communicate to spot problems early. But much of the reasoning rests on emphatic certainty ('code is perfected to the point of flawlessness') or shaky logic (higher speeds use gas 'more appropriately'). The rebuttal reasoning leans on the dismissal that companies won't release flawed products (reasoning-2)."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "The essay has an introduction, body, and conclusion, and the rebuttal gets its own paragraph. The two claim paragraphs overlap on traffic and accident reduction, so progression is inconsistent and the body paragraphs are not all distinct."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "A dedicated paragraph names the critics' position (accidents are not eliminated, fear of computer malfunction) and answers it with testing, company incentives, and the point that all things carry risk. The response is somewhat dismissive and underexplained, so it falls short of a strong rebuttal (rebuttal-1)."
+     },
+     {
+      "id": "precision",
+      "score": 2,
+      "explanation": "Word choice is often inflated or general rather than specific: 'huge dilemma', 'gigantic threat', 'exquisite technology', 'flourish beyond anything seen before'. There are misused terms such as 'propose a threat' and 'further appropriate manner'."
+     },
+     {
+      "id": "fluency",
+      "score": 2,
+      "explanation": "Awkward or ungrammatical phrasing recurs across the essay: 'is surpasses', 'earlier enough', 'unable until it is too late', 'there appears to have some problems', 'something of which is', 'at the sight of'. The argument stays followable, which matches the most common level (fluency-1)."
+     },
+     {
+      "id": "conventions",
+      "score": 2,
+      "explanation": "Errors appear in most paragraphs as recurring patterns rather than isolated slips: 'Although,' followed by a comma (twice), a comma splice ('will occur, however,'), 'is surpasses', the homophone 'sight' for 'site', and 'earlier enough' (conventions-2)."
+     }
+    ],
+    "feedback": "You take a clear pro stance and support it with quotations from the article, and you give the opposing view its own paragraph. That paragraph is a real strength. To improve:\n- Make each body paragraph argue a separate claim; your traffic and algorithm paragraphs overlap.\n- Explain your reasoning carefully rather than asserting certainty. Avoid claims like 'flawless' code, and explain why faster speeds would save gas.\n- In the rebuttal, answer the malfunction concern with evidence rather than assuming companies won't release flawed products.\n- Replace inflated words ('huge', 'gigantic', 'exquisite') with precise ones.\n- Proofread for recurring errors such as 'Although,' with a comma, 'is surpasses', comma splices, and 'sight' vs. 'site'.",
+    "usedMetadata": [
+     "norms-1",
+     "fluency-1",
+     "rebuttal-1",
+     "prompt-2",
+     "reasoning-2",
+     "conventions-2"
+    ],
+    "total": 27
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "71": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Stays focused on self-driving cars and covers a stance, claims, and opposing views. However, it never draws on the assigned article, so it does not respond to all parts of the prompt."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The intro ends with a thesis: adoption is 'not if, but when,' and asks 'why would we want to prevent it anyway?' This indicates a favorable stance. It is hedged and framed around inevitability rather than a specific, nuanced argument for allowing the cars, which fits Level 3 rather than Level 4."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "The essay essentially makes one claim, that the technology is inevitable, and repeats it ('the question is not if, but when'). Claims are not tied to the reading, which matches Level 2."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "It offers historical examples (early roads, the 1886 vehicle, farm labor statistics), but none come from the assigned reading and none are sourced or acknowledged. Credibility and connection to the reading are lacking."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "The analogies to cars and agriculture connect evidence to the inevitability claim. The leap from historical precedent to inevitability, and from inevitability to support for adoption, is not fully explained."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "Has a clear introduction and logical progression, but there is no separate conclusion; the final paragraph merges rebuttal and closing. Body paragraphs do not each make a distinct claim."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "Acknowledges several opposing concerns (fatalities, hacking, job loss) and answers them with analogies. It does not fully explain why the concerns are unconvincing beyond asserting inevitability."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Often specific word choices ('vilified,' 'disruptive technologies,' 'emergent technology'). Some phrasing is informal or general ('at the end of the day,' 'I think,' the capitalized 'HAD')."
+     },
+     {
+      "id": "fluency",
+      "score": 4,
+      "explanation": "Sentences are clear and well constructed throughout, with effective parallel structure in the third paragraph."
+     },
+     {
+      "id": "conventions",
+      "score": 4,
+      "explanation": "Few errors (e.g., 'autonomy vehicle industry,' 'farms in the American workforce'), and the meaning is always clear."
+     }
+    ],
+    "feedback": "Your writing is fluent and confident, and the parallel 'It is true that...' structure in your rebuttal is effective. The biggest gap is that you never use the assigned article. The prompt requires evidence from the reading, so quote or cite specific details from it. Your argument rests mostly on one claim, inevitability, which is restated rather than developed into several distinct reasons. Add separate claims, such as safety benefits or economic savings, each supported by the reading and explained in its own paragraph. Also say more directly why self-driving cars should be allowed, not just that they cannot be stopped. Finally, add a distinct conclusion that ties your points together.",
+    "usedMetadata": [],
+    "total": 30
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Stays focused, takes a position, and engages opposing concerns. It never draws on the assigned reading, so it responds to only some parts of the prompt (level 3)."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The 'not if, but when' statement and the question 'why would we want to prevent it anyway?' indicate a stance favoring allowing self-driving cars. The stance is softened by framing around inevitability and by the later 'I make no assertion as to whether the change was good or bad,' which fits level 3 rather than 4."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "The essay rests on essentially one claim, inevitability, restated through historical analogy and again in the final paragraph. There are no multiple distinct claims tied to the reading (level 2)."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "Uses historical examples (the 1886 motor vehicle, bicyclists as road advocates, farm workforce figures), but none come from the assigned reading and none are sourced. The support is general and unconnected to the article (level 2)."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "The central claim gets a developed analogy chain (past disruptive technologies were resisted but became dominant). The rebuttal gives brief logical links (the workforce shifted before). Inevitability is partly asserted rather than fully analyzed, so level 3."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "Has an introduction and two body paragraphs, but no separate conclusion; the last paragraph merges rebuttal with closing remarks. Body paragraphs are not built around multiple distinct claims (level 2; lower level chosen when torn, per course norms)."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "A full paragraph names specific opposing concerns (fatalities, hacking, job loss) and answers each with a parallel. The answers are brief analogies rather than elaborated refutations, so level 3 rather than 4."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Often specific word choice ('vilified,' 'disruptive technologies,' 'emergent technology'), mixed with general or informal phrasing ('at the end of the day,' 'a little known fact') (level 3)."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Clear, varied, readable prose with few awkward spots. Per course norms, this typically earns a 3."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "Mostly clean, with isolated slips: 'autonomy vehicle industry,' 'percentage of farms in the American workforce,' and a missing hyphen in 'little known.' These are scattered slips, not a recurring pattern (level 3)."
+     }
+    ],
+    "feedback": "Your writing is polished and your historical analogy is thoughtful. Your third paragraph also directly takes on specific objections. To improve, ground your argument in the assigned article: quote or cite it for each claim. Develop several distinct claims rather than one inevitability argument, and state plainly whether self-driving cars should be allowed. Add a separate conclusion, and elaborate on why the opposing concerns are outweighed rather than only drawing parallels.",
+    "usedMetadata": [
+     "norms-1",
+     "prompt-2",
+     "reasoning-2",
+     "rebuttal-1",
+     "fluency-1",
+     "conventions-2"
+    ],
+    "total": 27
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "79": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Stays focused on the topic and takes a stance, gives claims, and addresses opposing views. However, the thesis comes only after a neutral summary of both sides, and the evidence is not clearly drawn from or credited to the reading. These gaps fit 'responds to some but not all parts' better than full response."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "'I find the benefits to self-driving cars vastly outweigh the negative factors' clearly states a stance and previews three reasons. It is fairly conventional rather than nuanced or original, matching level 3."
+     },
+     {
+      "id": "claims",
+      "score": 4,
+      "explanation": "Three distinct claims (safety, traffic efficiency through platooning, and mobility for elderly and disabled people) align with the thesis and the reading. Each is signposted ('Additionally', 'And lastly') and easy to locate."
+     },
+     {
+      "id": "evidence",
+      "score": 3,
+      "explanation": "Each claim has relevant support: the 81% human-error statistic, platooning, and slow transit vans. The support is brief or general, though, with no direct quotations and no acknowledgment of the source ('It has been reported'). This fits level 3."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "Reasoning links evidence to claims, for example that computers aren't distracted or drunk and that coordinated driving reduces congestion. It is not fully elaborated, especially for the mobility claim, and '81% \u2026 completely mitigated' is overstated."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "All three claims are packed into one body paragraph rather than distinct paragraphs, and the essay has no conclusion. Level 2 explicitly covers a missing conclusion and body paragraphs not organized around distinct claims."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "Explains several opposing concerns (weather, human traffic signals, distrust of computer control). The response is only that these 'can be remedied with time', without elaborating why the concerns are unconvincing. This fits level 3."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Uses specific vocabulary in places ('morbidity and mortality', 'platoon', 'consternation'). It is at times informal or general ('on the opposite side of things', 'just isn't ready yet', 'etc')."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear. Some are awkward or long, such as 'unlike they could before', 'self-cars', and run-on lists."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "Several errors appear, including the comma splice 'than humans ever could, It also', the agreement error 'allows' for 'allow', 'accommodate for', and missing commas after 'However'. None of them obscure meaning."
+     }
+    ],
+    "feedback": "You take a clear stance and support it with three distinct, relevant claims. Your safety claim is the strongest, backed by a concrete statistic and a clear explanation.\n\nTo improve:\n- State your thesis in the first paragraph instead of opening with a neutral summary of both sides.\n- Give each claim its own body paragraph.\n- Add a conclusion.\n- Quote and credit the article directly rather than writing 'it has been reported'.\n- Develop your rebuttal by explaining specifically how and why weather, signaling, and trust concerns will be resolved.\n- Proofread for comma splices and word errors such as 'self-cars'.",
+    "usedMetadata": [],
+    "total": 30
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Takes a pro stance, uses reading details (81% human error, platooning), and engages opposing concerns, so the essay stays focused. However, the thesis comes only after an evenhanded pros/cons survey in the introduction, and the counterargument is answered only generically. Per prompt-2, this holds the essay at 3."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "\"I find the benefits to self-driving cars vastly outweigh the negative factors\" clearly states a stance. It is brief and not especially nuanced or original, which fits level 3."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "There are distinct claims (safety, traffic and fuel efficiency, mobility for the elderly and disabled) that align with the thesis and the reading. All three are packed into one paragraph rather than each being easily located in its own, so the essay falls short of 4."
+     },
+     {
+      "id": "evidence",
+      "score": 3,
+      "explanation": "Each claim has relevant support: the 81% human-error statistic, platooning, and limited transit vans. The evidence is brief and general, and sources are not acknowledged (\"It has been reported\"), so it stays at 3."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "The safety claim (removing distraction, fatigue, and drunkenness) and the platooning claim (closer coordinated driving reduces congestion and fuel use) have clear cause-and-effect chains. The rebuttal reasoning is thin (\"remedied with time\"), keeping this at 3 rather than 4."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "The introduction is followed by a single body paragraph holding all the claims and then a counterargument paragraph. There is no real conclusion, and body paragraphs are not organized around distinct claims, which matches level 2."
+     },
+     {
+      "id": "rebuttal",
+      "score": 1,
+      "explanation": "The introduction surveys the cons evenhandedly. The final paragraph lists opponents' reasons but answers them only with a generic \"concerns can be remedied with time.\" It does not answer the specific reasons, which rebuttal-1 treats as a 1."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Word choice is often specific (\"morbidity and mortality,\" \"consternation,\" \"platoon\"). It is at times informal or general (\"on the opposite side of things,\" \"just isn't ready yet,\" \"etc\"), which fits level 3."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear and readable. There are a few slips (\"unlike they could before,\" a comma splice, \"accommodate for\") and some long stacked sentences, so per fluency-1 the essay earns 3."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "Slips are scattered within fluent prose: missing commas after \"However\" and \"Of course however,\" an agreement error (\"allows\"), a comma splice before a capitalized \"It,\" \"self-cars,\" and a missing hyphen. These are isolated rather than a recurring pattern, so per conventions-2 the score is 3."
+     }
+    ],
+    "feedback": "Your stance is clear, and you use effective details from the reading, especially the 81% human-error figure and platooning. To strengthen the essay, state your thesis earlier instead of opening with a balanced pros/cons survey. Give each claim its own body paragraph with fuller explanation, and add a conclusion. Your counterargument should answer opponents' specific points (for example, weather limitations or human traffic signals) with evidence or reasoning, rather than saying only that the problems will be solved with time. Proofread for comma splices and missing commas after introductory words.",
+    "usedMetadata": [
+     "norms-1",
+     "prompt-2",
+     "rebuttal-1",
+     "reasoning-2",
+     "fluency-1",
+     "conventions-2",
+     "rebuttal-a1-1",
+     "conventions-a3-1"
+    ],
+    "total": 27
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "84": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "The essay stays on self-driving cars, takes a stance, uses the reading, and addresses objections. However, the thesis comes in the third paragraph rather than near the beginning, and a full paragraph is neutral summary. It responds to most but not all parts of the prompt."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "\"The benefits greatly outweigh the negatives\" clearly signals a pro stance. It is brief, not especially nuanced or original, and appears late rather than in the introduction."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "Two main claims are present: quality of life and freedom, especially for people with disabilities, and saving lives. Both align with the thesis. Paragraph 3 blends several ideas (innovation, stress, disability, cost), and the innovation point is not tied to the reading. The claims are not all easily located or fully aligned with both thesis and reading."
+     },
+     {
+      "id": "evidence",
+      "score": 3,
+      "explanation": "The safety claim uses a specific CDC statistic quoted from the article. The quality-of-life and freedom claim relies on general paraphrase from the summary paragraph rather than specific quotations. The evidence is relevant but sometimes general."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "The essay connects evidence to claims, for example explaining that impaired drivers contribute to fatalities and that removing them improves safety. The analysis is brief and not deeply elaborated."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "There are an introduction, body, and conclusion. However, the second paragraph is a neutral summary rather than a claim, and the third paragraph mixes several ideas, so not every body paragraph makes a distinct claim."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "The essay acknowledges opposing reasons, including technology failure and hacking and the cost concern. It answers cost only briefly with future cost-effective production and dismisses the \"what ifs\" without fully explaining why the failure concerns are unconvincing."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Word choice is often specific (\"rectify,\" \"implementation,\" \"autonomous braking\"). Some phrasing is general or informal, such as \"point a to point b,\" \"what ifs,\" and \"a bit of autonomy.\""
+     },
+     {
+      "id": "fluency",
+      "score": 4,
+      "explanation": "Sentences are clear and well constructed throughout, with varied structure."
+     },
+     {
+      "id": "conventions",
+      "score": 4,
+      "explanation": "There are very few errors; the minor ones include the lowercase \"point a to point b\" and \"there are a plethora.\" Meaning is always clear."
+     }
+    ],
+    "feedback": "Your writing is clear and polished, and you take a definite pro stance. To strengthen the essay:\n- Move your thesis into the introduction.\n- Condense the neutral summary paragraph.\n- Give each body paragraph one focused claim supported by direct quotations from the article.\n- Elaborate on why opposing concerns are unconvincing, especially technology failure and hacking.",
+    "usedMetadata": [],
+    "total": 32
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Stays on topic and draws on the reading. However, the introduction and second paragraph survey pros and cons evenhandedly, and the stance appears only in paragraph three. The opposing view is engaged only briefly. Per the rubric and norms, that late thesis after a balanced survey holds the essay at 3."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "\"The benefits greatly outweigh the negatives\" is a brief statement with a clear pro stance. It is not nuanced or original, and it comes late rather than near the beginning, so it fits level 3."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "Two distinct claims align with the thesis and the reading: quality of life and freedom for people with disabilities, and saving lives. The first is blended with several sub-points in one paragraph and is not easily located, so it falls short of 4."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "The safety claim has a direct CDC statistic quoted from the article. The quality-of-life and freedom claim gets no evidence in its own paragraph and relies on the earlier summary. The connection between evidence and claims is uneven, so the strict norms place this at 2."
+     },
+     {
+      "id": "reasoning",
+      "score": 3,
+      "explanation": "The safety claim has a clear causal link: impaired drivers contribute to the fatality statistic, so removing them improves safety. The stress-reduction point is explained somewhat, and the cost response gives a brief logical link. The reasoning is not elaborated throughout, so level 3 fits."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "There is an introduction, body, and conclusion. However, the second paragraph is a neutral summary rather than a claim, and paragraph three mixes the thesis with several points. Not all body paragraphs make a distinct claim, so this is level 3."
+     },
+     {
+      "id": "rebuttal",
+      "score": 1,
+      "explanation": "The cost objection gets only a one-sentence concession folded into the writer's argument, and the hesitancy point is a pivot (\"While I understand...\"). The con side is summarized in paragraph two but never answered. Per the norms, this scores 1."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Some word choices are specific (\"plethora,\" \"rectify,\" \"autonomous braking\"). Others are general (\"what ifs,\" \"other issues at hand\"), so level 3 fits."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "The prose is clean and readable with only minor slips such as \"decrease distracted drivers.\" Clear, readable prose like this typically earned 3 under the strict norms."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "Errors are few and isolated, such as \"point a to point b.\" The essay is near-clean, but 4 was rare and raters chose the lower level when torn, so this is 3."
+     }
+    ],
+    "feedback": "You write clearly and use the article well, especially the CDC statistic. Strengthen the essay in three ways. First, state your thesis in the introduction instead of summarizing both sides first. Second, give each body paragraph a single claim backed by a quotation from the reading. Third, write a full rebuttal paragraph that names the opposing position (for example, the risk of hacking or technical failure) and answers its specific reasons in depth.",
+    "usedMetadata": [
+     "norms-1",
+     "prompt-2",
+     "rebuttal-1",
+     "reasoning-2",
+     "fluency-1",
+     "conventions-2",
+     "rebuttal-a1"
+    ],
+    "total": 27
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "100": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "The essay stays on topic and takes a stance against self-driving cars. It does not meet all parts of the prompt: it uses no evidence from the reading, the thesis is weak, and the rebuttal is incomplete. This fits Level 3."
+     },
+     {
+      "id": "thesis",
+      "score": 2,
+      "explanation": "The introduction says only that the writer is 'more skeptical,' which is a vague stance. A clear position ('a self-driving vehicle is not one of them') appears only in the conclusion. This fits Level 2."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "There are several claims: insufficient testing, cost, job loss, loss of driving skill, and weather. Several are framed as what 'some believe' rather than the writer's own claims, one paragraph argues in favor, and one claim first appears in the conclusion. Claims are present but unclear or not fully connected to the thesis, so Level 2."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "The only cited evidence is a CDC fatality statistic in the introduction. The claims are not supported by quotations or specific details from the assigned article. This fits Level 2."
+     },
+     {
+      "id": "reasoning",
+      "score": 2,
+      "explanation": "The paragraph on drivers losing skills explains how a malfunction could lead to an accident. The cost, jobs, and weather claims are asserted with little explanation. Fewer than half the claims are reasoned, so Level 2."
+     },
+     {
+      "id": "organization",
+      "score": 3,
+      "explanation": "There is an introduction, body, and conclusion. However, the progression is inconsistent: paragraph 2 argues for self-driving cars, paragraph 3 combines two claims, and the conclusion introduces a new claim about weather. This fits Level 3."
+     },
+     {
+      "id": "rebuttal",
+      "score": 3,
+      "explanation": "The essay acknowledges opposing reasons: reduced distraction and less drunk driving. It never explains why those reasons are unconvincing, and even calls them 'definitely useful.' This fits Level 3."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Some wording is specific, such as 'transportation industry' and 'malfunction.' Other wording is general or imprecise, such as 'many good reasons' and 'not sufficient for our environment.' This fits Level 3."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear. A few are awkward, for example 'putting risking people's lives,' 'not sufficient for our environment,' and 'areas that snow or rain.' This fits Level 3."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "There are several errors: inconsistent tense ('In previous years... are discovering'), subject-verb agreement ('having these vehicles are'), and 'putting risking.' None of them obscure meaning, so Level 3."
+     }
+    ],
+    "feedback": "You take a stance against self-driving cars and raise several relevant concerns, especially the risk of drivers losing their skills. To strengthen the essay:\n- State your thesis clearly in the introduction rather than saying only that you are 'skeptical.'\n- Give each body paragraph one distinct claim in your own voice.\n- Support every claim with quotations or specific details from the assigned article, and explain how that evidence proves the claim.\n- Move the opposing arguments (distraction, drunk driving) into a dedicated counterargument paragraph that explains why they fall short.\n- Keep new claims, like the one about weather, out of the conclusion.\n- Proofread for agreement and tense errors.",
+    "usedMetadata": [],
+    "total": 26
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "Stays on topic and reaches a verdict against self-driving cars, but the body surveys pros and then cons. Reading use is thin (one CDC statistic) and the opposing view is not engaged. Per the rubric and course norms, this only partly meets all parts of the prompt."
+     },
+     {
+      "id": "thesis",
+      "score": 2,
+      "explanation": "The intro says only that the writer is 'more skeptical,' which signals a stance without stating it clearly. The firm position appears only in the conclusion. This fits 'somewhat shows a stance but is unclear.'"
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "Claims (cost/environment, jobs, loss of driving skill, weather) are present but scattered. Some are bundled together or first appear in the conclusion, and they are not clearly tied to the reading."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "Apart from one CDC fatality statistic used for context, most claims lack specific evidence from the reading. The cost, jobs, and weather points are bare assertions."
+     },
+     {
+      "id": "reasoning",
+      "score": 2,
+      "explanation": "Only the reliance/skill-loss point gets a cause-and-effect chain (malfunction plus an unskilled driver leads to an accident). The other points are asserted without explanation."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "Has an introduction and a conclusion, but the body runs pros, then cons, then one argument. Paragraphs are not organized around distinct claims supporting the thesis, and new claims appear in the conclusion."
+     },
+     {
+      "id": "rebuttal",
+      "score": 1,
+      "explanation": "The pro arguments are presented and then the essay pivots to cons without directly answering them. Course norms treat this as no rebuttal."
+     },
+     {
+      "id": "precision",
+      "score": 2,
+      "explanation": "Wording is mostly general or imprecise: 'probable solution,' 'not sufficient for our environment,' 'not guarantee safety for our environment,' 'many good reasons.'"
+     },
+     {
+      "id": "fluency",
+      "score": 2,
+      "explanation": "Awkward phrasing recurs throughout: 'happen on an annual basis upwards of 33,000 people,' 'In previous years, many researchers are discovering,' 'inability of operating,' 'putting risking,' 'areas that snow.' The point remains followable."
+     },
+     {
+      "id": "conventions",
+      "score": 2,
+      "explanation": "Errors appear in most paragraphs, with recurring agreement problems ('having these vehicles are,' 'the cost... are'), tense shifts, and 'putting risking.' This is a pattern, not isolated slips."
+     }
+    ],
+    "feedback": "You take a position against self-driving cars, but state it clearly near the start instead of only saying you are 'skeptical.' Give each body paragraph one claim against self-driving cars, such as job loss, dependence on technology, or weather limits. Support each claim with specific quotations or details from the assigned article, and explain how that evidence proves your point. Right now the essay lists the benefits and then switches to drawbacks. Instead, write a dedicated rebuttal paragraph that names the pro-side argument (for example, reducing distracted and drunk driving) and explains why it is unconvincing. Finally, proofread for subject-verb agreement ('having these vehicles is,' 'the cost is') and awkward phrases like 'putting risking.'",
+    "usedMetadata": [
+     "norms-1",
+     "prompt-2",
+     "rebuttal-1",
+     "reasoning-2",
+     "fluency-1",
+     "conventions-2",
+     "rebuttal-a1-1"
+    ],
+    "total": 20
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "101": {
+   "basic": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 3,
+      "explanation": "The essay takes a stance against self-driving cars, offers claims, and stays on topic. However, it never draws on the assigned reading and treats the opposing view only minimally, so it addresses some but not all parts of the prompt (level 3)."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The final sentence of the introduction states a clear stance against self-driving cars on safety and security grounds. It is a sound brief thesis but not especially nuanced or original, and the 'terrorist attacks' element is never developed (level 3)."
+     },
+     {
+      "id": "claims",
+      "score": 3,
+      "explanation": "There are two distinct claims, hacking/security vulnerability and software or sensor malfunction, and both align with the thesis. No claim is connected to the assigned reading, which fits level 3 (aligns with thesis or reading, not both). The second paragraph also blends hacking, accidents, liability and fraud, which blurs its claim."
+     },
+     {
+      "id": "evidence",
+      "score": 2,
+      "explanation": "Support consists of general assertions and hypotheticals, such as weather glitching sensors and hackers accessing personal information. There are no quotations, specific details or acknowledged sources from the reading, so the claims lack relevant, credible evidence (level 2)."
+     },
+     {
+      "id": "reasoning",
+      "score": 2,
+      "explanation": "The reasoning is brief and largely restates the claims, for example 'This creates even more danger for the passengers.' There is little elaborated analysis of why each risk outweighs the benefits (level 2)."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "There is an introduction and two body paragraphs, but no separate conclusion; the essay ends with one closing sentence in the last body paragraph. The second body paragraph shifts among several ideas (hacking, accidents, blame, fraud) instead of organizing around one distinct claim (level 2)."
+     },
+     {
+      "id": "rebuttal",
+      "score": 2,
+      "explanation": "The essay briefly acknowledges that self-driving cars could make society more efficient. It does not explain that view or argue why it is unconvincing beyond saying there are 'too many unknown factors' (level 2)."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Some word choices are specific, such as 'inclement weather' and 'personal information of car owners.' Others are general or vague, such as 'provide problems,' 'confounding factors,' 'unknown factors within this world,' and 'wreak massive havoc' (level 3)."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "Most sentences are clear. A few are awkward or unclear, such as the opening sentence's claim that technology is overtaking human development, and 'too many unknown factors within this world' (level 3)."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "There are several errors that do not obscure meaning: 'everyday' used for 'every day,' 'self-driving cars only adds,' 'unexpected problem,' and 'a computer software' (level 3)."
+     }
+    ],
+    "feedback": "Your position against self-driving cars is clear, and you identify two real concerns: hacking and software or sensor malfunction. To strengthen the essay:\n(1) Ground every claim in the assigned article. Quote or cite specific facts, examples, or statistics, then explain how they prove your point.\n(2) Give each body paragraph one focused claim. Your second paragraph jumps from hacking to accidents to liability to fraud, and liability could be its own paragraph.\n(3) Develop your reasoning beyond restating the claim. Explain why the risk is serious and why it outweighs the benefits.\n(4) Write a full rebuttal. Explain the efficiency argument fairly, then argue specifically why it does not outweigh the dangers.\n(5) Add a separate conclusion that restates your thesis and ties your claims together.\n(6) Either develop the 'terrorist attacks' point from your thesis or remove it.\n(7) Proofread for errors such as 'everyday' versus 'every day' and subject-verb agreement.",
+    "usedMetadata": [],
+    "total": 26
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "prompt",
+      "score": 2,
+      "explanation": "Takes a clear stance and stays on topic, but never draws explicitly on the assigned reading. It engages no opposing view beyond a passing concession about efficiency. Per the prompt note, omitting both the reading and an opposing view earns 2."
+     },
+     {
+      "id": "thesis",
+      "score": 3,
+      "explanation": "The last sentence of the introduction clearly states an against stance, citing danger and vulnerability to attacks. It is serviceable but not especially nuanced or original, which fits level 3."
+     },
+     {
+      "id": "claims",
+      "score": 2,
+      "explanation": "There are roughly two claims: hacking/security risk and technical malfunction. The first body paragraph also mixes in accidents, blame and fraud, so its claim is diffuse. Overlap and unclear focus fit level 2."
+     },
+     {
+      "id": "evidence",
+      "score": 1,
+      "explanation": "No quotations, statistics or attributed examples from the reading appear. The claims rest on assertion, with only a vague mention of weather affecting sensors. Course norms say to choose the lower level when torn, so this gets 1."
+     },
+     {
+      "id": "reasoning",
+      "score": 2,
+      "explanation": "The hacking paragraph offers a brief causal chain: hackers access the system, control cars and steal data. Most other points (blame, fraud, malfunction) are bare assertions. This fits level 2 as applied in the reasoning note."
+     },
+     {
+      "id": "organization",
+      "score": 2,
+      "explanation": "There is an introduction and two body paragraphs, but no separate conclusion. The first body paragraph also drifts across several ideas. A missing section fits level 2."
+     },
+     {
+      "id": "rebuttal",
+      "score": 1,
+      "explanation": "Only folded concessions appear ('Though self-driving cars would make society more efficient...'). No opposing position is named and answered. Per the rebuttal note and anchor, this is 1."
+     },
+     {
+      "id": "precision",
+      "score": 3,
+      "explanation": "Some word choices are specific ('inclement weather', 'wreak massive havoc'). Others are general or vague ('provide problems', 'confounding factors', 'unknown factors within this world'). This fits level 3."
+     },
+     {
+      "id": "fluency",
+      "score": 3,
+      "explanation": "The prose is generally clear and readable, with a few slips ('self-driving cars only adds', 'a computer software'). Per the fluency note, readable prose with a few slips earns 3."
+     },
+     {
+      "id": "conventions",
+      "score": 3,
+      "explanation": "There are scattered slips: 'everyday' used for 'every day', 'cars only adds', 'unexpected problem', 'a computer software', and a missing comma. They are isolated within fluent prose, so per the conventions note this is 3."
+     }
+    ],
+    "feedback": "You state a clear position early. The point about hacking and personal data is a promising line of argument. To strengthen the essay: (1) Quote or cite specific facts from the assigned article for each claim. (2) Give each body paragraph one focused claim, and explain step by step how your evidence proves it. (3) Add a paragraph that presents the strongest pro argument, such as safety or efficiency, and directly refutes it. (4) Write a real conclusion. (5) Proofread for agreement errors ('cars only add') and word choices ('every day', 'unexpected problems').",
+    "usedMetadata": [
+     "norms-1",
+     "prompt-2",
+     "rebuttal-1",
+     "reasoning-2",
+     "fluency-1",
+     "conventions-2",
+     "rebuttal-a1"
+    ],
+    "total": 22
+   },
+   "gradedAt": "2026-12-01T19:03",
+   "mode": "replay",
+   "metadataUsed": true
+  }
+ }
+}

@@ -1,0 +1,201 @@
+{
+  "assignment": "essay-1",
+  "generatedFrom": {
+    "split": "backend/split.json",
+    "chunks": [],
+    "run": "data/runs/baseline-chunk1",
+    "grader": "basic",
+    "method": "calibrate.py generate",
+    "model": "claude-opus-5-5",
+    "date": "2026-12-01T17:59",
+    "targets": [
+      "fluency",
+      "conventions",
+      "rebuttal",
+      "prompt"
+    ],
+    "revisions": [
+      {
+        "run": "data/runs/round1-chunk2",
+        "round": 2,
+        "date": "2026-12-01T18:11",
+        "targets": [
+          "prompt",
+          "reasoning",
+          "conventions"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    {
+      "id": "norms-1",
+      "criterion": null,
+      "round": 1,
+      "note": "Course norms: the raters in this course scored strictly. Across 23 past essays the mean total was 23 out of 40, with a range of 16 to 35.5. A 4 was given in 0% to 35% of ratings depending on the criterion, and never for evidence. A 2 was the most common score on thesis, claims, evidence, reasoning, organization, precision, fluency, conventions. When torn between two levels, the raters chose the lower one.",
+      "evidence": "Computed from the human score distribution of 23 essays."
+    },
+    {
+      "id": "fluency-1",
+      "criterion": "fluency",
+      "round": 1,
+      "note": "Fluency: Raters scored strictly and almost never gave a 4; clean, varied, readable prose typically earned a 3, and an essay with a few slips also still earned a 3. A 2 was the most common score. Raters gave it when awkward or ungrammatical phrasing recurred across the essay (wrong verb forms, missing words, fragments, run-ons, misused idioms such as 'need be answered' or 'Many of car accidents'), even if each error was minor and the argument stayed easy to follow. A 1 went to essays with pervasive grammar and idiom errors in most paragraphs, even when the overall position was still recoverable, so 'the point is understandable' did not by itself lift an essay to 2. Long, dense sentences that stack colon-introduced lists and abstractions were not rewarded as fluent; one such polished-sounding essay received a 1 and a 2.",
+      "evidence": "Of 46 human ratings across 23 essays, only 2 were 4s (never from both raters), while 25 were 1s or 2s; the 5 essays a strict reading might call fully clear (level 4) drew human means of 1.5 to 3; and 5 essays with only a handful of awkward phrases each received an agreed 2."
+    },
+    {
+      "id": "rebuttal-1",
+      "criterion": "rebuttal",
+      "round": 1,
+      "note": "Rebuttal: Raters treated 1 as the default and scored it far more often than any other level. Essays that surveyed pros and then cons, or opened with the other side's reasons only to pivot to their own case, got 1, even when those reasons were described at length. A one-sentence concession folded into the writer's own argument (\"While I admit...\", \"Yes, flaws will be found... but\") also got 1, even when it carried a brief counter-claim. Scores of 2 or higher went only to essays that named an opposing position as such and answered its specific reasons, and raters often split on those essays, ranging from 2 to 4. Do not award 3 just because the other side's reasons are explained; that alone earned 1.",
+      "evidence": "25 of 46 human scores were 1, and both raters gave 1 to 10 of 23 essays, eight of which were otherwise judged to merit a 3 for explaining the other side; the human mean was 1.83."
+    },
+    {
+      "id": "prompt-2",
+      "criterion": "prompt",
+      "round": 2,
+      "note": "Prompt: Raters read 'all parts of the prompt' as committing to a position on self-driving cars, drawing on the assigned reading, and engaging an opposing view; a 4 required all three plus sustained focus, though thin citation or a weak rebuttal was still accepted. Essays whose body paragraphs surveyed advantages and disadvantages evenhandedly and reached a verdict, hedge, or prediction only in the conclusion received 3, not 4. A late thesis earned 4 only when the body had already argued one side, and a long generic preamble before the thesis also held essays at 3. Raters gave 2 when the essay omitted both the reading and any opposing view, even if it stayed on topic, and when roughly half the essay drifted to a neighboring subject (electric cars, fossil fuels, a film retelling) or never argued at all.",
+      "evidence": "The five essays that reached a stance only in their final paragraph after a two-sided survey received 3 in 9 of 10 rater scores and never 4; the one-sided essay with no reading evidence and no counterargument received 2 from both raters; overall, raters gave 4 in only 16 of 46 scores."
+    },
+    {
+      "id": "reasoning-2",
+      "criterion": "reasoning",
+      "round": 2,
+      "note": "Reasoning: Raters judged the logic of the essay's main argumentative moves, not a tally of every listed benefit, so a paragraph listing several brief pros counted as supporting detail rather than as separate unsupported claims. They gave 3 when the central claim had a developed cause-and-effect chain or concrete evidence (statistics, a step-by-step mechanism) and the counterargument rebuttal had at least a brief logical link (e.g., the job market has evolved before), even if secondary points stayed thin. They gave 2 when only one point was explained and the rest were bare assertions or emphatic certainty ('absolutely no way to ensure'). They gave 1, not 2, when the reasoning was mostly enthusiasm, sarcasm, insults, an off-topic anecdote standing in for argument, or a dismissal of objections ('engineers will figure it out'), even if a sentence or two of explanation appeared; 4 was rare and reserved for sustained, elaborated analysis throughout.",
+      "evidence": "Both raters gave 1 on three essays the grader scored 2 (writers 15, 18, 45), both gave 3 on three essays the grader scored 2 (writers 1, 6, 43), and both gave 2 on one essay the grader scored 3 (writer 32), out of 23 essays with human scores mostly at 2 (23 of 46 ratings)."
+    },
+    {
+      "id": "conventions-2",
+      "criterion": "conventions",
+      "round": 2,
+      "note": "Conventions: Raters judged error density and kind across the whole essay rather than a raw count; 2 was the most common score, but four or more errors did not automatically mean 2. A 1 went to essays where nonnative-pattern grammar errors (agreement, word forms, missing articles or subjects, garbled clauses such as 'have already seen some tested self-driving cars are running') recurred in nearly every paragraph, often several per paragraph, even when each sentence's meaning could still be worked out. A 2 went to essays with errors in most paragraphs, including repeated patterns such as missing commas throughout compound and introductory clauses or dropped subjects ('so have a big cost advantage'), even if the prose was otherwise plain and clear. A 3 went to fluent, idiomatic essays whose slips were scattered, roughly one per paragraph or fewer, even when they totaled five to seven: typos ('thigns'), homophones ('breaking', 'their affect'), a doubled word, an unclosed quotation mark, a missing hyphen, or an odd idiom ('uneducated of'). A 4 was rare and went only to near-clean essays; raters split on many 2-versus-3 cases, so borderline essays were best placed by asking whether the errors were a recurring pattern (2) or isolated slips in fluent prose (3).",
+      "evidence": "Both raters gave 1 to two essays with recurring nonnative errors in nearly every paragraph, 2 to an essay with pervasive missing commas and dropped subjects, and 3 to two long fluent essays that each had five to seven scattered slips; overall, 25 of 46 human scores were 2, 15 were 3, 5 were 1, and 1 was 4."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "fluency-a1",
+      "criterion": "fluency",
+      "score": 1,
+      "writer": 64,
+      "draft": 1,
+      "span": [
+        1656,
+        1919
+      ],
+      "comment": "Errors like these (wrong verb forms, misused prepositions, stacked fragments) recur in nearly every paragraph. Both raters gave a 1 even though the writer's stance can be followed, because the error density made many sentences hard to read."
+    },
+    {
+      "id": "rebuttal-a1",
+      "criterion": "rebuttal",
+      "score": 1,
+      "writer": 34,
+      "draft": 1,
+      "span": [
+        1504,
+        1822
+      ],
+      "comment": "Both raters gave 1. A single concession-and-response sentence buried in a body paragraph was not treated as a rebuttal, even though it gestured at a counter-claim."
+    },
+    {
+      "id": "rebuttal-a1-1",
+      "criterion": "rebuttal",
+      "score": 1,
+      "writer": 22,
+      "draft": 1,
+      "span": [
+        1200,
+        1326
+      ],
+      "comment": "Both raters gave 1. The essay laid out the benefits in detail and then simply switched to risks. A balanced pros/cons structure, with no direct answer to the benefits, counted as no rebuttal."
+    },
+    {
+      "id": "prompt-a3",
+      "criterion": "prompt",
+      "score": 3,
+      "writer": 24,
+      "draft": 1,
+      "span": [
+        3317,
+        3637
+      ],
+      "comment": "The essay stays on topic but spends its body on a balanced pros/cons list and only hedges toward a position here at the end, so raters treated the argumentative part as partly met."
+    },
+    {
+      "id": "prompt-a2-1",
+      "criterion": "prompt",
+      "score": 2,
+      "writer": 78,
+      "draft": 1,
+      "span": [
+        1439,
+        1758
+      ],
+      "comment": "This is typical of the whole essay: unsupported assertion with no use of the reading and no opposing view anywhere. Raters scored it a 2 despite a clear pro stance and steady topic focus."
+    },
+    {
+      "id": "reasoning-a3",
+      "criterion": "reasoning",
+      "score": 3,
+      "writer": 6,
+      "draft": 1,
+      "span": [
+        1657,
+        1991
+      ],
+      "comment": "This is a clear step-by-step mechanism tying the claim to its outcome. Together with a brief but logical rebuttal on jobs, it earned 3 even though the safety and disability claims were only asserted."
+    },
+    {
+      "id": "reasoning-a1-1",
+      "criterion": "reasoning",
+      "score": 1,
+      "writer": 18,
+      "draft": 1,
+      "span": [
+        791,
+        1063
+      ],
+      "comment": "Objections are waved away rather than reasoned through, and the rest of the essay is enthusiasm and insults. Raters scored this 1, not 2."
+    },
+    {
+      "id": "conventions-a1",
+      "criterion": "conventions",
+      "score": 1,
+      "writer": 78,
+      "draft": 1,
+      "span": [
+        602,
+        947
+      ],
+      "comment": "Every sentence carries a nonnative grammar error: a missing article, inverted word order, a stray comma, a missing possessive, and 'every data'. This density continued throughout the essay. Raters gave 1 even though the meaning can be recovered."
+    },
+    {
+      "id": "conventions-a3-1",
+      "criterion": "conventions",
+      "score": 3,
+      "writer": 24,
+      "draft": 1,
+      "span": [
+        1820,
+        1941
+      ],
+      "comment": "The slips are an isolated typo and a 'less'/'fewer' choice inside otherwise fluent, idiomatic prose. Similar scattered slips ('breaking', 'their affect') appeared about once per paragraph, which kept the essay at 3 despite five or more total errors."
+    }
+  ],
+  "dropped": [],
+  "history": [
+    {
+      "id": "prompt-1",
+      "criterion": "prompt",
+      "round": 1,
+      "note": "Prompt: Raters scored this criterion on whether the essay argued a position on self-driving cars and stayed on that topic. They did not deduct here for thin or uncited evidence from the reading, for a thesis that appeared late, or for weak rebuttals, since those belong to other criteria. Essays that took a stance, even one arriving only in the final paragraph, and kept to self-driving cars throughout routinely received 4. Raters reserved 2 for essays that drifted, such as an extended pop-culture opening or long side tangents, or that never really argued. They were occasionally stricter than the essay's checklist coverage suggested: one essay with quoted sources, claims and a counterpoint received 2 and 3.",
+      "evidence": "Across 23 essays, 12 were scored below the raters' average and only 5 above. All 5 essays both raters gave a 4 had been marked down to 2 or 3 mainly for missing reading citations or a late stance."
+    },
+    {
+      "id": "conventions-1",
+      "criterion": "conventions",
+      "round": 1,
+      "note": "Conventions: Raters scored this criterion strictly, and their most common score was 2, not 3. An essay with roughly four or more distinct grammar errors (subject-verb agreement, missing articles or verbs, wrong word forms such as 'much high' or 'less accidents') usually received 2 even when every sentence was understandable. A 1 went to essays where nonnative-pattern errors were dense and stacked within sentences (missing verbs, word confusions like 'maybe' for 'may be' or 'principal' for 'principle', tangled clauses), so that passages had to be reread, even though the overall point could still be recovered. A 3 required only a handful of minor slips (a comma splice, a hyphenation inconsistency, one agreement error), and 4 was rare: polished essays with even one to three slips (a fragment, 'concerned of', '150 years has passed') often drew 2 or 3. Raters were occasionally lenient when the slips were obvious typos or mechanical inconsistencies rather than grammar problems; one essay with a stray 'I have a made', missing commas, and uneven hyphenation still received 4 from both.",
+      "evidence": "Across 23 essays the human scores averaged 2.48 against the course scale's upper levels being reached only 4 times (4 of 46 rater scores were 4, versus 20 scores of 2), and on 5 essays both raters gave 2 where several-error lists had been treated as 3, while only 1 essay was scored above the level a several-error reading suggested."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "assignment": "essay-1",
+  "generatedFrom": {
+    "split": "backend/split.json",
+    "chunks": [1],
+    "method": "hand-written from the chunk 1 disagreement table and the rubric-only grader's explanations (experiment 3)",
+    "baselineRun": "data/runs/baseline-chunk1",
+    "model": "claude-opus-5-5",
+    "date": "2026-12-01"
+  },
+  "notes": [
+    {
+      "id": "norms-1",
+      "criterion": null,
+      "round": 1,
+      "note": "Course norms: the raters in this course scored strictly. Across 23 past essays the mean total was 23 out of 40, with a range of 16 to 35.5. A 4 was uncommon on every criterion (given in 4% to 35% of ratings depending on the criterion) and was never given for evidence. A 2 was the most common score on thesis, claims, evidence, reasoning, organization, precision, fluency, and conventions. When torn between two levels, the raters chose the lower one.",
+      "evidence": "Chunk 1 human score distribution; rubric-only grader scored 5.2 points above the raters on average and higher on 9 of 10 criteria."
+    },
+    {
+      "id": "fluency-1",
+      "criterion": "fluency",
+      "round": 1,
+      "note": "Fluency: an essay with a handful of awkward, unidiomatic, or hard-to-parse sentences was scored 2, not 3, even when the overall point was easy to follow. The raters gave 3 only when nearly every sentence read cleanly, and 4 almost never (2 of 46 ratings). An essay with several awkward sentences, or non-native phrasing throughout, was scored 1.",
+      "evidence": "Rubric-only grader gave 3 ('most sentences clear, a few awkward') to 19 essays; the raters' mean for those was 2.2, and 5 of them received a 1 from at least one rater."
+    },
+    {
+      "id": "conventions-1",
+      "criterion": "conventions",
+      "round": 1,
+      "note": "Conventions: if you can list five or more distinct grammar, spelling, agreement, or punctuation errors across the essay, the raters scored it 2, even when none of the errors obscured meaning. A 3 was given when the errors were few (roughly two or three minor slips). A 4 required an essay with at most one or two trivial slips. Comma splices, missing articles, subject-verb disagreement, and wrong word forms all counted as errors.",
+      "evidence": "Rubric-only grader gave 3 for 'several errors, none obscure meaning' in 15 essays; the raters' mean for those was 2.1. It gave 4 for 'few errors' in 7 essays; the raters' mean was 2.9."
+    },
+    {
+      "id": "rebuttal-1",
+      "criterion": "rebuttal",
+      "round": 1,
+      "note": "Rebuttal: describing the opposing view, however thoroughly, is not a rebuttal. The raters scored 1 whenever the essay presented the other side's reasons but did not argue against them, or only answered with a bare assertion such as 'the risk is small'. A 2 required at least one direct, specific counter to an opposing point. A 3 required the counter to be developed with reasons or examples, and a 4 required that for the main opposing points. Over half of all rebuttal ratings were 1.",
+      "evidence": "Rubric-only grader gave 3 to 18 essays for 'acknowledges the opposing view and partly responds'; the raters gave 1 to 8 of those from both raters and a mean of 1.9 overall."
+    },
+    {
+      "id": "prompt-1",
+      "criterion": "prompt",
+      "round": 1,
+      "note": "Prompt: this criterion is only about whether the essay stays on the topic of self-driving cars and argues a side. Do not deduct here for missing evidence from the reading, a thesis that appears late, few claims, or a weak rebuttal; those are scored under evidence, thesis, claims, and rebuttal. An essay that argues for or against self-driving cars from start to finish got a 4 even with no reference to the reading. A 3 was given when the essay was on topic but read partly as a neutral pros-and-cons overview or wandered for a paragraph. No past essay received a 1.",
+      "evidence": "Rubric-only grader gave 2 or 3 to 11 essays citing 'no evidence from the reading' or 'thesis not near the beginning'; the raters gave those essays 3.5 on average, and 8 of them a 4 from at least one rater."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "fluency-a1",
+      "criterion": "fluency",
+      "score": 1,
+      "writer": 64,
+      "draft": 1,
+      "span": [0, 700],
+      "comment": "Both raters gave fluency 1. The point is understandable, but phrasing such as 'might drive tiredly', 'the self-driving cars also takes care', and 'little things that bugging us' recurs throughout."
+    },
+    {
+      "id": "fluency-a3",
+      "criterion": "fluency",
+      "score": 3,
+      "writer": 51,
+      "draft": 1,
+      "span": [0, 700],
+      "comment": "Both raters gave fluency 3. Sentences are varied and read cleanly; this is what a 3 looks like in this course, and the raters did not go to 4 for it."
+    },
+    {
+      "id": "conventions-a2",
+      "criterion": "conventions",
+      "score": 2,
+      "writer": 34,
+      "draft": 1,
+      "span": [0, 700],
+      "comment": "Both raters gave conventions 2. Meaning is clear, but the essay has several errors of the kind 'since decades ago', 'human's life', 'public transportations'."
+    },
+    {
+      "id": "conventions-a4",
+      "criterion": "conventions",
+      "score": 4,
+      "writer": 35,
+      "draft": 1,
+      "span": [0, 700],
+      "comment": "Raters gave conventions 4 and 3. Only a couple of trivial slips in the whole essay."
+    }
+  ]
+}
