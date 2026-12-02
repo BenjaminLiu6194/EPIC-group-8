@@ -14,12 +14,12 @@ export default function AISettings({ a }: { a: Assignment }) {
         <label>
           Model
           <input value={data?.model ?? ''} readOnly />
-          <span className="small">Set with ANTHROPIC_MODEL in backend/.env. Restart the backend to change it.</span>
+          <span className="small">Set with MODEL_PROVIDER and ANTHROPIC_MODEL or FIREWORKS_MODEL in backend/.env. Restart the backend to change it.</span>
         </label>
         <label>
           Effort
           <input value="medium" readOnly />
-          <span className="small">Adaptive thinking, structured JSON output.</span>
+          <span className="small">Per-role effort; structured JSON output on both providers.</span>
         </label>
         <label className="check">
           <input type="checkbox" checked={useMetadata} onChange={e => setUseMetadata(e.target.checked)} /> Grade with calibration metadata when present
