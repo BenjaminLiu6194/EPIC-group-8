@@ -294,7 +294,7 @@ def main(argv=None):
     if a.cmd == 'grade':
         import app
         if not app.has_credentials():
-            sys.exit('ANTHROPIC_API_KEY missing in backend/.env')
+            import providers; sys.exit(providers.missing_credentials_message() + ' Set it in backend/.env.')
         asg = assignment(a.assignment)
         split = datasets.split(asg)
         if a.writers:

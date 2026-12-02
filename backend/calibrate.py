@@ -56,16 +56,11 @@ REVISE_SYSTEM = SYSTEM + (
 
 
 def call_model(system, payload, label):
-    import anthropic, app
-    result = anthropic.Anthropic(timeout=300, max_retries=2).beta.messages.create(
-        model=app.MODEL, max_tokens=16000,
-        betas=['server-side-fallback-2026-07-01'], fallbacks='default',
-        output_config={'effort': 'high', 'format': {'type': 'json_schema', 'schema': NOTE_SCHEMA}},
-        system=system,
-        messages=[{'role': 'user', 'content': json.dumps(payload)}])
-    if result.stop_reason != 'end_turn':
-        raise RuntimeError(f'{label}: model stopped with {result.stop_reason}')
-    return json.loads(next(b.text for b in result.content if b.type == 'text'))
+    import providers
+    try:
+        return providers.complete_json(system, json.dumps(payload), NOTE_SCHEMA, role='notes', timeout=300, max_retries=2)
+    except providers.GradingError as e:
+        raise RuntimeError(f'{label}: {e}')
 
 
 # ------------------------------------------------------------------ diagnosis (code)
@@ -313,7 +308,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     import app
     if not a.dry and not app.has_credentials():
-        sys.exit('ANTHROPIC_API_KEY missing in backend/.env')
+        import providers; sys.exit(providers.missing_credentials_message() + ' Set it in backend/.env.')
     asg = experiment.assignment(a.assignment) if a.assignment else None
     if a.cmd == 'generate':
         generate(a.run, a.out, a.grader, a.top, a.min_excess, a.full_text, a.dry, assignment=asg)
