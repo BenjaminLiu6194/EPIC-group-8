@@ -14,7 +14,7 @@ Measure whether an AI grader informed by a course's past human grading agrees wi
 
 **Experiment runner.** `backend/experiment.py` grades a chunk or the test set, resumes after failures, and computes every metric below in pure Python. `grade --chunk N --name X [--metadata file] [--both]`, then `metrics` and `disagreements` on `data/runs/X`.
 
-**Grading metadata.** For the essay, produced by `backend/calibrate.py` from a graded run (see the 2026-12-01 log entries). For the quiz, hand-written notes in `backend/questions.json`. Forms, per the charter:
+**Grading metadata.** Produced by `backend/calibrate.py` from a graded run (see the 2026-12-01 log entries). Forms, per the charter:
 
 1. Grading notes the model writes for itself about patterns in human grading.
 2. Modified reference solutions that accept what human graders accepted.
@@ -24,7 +24,7 @@ Measure whether an AI grader informed by a course's past human grading agrees wi
 
 | Name | Location | Size | Scores | Feedback text | Status |
 |---|---|---|---|---|---|
-| Synthetic fixtures | `backend/questions.json` | 3 questions, 1 example each | hand-written | hand-written note per question | demo only, not for measurement |
+| Synthetic quiz fixtures | removed 2026-12-01 | 3 questions | hand-written | hand-written note per question | was the original demo; dropped once the essay assignment covered everything |
 | ArgRewrite V.2 | `data/argrewrite/` (gitignored) | 86 writers x 3 drafts = 258 essays | 10 criteria, 1-4 scale, two raters (`c_` and `m_` columns in `meta-data/Scores/scores.xlsx`), total out of 40 | expert feedback on draft 1 only, 86 Word files | downloaded 2026-11-30, split generated 2026-12-01 |
 | SEFORA | not downloaded | 564 college drafts, 5,684 inline instructor annotations | per rubric item | span-anchored inline + overall comments | candidate, CC BY-NC 4.0, github.com/ShayanPey/SEFORA |
 | Exposía | not downloaded | 171 exposés, 767 reviews (2nd release) | 36 criteria | instructor justifications in 2nd cohort | candidate, access via TU Darmstadt repository unconfirmed |

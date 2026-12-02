@@ -13,7 +13,7 @@ function Catalog({ a, aid }: { a: Assignment; aid: string }) {
     <>
       <h1>Grade</h1>
       <p className="small">
-        {a.kind === 'argrewrite' ? 'Student names are fictional. Essays are real student writing from the ArgRewrite corpus; keep them inside the app.' : 'One prepared response per question.'}
+        Student names are fictional. Essays are real student writing from the ArgRewrite corpus; keep them inside the app.
       </p>
       <ErrorBox msg={error} />
       {loading && <Loading />}
@@ -56,7 +56,7 @@ function StudentDetail({ a, aid, sid, reloadAssignment }: { a: Assignment; aid: 
   const { data: sub, error, loading, reload } = useAsync(() => api.submission(aid, sid), [aid, sid]);
   const [busy, setBusy] = useState(false);
   const [gradeError, setGradeError] = useState('');
-  const rubric: RubricItem[] = (sub?.rubric || a.rubric || []) as RubricItem[];
+  const rubric: RubricItem[] = a.rubric || [];
   async function regrade() {
     setBusy(true);
     setGradeError('');
@@ -103,12 +103,6 @@ function StudentDetail({ a, aid, sid, reloadAssignment }: { a: Assignment; aid: 
           )}
           <div className="detail">
             <div className="essay">
-              {sub.prompt && (
-                <>
-                  <p className="eyebrow">QUESTION</p>
-                  <p>{sub.prompt}</p>
-                </>
-              )}
               <p className="eyebrow">SUBMISSION</p>
               <pre>{sub.text}</pre>
               {sub.feedback && (

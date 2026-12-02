@@ -1,10 +1,10 @@
-// The original comparison page, now a tab. Always live: it calls the model (or the offline demo for the quiz's prepared example).
+// The original comparison page, now a tab. Always live: it calls the model .
 import React, { useEffect, useState } from 'react';
 import { Assignment, Comparison, HumanScores, Note, RubricItem, api } from '../api';
 import { ErrorBox, GraderCard, HumanCard, useAsync } from '../ui';
 
 export default function Compare({ a, sid }: { a: Assignment; sid?: string }) {
-  return a.kind === 'questions' ? <QuizCompare a={a} /> : <EssayCompare a={a} initialSid={sid} />;
+  return <EssayCompare a={a} initialSid={sid} />;
 }
 
 function Results({ result, rubric, notes, human, busy, error }: { result: Comparison | null; rubric: RubricItem[]; notes: Note[]; human: HumanScores | null; busy: boolean; error: string }) {
@@ -18,57 +18,6 @@ function Results({ result, rubric, notes, human, busy, error }: { result: Compar
         {human && <HumanCard human={human} rubric={rubric} />}
       </div>
     </div>
-  );
-}
-
-function QuizCompare({ a }: { a: Assignment }) {
-  const qs = a.questions || [];
-  const [id, setId] = useState(qs[0]?.id ?? '0');
-  const [text, setText] = useState('');
-  const [result, setResult] = useState<Comparison | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const q = qs.find(x => x.id === id);
-  async function run() {
-    setBusy(true); setError(''); setResult(null);
-    try {
-      setResult(await api.compareLegacy(id, text));
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Request failed');
-    } finally {
-      setBusy(false);
-    }
-  }
-  return (
-    <>
-      <h1>Compare graders</h1>
-      <div className="workspace">
-        <section>
-          <label htmlFor="question">Choose a question</label>
-          <select id="question" value={id} onChange={e => { setId(e.target.value); setText(''); setResult(null); setError(''); }}>
-            {qs.map(x => <option key={x.id} value={x.id}>{x.title}</option>)}
-          </select>
-          {q && (
-            <>
-              <h2>{q.prompt}</h2>
-              <details>
-                <summary>Reference solution & rubric</summary>
-                <p>{q.reference}</p>
-                {q.rubric.map(r => <p key={r.id}>{r.label} <b>{r.max} pts</b></p>)}
-              </details>
-              <div className="editorhead">
-                <label htmlFor="answer">Student response</label>
-                <button className="link" disabled={busy} onClick={() => { setText(q.examples[0].response); setResult(null); }}>Load prepared example</button>
-              </div>
-              <textarea id="answer" value={text} maxLength={10000} onChange={e => { setText(e.target.value); setResult(null); }} placeholder="Explain your reasoning here…" />
-              <button className="primary" disabled={busy || !text.trim()} onClick={run}>{busy ? 'Comparing graders…' : 'Compare graders'}</button>
-              <p className="small">Synthetic teaching examples. Scores are demonstrations, not student records.</p>
-            </>
-          )}
-        </section>
-        {q && <Results result={result} rubric={q.rubric} notes={q.metadata} human={null} busy={busy} error={error} />}
-      </div>
-    </>
   );
 }
 

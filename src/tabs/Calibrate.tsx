@@ -48,7 +48,6 @@ export default function Calibrate({ a, aid, reload }: { a: Assignment; aid: stri
       <p className="small">
         Upload past graded work from this course: the essays and their human scores. The system grades them rubric-only, compares to the human scores, ranks the criteria where it disagrees more than the raters disagree with each other, and writes notes for those. The notes then feed every AI grading run on this assignment.
       </p>
-      {a.kind === 'questions' && <p className="small">The quiz already carries its notes in questions.json. Calibration is meaningful for the essay assignment.</p>}
       <div className="block">
         <label className="dropzone">
           <input type="file" accept=".zip" multiple={replay} onChange={e => setFiles(Array.from(e.target.files || []))} />
@@ -57,7 +56,7 @@ export default function Calibrate({ a, aid, reload }: { a: Assignment; aid: stri
           {!replay && <span className="small">Live: the zip needs scores.csv (id, then c_&lt;criterion&gt; and m_&lt;criterion&gt; or a single &lt;criterion&gt; column) and essays/&lt;id&gt;.txt. Build one with: python backend/argrewrite.py export-upload --chunks 1 --out data/uploads/chunk1.zip</span>}
         </label>
         <button className="primary narrow" disabled={running} onClick={launch}>{running ? 'Calibrating…' : 'Launch calibration'}</button>
-        {replay && !a.prerun?.metadata && a.kind === 'argrewrite' && (
+        {replay && !a.prerun?.metadata && (
           <p className="small">No pre-run metadata file exists at backend/metadata/{aid}.json. Replay will report that.</p>
         )}
       </div>

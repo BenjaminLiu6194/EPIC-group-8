@@ -8,8 +8,8 @@ export default function Metadata({ a }: { a: Assignment }) {
   const { data: results } = useAsync(() => api.results(a.id), [a.id, a.gradedCount]);
   const gradedAligned = Object.values(results || {}).map(r => r.aligned).filter(s => s && !isError(s));
   const usage = (id: string) => gradedAligned.filter(s => s && !isError(s) && s.usedMetadata.includes(id)).length;
-  const criteria = a.kind === 'questions' ? (a.questions || []).map(q => ({ id: q.id, label: q.title })) : (a.rubric || []).map(r => ({ id: r.id, label: r.label }));
-  const keyOf = (x: { criterion?: string | null; questionId?: string }) => (a.kind === 'questions' ? x.questionId : x.criterion) || '';
+  const criteria = (a.rubric || []).map(r => ({ id: r.id, label: r.label }));
+  const keyOf = (x: { criterion?: string | null }) => x.criterion || '';
   return (
     <>
       <h1>Metadata</h1>

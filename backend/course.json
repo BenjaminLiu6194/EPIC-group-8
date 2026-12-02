@@ -8,22 +8,8 @@
   },
   "assignments": [
     {
-      "id": "quiz-1",
-      "title": "Short-answer quiz 1",
-      "kind": "questions",
-      "source": "questions.json",
-      "description": "Three short conceptual questions with reference solutions. Synthetic fixtures for exercising the grader on an ordinary assignment.",
-      "due": "2026-10-09T23:59:00",
-      "settings": {
-        "latePolicy": "10% per day, up to 3 days",
-        "anonymousGrading": false,
-        "released": true
-      }
-    },
-    {
       "id": "essay-1",
       "title": "Argumentative essay: self-driving cars, draft 1",
-      "kind": "argrewrite",
       "draft": 1,
       "description": "First draft of a persuasive essay written after reading an assigned article on self-driving cars. Scored by two trained raters on ten criteria.",
       "due": "2026-11-13T23:59:00",

@@ -41,7 +41,7 @@ Checklist for demo day. Environment setup is in `README.md`; this assumes it is 
 
 ## Suggested order
 
-1. Course home: two assignments, the essay one "Not started".
+1. Course home: the essay assignment, "Not started".
 2. Open the essay assignment. Rubric tab: ten criteria, four levels.
 3. Grade tab: the catalog of 17 students with human totals and no AI scores yet.
 4. Calibrate: with the switch off, drop in `chunk1.zip` and launch, or with the switch on, launch for the instant version. Either way the steps complete and the notes are saved.

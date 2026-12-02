@@ -1,9 +1,8 @@
 """CourseAligned backend.
 
-Course-shaped API over two assignments (see TODO.md): a synthetic short-answer quiz and the
-ArgRewrite essay. Two graders share one prompt; the aligned grader also receives grading
-metadata. Per-assignment state (saved metadata, AI results) lives under data/state/ and is
-gitignored. The original /api/questions and /api/compare routes are kept for the first UI.
+Course-shaped API over the ArgRewrite essay assignment (see TODO.md). Two graders share one
+prompt; the aligned grader also receives grading metadata. Per-assignment state (saved metadata,
+AI results) lives under data/state/ and is gitignored.
 """
 import json, os, threading
 from concurrent.futures import ThreadPoolExecutor
@@ -19,7 +18,6 @@ HERE = Path(__file__).resolve().parent
 load_dotenv(HERE / '.env')
 app = Flask(__name__)
 
-QUESTIONS = json.loads((HERE / 'questions.json').read_text())
 COURSE = json.loads((HERE / 'course.json').read_text())
 ASSIGNMENTS = {a['id']: a for a in COURSE['assignments']}
 STATE_DIR = HERE.parent / 'data' / 'state'
@@ -237,13 +235,7 @@ def assignment_or_404(aid):
 
 
 def grading_context(a):
-    if a['kind'] == 'questions':
-        raise ValueError('question assignments grade per question')
     return {'prompt': a['prompt'], 'reference': a.get('reference', []), 'rubric': a['rubric']}
-
-
-def question_context(q):
-    return {'prompt': q['prompt'], 'reference': q['reference'], 'rubric': q['rubric']}
 
 
 def roster_name(writer):
@@ -264,18 +256,12 @@ def essay_rows(a):
 
 def submission_rows(a, state):
     rows = []
-    if a['kind'] == 'questions':
-        for q in QUESTIONS:
-            sid = f'q{q["id"]}'
-            rows.append({'id': sid, 'name': roster_name(100 + int(q['id'])), 'label': q['title'],
-                         'submittedAt': mocked_submitted_at(a, sid), 'human': None, 'ai': summarize(state['results'].get(sid))})
-    else:
-        for w in essay_rows(a):
-            sid = str(w)
-            rows.append({'id': sid, 'name': roster_name(w), 'label': f'Draft {a["draft"]}',
-                         'submittedAt': mocked_submitted_at(a, sid),
-                         'human': argrewrite.human_scores(w, a['draft'])['totals'],
-                         'ai': summarize(state['results'].get(sid))})
+    for w in essay_rows(a):
+        sid = str(w)
+        rows.append({'id': sid, 'name': roster_name(w), 'label': f'Draft {a["draft"]}',
+                     'submittedAt': mocked_submitted_at(a, sid),
+                     'human': argrewrite.human_scores(w, a['draft'])['totals'],
+                     'ai': summarize(state['results'].get(sid))})
     return rows
 
 
@@ -290,13 +276,6 @@ def summarize(result):
 
 
 def submission_detail(a, sid, state):
-    if a['kind'] == 'questions':
-        q = next((q for q in QUESTIONS if f'q{q["id"]}' == sid), None)
-        if not q:
-            return None
-        return {'id': sid, 'name': roster_name(100 + int(q['id'])), 'questionId': q['id'], 'prompt': q['prompt'],
-                'reference': q['reference'], 'rubric': q['rubric'], 'text': q['examples'][0]['response'],
-                'human': None, 'feedback': None, 'result': state['results'].get(sid)}
     w = int(sid) if sid.isdigit() else None
     if w is None or w not in essay_rows(a):
         return None
@@ -311,38 +290,7 @@ def data_missing_response():
 
 
 def needs_data(a):
-    return a['kind'] == 'argrewrite' and not (argrewrite.available() and argrewrite.load_split())
-
-
-# ------------------------------------------------------------------ routes: legacy
-
-@app.get('/api/questions')
-def questions():
-    return jsonify(QUESTIONS)
-
-
-@app.post('/api/compare')
-def compare():
-    body = request.get_json(silent=True) or {}
-    q = next((q for q in QUESTIONS if q['id'] == body.get('questionId')), None)
-    response = body.get('response', '')
-    if not q:
-        return jsonify(error='Unknown question'), 404
-    if not isinstance(response, str) or not response.strip() or len(response) > 10000:
-        return jsonify(error='Enter a response of 1–10,000 characters.'), 400
-    if not has_credentials():
-        if response.strip() != q['examples'][0]['response']:
-            return jsonify(error='Live grading requires ANTHROPIC_API_KEY. Load the prepared example to explore the offline demo.'), 503
-
-        def offline(aligned):
-            scores = [3, 2] if aligned else [2, 1]
-            return dict(total=sum(scores),
-                        items=[dict(id=r['id'], score=s, explanation=q['metadata'][0]['note'] if aligned else 'Illustrative baseline: incomplete match to the reference wording or final answer.') for r, s in zip(q['rubric'], scores)],
-                        feedback='Credit reflects the demonstrated reasoning and course convention.' if aligned else 'Develop the explanation and check the final answer.',
-                        usedMetadata=['note-1'] if aligned else [])
-        return jsonify(mode='Offline demo · synthetic data', basic=offline(False), aligned=offline(True))
-    out = compare_graders(question_context(q), response, q['metadata'], student_feedback=True)
-    return jsonify(mode='Live model · synthetic course context', **out)
+    return not (argrewrite.available() and argrewrite.load_split())
 
 
 # ------------------------------------------------------------------ routes: course
@@ -352,7 +300,7 @@ def course():
     out = {'course': COURSE['course'], 'assignments': [], 'credentials': has_credentials(), 'model': MODEL}
     for a in COURSE['assignments']:
         state = load_state(a['id'])
-        item = {k: a[k] for k in ('id', 'title', 'kind', 'description', 'due', 'settings')}
+        item = {k: a[k] for k in ('id', 'title', 'description', 'due', 'settings')}
         item['dataAvailable'] = not needs_data(a)
         if item['dataAvailable']:
             rows = submission_rows(a, state)
@@ -373,8 +321,6 @@ def assignment(aid):
         return err
     state = load_state(aid)
     out = dict(a)
-    if a['kind'] == 'questions':
-        out['questions'] = QUESTIONS
     out['dataAvailable'] = not needs_data(a)
     out['hasMetadata'] = bool(state['metadata'])
     out['gradedCount'] = len(state['results'])
@@ -410,8 +356,6 @@ def get_metadata(aid):
     a, err = assignment_or_404(aid)
     if err:
         return err
-    if a['kind'] == 'questions':
-        return jsonify({'notes': [dict(n, criterion=None, questionId=q['id']) for q in QUESTIONS for n in q['metadata']], 'anchors': [], 'source': 'questions.json'})
     md = load_state(aid)['metadata']
     return jsonify(md or {'notes': [], 'anchors': [], 'generatedFrom': None})
 
@@ -516,8 +460,6 @@ def calibrate(aid):
     if err:
         return err
     if request.files.get('file'):
-        if a['kind'] != 'argrewrite':
-            return jsonify(error='Live calibration applies to the essay assignment.'), 400
         if not has_credentials():
             return jsonify(error='Live calibration requires ANTHROPIC_API_KEY. Turn on the demo switch to replay instead.'), 503
         try:
@@ -547,11 +489,7 @@ def grade_submission(a, sid, state_snapshot, single=False):
     detail = submission_detail(a, sid, state_snapshot)
     if not detail:
         return None
-    if a['kind'] == 'questions':
-        q = next(q for q in QUESTIONS if q['id'] == detail['questionId'])
-        ctx, md = question_context(q), q['metadata']
-    else:
-        ctx, md = grading_context(a), grader_metadata(a['id'])
+    ctx, md = grading_context(a), grader_metadata(a['id'])
     out = compare_graders(ctx, detail['text'], md, student_feedback=single)
     out['gradedAt'] = datetime.now().isoformat(timespec='seconds')
     out['mode'] = 'live'
@@ -602,6 +540,7 @@ def compare_route(aid):
         return err
     body = request.get_json(silent=True) or {}
     text, human = body.get('response'), None
+    ctx, md = grading_context(a), grader_metadata(aid)
     if 'submissionId' in body:
         if needs_data(a):
             return data_missing_response()
@@ -609,15 +548,6 @@ def compare_route(aid):
         if not d:
             return jsonify(error='Unknown submission'), 404
         text, human = d['text'], d['human']
-        ctx, md = (question_context(next(q for q in QUESTIONS if q['id'] == d['questionId'])), next(q for q in QUESTIONS if q['id'] == d['questionId'])['metadata']) if a['kind'] == 'questions' else (grading_context(a), grader_metadata(aid))
-    else:
-        if a['kind'] == 'questions':
-            q = next((q for q in QUESTIONS if q['id'] == body.get('questionId')), None)
-            if not q:
-                return jsonify(error='questionId required for this assignment'), 400
-            ctx, md = question_context(q), q['metadata']
-        else:
-            ctx, md = grading_context(a), grader_metadata(aid)
     if not isinstance(text, str) or not text.strip() or len(text) > 20000:
         return jsonify(error='Enter a response of 1–20,000 characters.'), 400
     if not has_credentials():

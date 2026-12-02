@@ -1,8 +1,8 @@
 # CourseAligned
 
-Research prototype for aligning AI grading with a course's own history of human grading. A React frontend and a Flask backend present a small course with two assignments. Inside each assignment, two graders can be compared side by side on the same student response: a rubric-only baseline, and an aligned grader that also receives human-readable notes about how course staff applied the rubric in the past.
+Research prototype for aligning AI grading with a course's own history of human grading. A React frontend and a Flask backend present a small course with one essay assignment. Inside it, two graders can be compared side by side on the same student response: a rubric-only baseline, and an aligned grader that also receives human-readable notes about how course staff applied the rubric in the past.
 
-The first assignment is a synthetic short-answer quiz. The second is the ArgRewrite essay corpus, which has real human scores, so the AI can be measured against them. Offline demo paths illustrate behavior and are not measured accuracy results. See `TODO.md` for the product spec and `experiments.md` for what has been tested and what is planned.
+The assignment is the ArgRewrite essay corpus, which has real human scores, so the AI can be measured against them. Replayed demo results come from the logged experiments; live paths call the model. See `TODO.md` for the product spec and `experiments.md` for what has been tested and what is planned.
 
 ## Repository layout
 
@@ -12,9 +12,8 @@ backend/            Flask API and grading logic
   argrewrite.py     ArgRewrite loader, seeded split, fake-name roster (CLI)
   experiment.py     grade a chunk or the test set and compute agreement metrics (CLI)
   calibrate.py      alignment pipeline: write metadata notes and anchors from a graded run (CLI)
-  course.json       course, two assignment definitions (prompt, rubric with levels), roster
+  course.json       course, the essay assignment definition (prompt, rubric with levels), roster
   split.json        seeded 80/20 writer split with three training chunks
-  questions.json    synthetic quiz fixtures (questions, rubrics, metadata notes)
   metadata/         pre-run calibration metadata per assignment (produced by experiments)
   results/          pre-run grading results per assignment (produced by experiments)
   test_app.py       unit tests (run without an API key and without data/)
@@ -32,7 +31,7 @@ experiments.md      experiment log and plan
 
 - Conda (Miniconda or Anaconda)
 - Node.js 18 or newer with npm
-- An Anthropic API key for live grading. The offline demo works without one.
+- An Anthropic API key for live grading. Replay paths work without one.
 
 ## Environment setup
 
@@ -79,7 +78,7 @@ npm run dev
 
 Set `BACKEND_PORT` to proxy the frontend to a backend on another port, for example `BACKEND_PORT=5002 npm run dev -- --port 5174`.
 
-Open http://127.0.0.1:5173. The course home lists two assignments. Each assignment page has a tab sidebar: Rubric, Reference solutions, Grade (student catalog and per-student detail), Settings, and under AI grading: Start AI grading, Compare graders, Metadata, Settings, Calibrate.
+Open http://127.0.0.1:5173. The course home lists the essay assignment. Its page has a tab sidebar: Rubric, Reference solutions, Grade (student catalog and per-student detail), Settings, and under AI grading: Start AI grading, Compare graders, Metadata, Settings, Calibrate.
 
 A small **demo switch** sits bottom right. When on, Calibrate and Start AI grading replay pre-run files from `backend/metadata/` and `backend/results/` instead of calling the model. When off, Calibrate takes a zip of past graded work, grades it rubric-only, and runs the alignment pipeline live (a few minutes for 23 essays), and Start AI grading grades the roster live. Compare graders and the per-student Regrade live button always call the model and also write student-facing feedback under each rubric grade.
 
@@ -91,9 +90,9 @@ python backend/argrewrite.py export-upload --chunks 1 --out data/uploads/chunk1.
 
 The zip format is `scores.csv` with an `id` column plus either `c_<criterion>` and `m_<criterion>` columns or a single `<criterion>` column per rubric item, and `essays/<id>.txt`.
 
-- **Without an API key**, replay paths work; live paths return a clear message. On the quiz, Compare graders still returns a hard-coded "Offline demo" result for the prepared example.
+- **Without an API key**, replay paths work; live paths return a clear message.
 - **With an API key**, any response is graded live by both graders.
-- **Without the ArgRewrite data**, the quiz works fully and the essay assignment explains how to download the data.
+- **Without the ArgRewrite data**, the app explains how to download it.
 
 App state (saved metadata, AI results) is written to `data/state/<assignment>.json`, gitignored. Delete it, or use "Reset demo state" on the Start AI grading tab, to start over.
 
@@ -107,14 +106,13 @@ Grader results have `total`, `items` (one per rubric item with `score` and `expl
 - `GET /api/assignments/<id>` assignment definition including rubric with `min`, `max`, and level descriptors.
 - `GET /api/assignments/<id>/submissions` catalog rows; `GET .../submissions/<sid>` one submission with text, human scores, expert feedback, saved AI result.
 - `POST /api/assignments/<id>/grade` with `{submissionId}` grades one student live; with `{all: true, replay: true}` loads `backend/results/<id>.json`; with `{all: true}` grades the roster live.
-- `POST /api/assignments/<id>/compare` with `{submissionId}` or `{response}` (plus `questionId` for the quiz) runs both graders without saving.
+- `POST /api/assignments/<id>/compare` with `{submissionId}` or `{response}` runs both graders without saving.
 - `GET` / `PUT /api/assignments/<id>/metadata` read or replace the saved calibration metadata. `POST .../calibrate` with JSON `{replay: true}` loads `backend/metadata/<id>.json`; as multipart form data with a `file` zip it calibrates live.
 - `GET /api/assignments/<id>/results` saved AI results; `DELETE /api/assignments/<id>/state` resets them.
-- `GET /api/questions` and `POST /api/compare` are the original quiz routes and still work.
 
 ## Tests
 
-Backend unit tests run in offline demo mode and make no network calls:
+Backend unit tests make no network calls and use a small fake dataset, so they pass with or without `data/argrewrite/`:
 
 ```sh
 conda activate coursealigned

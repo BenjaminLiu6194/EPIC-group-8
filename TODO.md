@@ -4,11 +4,11 @@ Spec for turning the single-page comparison prototype into a small course site t
 
 ## Scope
 
-One course, two assignments.
+One course, one assignment. The synthetic quiz that was assignment 1 was removed on 2026-12-01 once the essay assignment covered every feature; the rows below are kept as the record of the original scope.
 
 | # | Assignment | Source | Purpose |
 |---|---|---|---|
-| 1 | Mock short-answer quiz | the three synthetic questions already in `backend/questions.json` | Shows the site works for an ordinary assignment with a reference solution. Nothing is measured here. |
+| 1 | Mock short-answer quiz | removed | Was the original demo fixture. Removed to reduce surface area. |
 | 2 | Argumentative essay, draft 1 | ArgRewrite V.2 held-out writers from `data/argrewrite/` | The real one. Human scores exist, so the AI can be compared to them. |
 
 The dataset ships essays, scores, and feedback but not the writing prompt or the rubric descriptors. The essays argue for or against self-driving cars. The prompt wording and the one-line descriptor for each of the ten criteria at each score level have to be reconstructed from Kashefi et al. 2022 and written into `course.json` by hand before the grader can run on assignment 2. That is task 2b.
@@ -110,7 +110,7 @@ Essays are real student writing. They may be displayed inside the running app on
 
 | File | Committed | Content |
 |---|---|---|
-| `backend/questions.json` | yes | assignment 1 fixtures, unchanged |
+| `backend/questions.json` | removed | was the quiz fixture |
 | `backend/course.json` | yes | course title; per assignment the prompt, rubric (criterion id, label, descriptor per score level, `min`, `max`), reference solutions if any, settings defaults; roster of fake names keyed by writer ID |
 | `backend/split.json` | yes | seeded manifest from experiment 1: train writers in three chunks, test writers |
 | `backend/metadata/essay-1.json` | yes | pre-run metadata: notes per criterion, plus anchor examples stored as references (writer ID, draft, character span, human score) rather than essay text. The backend fills in the excerpt text from `data/argrewrite/` at load time, so no student writing is committed. |
@@ -179,6 +179,6 @@ Items 1 to 6 and 13 do not need any model calls and can proceed in parallel with
 
 - Human column shows the mean of the two raters, with both raters' values on hover. Metrics in `experiments.md` report against each rater and the mean.
 - Start AI grading runs both graders for every student; the catalog shows both totals next to the human total.
-- Assignment 1 has a three-row catalog, one prepared response per question, and keeps the editable textarea on Compare graders.
+- The quiz assignment was removed on 2026-12-01; the course has the essay assignment only.
 - Student feedback is a demo feature on live paths only, not a metric.
 - The test set is frozen. Any further tuning needs a new held-out set.

@@ -18,19 +18,9 @@ export type HumanScores = {
   mean: Record<string, number>;
   totals: { c: number; m: number; mean: number };
 };
-export type Question = {
-  id: string;
-  title: string;
-  prompt: string;
-  reference: string;
-  rubric: RubricItem[];
-  metadata: { id: string; note: string; evidence?: string }[];
-  examples: { response: string }[];
-};
 export type AssignmentSummary = {
   id: string;
   title: string;
-  kind: 'questions' | 'argrewrite';
   description: string;
   due: string;
   settings: Record<string, string | boolean>;
@@ -52,7 +42,6 @@ export type Assignment = AssignmentSummary & {
   rubricNote?: string;
   rubric?: RubricItem[];
   reference?: string[];
-  questions?: Question[];
   gradedCount: number;
   prerun: { metadata: boolean; results: boolean };
 };
@@ -71,12 +60,8 @@ export type Submission = {
   human: HumanScores | null;
   feedback: { strengths: string[]; improvements: string[] } | null;
   result: Comparison | null;
-  questionId?: string;
-  rubric?: RubricItem[];
-  prompt?: string;
-  reference?: string;
 };
-export type Note = { id: string; criterion?: string | null; note: string; evidence?: string; round?: number; questionId?: string };
+export type Note = { id: string; criterion?: string | null; note: string; evidence?: string; round?: number };
 export type Anchor = { id: string; criterion?: string; score: number; writer: number; draft?: number; excerpt: string; comment?: string };
 export type Metadata = { notes: Note[]; anchors: Anchor[]; generatedFrom?: Record<string, unknown> | null; droppedAnchors?: number; source?: string; log?: string[] };
 
@@ -99,9 +84,8 @@ export const api = {
   gradeOne: (aid: string, sid: string) => post<Comparison & { id: string }>(`/api/assignments/${aid}/grade`, { submissionId: sid }),
   gradeAll: (aid: string, replay: boolean) =>
     post<{ mode: string; results: Record<string, Comparison>; summary?: unknown }>(`/api/assignments/${aid}/grade`, { all: true, replay }),
-  compare: (aid: string, body: { submissionId?: string; response?: string; questionId?: string }) =>
+  compare: (aid: string, body: { submissionId?: string; response?: string }) =>
     post<Comparison & { human: HumanScores | null }>(`/api/assignments/${aid}/compare`, body),
-  compareLegacy: (questionId: string, response: string) => post<Comparison>('/api/compare', { questionId, response }),
   calibrate: (aid: string, replay: boolean, files: string[]) =>
     post<{ steps: string[]; metadata: Metadata }>(`/api/assignments/${aid}/calibrate`, { replay, files }),
   calibrateLive: async (aid: string, file: File) => {

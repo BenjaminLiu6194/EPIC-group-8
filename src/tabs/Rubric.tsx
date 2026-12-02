@@ -3,30 +3,6 @@ import { Assignment } from '../api';
 import { maxTotal } from '../ui';
 
 export default function Rubric({ a }: { a: Assignment }) {
-  if (a.kind === 'questions') {
-    return (
-      <>
-        <h1>Rubric</h1>
-        <p className="small">Each question is scored on two items. Reference solutions are on the next tab.</p>
-        {a.questions?.map(q => (
-          <div className="block" key={q.id}>
-            <h3>{q.title}</h3>
-            <p>{q.prompt}</p>
-            <table className="rubric">
-              <tbody>
-                {q.rubric.map(r => (
-                  <tr key={r.id}>
-                    <td>{r.label}</td>
-                    <td className="num">{r.max} pts</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ))}
-      </>
-    );
-  }
   const rubric = a.rubric || [];
   const levels = ['4', '3', '2', '1'];
   return (
