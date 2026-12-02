@@ -167,7 +167,13 @@ Score criteria, each on a 1 to 4 scale: prompt, thesis, claim, evidence, reasoni
 
 Essays are real student writing. Keep them out of slides, shared docs, and git.
 
-The dataset does not include the writing prompt or the rubric descriptors. The ones in `backend/course.json` are reconstructed from the templated expert feedback and the papers, and are marked as such.
+#### Reconstructed rubric and prompt
+
+The dataset ships the ten criterion names and the raters' scores, but not the rubric text that defines each score level, and not the writing prompt. Both were reconstructed and live in `backend/course.json`, marked with `rubricNote` and `promptNote`.
+
+How: the expert feedback documents are written from the rubric, so the same sentences recur across students ("You responded to all parts of the prompt, and the entire essay is focused on the prompt"; "Your essay included a rebuttal in the form of a brief acknowledgment of a different point of view"). Those recurring sentences were collected, assigned to a score level by their wording, and rewritten as descriptors. Levels the feedback never used, mostly the 1s and some 2s, were written by hand to complete the scale. The prompt wording was inferred the same way and from the papers.
+
+What it means for the results: the rubric-only baseline is graded against this reconstruction, not the course's original rubric text, which is unavailable. Some of the baseline's leniency may come from descriptors that read more generously than the raters applied them. The aligned grader sees the same reconstruction plus the calibration notes, so the comparison between the two graders is fair, but the absolute baseline number should be read with this in mind.
 
 #### Split and roster
 

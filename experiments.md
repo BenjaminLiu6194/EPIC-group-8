@@ -10,6 +10,8 @@ Measure whether an AI grader informed by a course's past human grading agrees wi
 
 **Grader backbone.** Anthropic API through the Python SDK. Default model `claude-opus-5-5`, overridable with `ANTHROPIC_MODEL` in `backend/.env`. Structured JSON output, effort `medium`, adaptive thinking. Two graders share the prompt; the aligned grader additionally receives a list of grading metadata notes.
 
+**Rubric descriptors.** ArgRewrite provides criterion names and scores but not the rubric text or the writing prompt. Both are reconstructed in `backend/course.json` from the templated sentences in the expert feedback, with unused levels written by hand; see README "Reconstructed rubric and prompt". Both graders see the same reconstruction. The baseline's leniency is therefore partly a property of the reconstructed descriptors, and the aligned-versus-baseline comparison is the result that holds regardless.
+
 **Experiment runner.** `backend/experiment.py` grades a chunk or the test set, resumes after failures, and computes every metric below in pure Python. `grade --chunk N --name X [--metadata file] [--both]`, then `metrics` and `disagreements` on `data/runs/X`.
 
 **Grading metadata.** For the essay, produced by `backend/calibrate.py` from a graded run (see the 2026-12-01 log entries). For the quiz, hand-written notes in `backend/questions.json`. Forms, per the charter:
