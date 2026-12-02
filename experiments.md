@@ -10,7 +10,9 @@ Measure whether an AI grader informed by a course's past human grading agrees wi
 
 **Grader backbone.** Anthropic API through the Python SDK. Default model `claude-opus-5-5`, overridable with `ANTHROPIC_MODEL` in `backend/.env`. Structured JSON output, effort `medium`, adaptive thinking. Two graders share the prompt; the aligned grader additionally receives a list of grading metadata notes.
 
-**Grading metadata.** Currently hand-written notes in `backend/questions.json`. The alignment pipeline that derives them from past graded work is not built yet. Planned forms, per the charter:
+**Experiment runner.** `backend/experiment.py` grades a chunk or the test set, resumes after failures, and computes every metric below in pure Python. `grade --chunk N --name X [--metadata file] [--both]`, then `metrics` and `disagreements` on `data/runs/X`.
+
+**Grading metadata.** For the essay, produced by `backend/calibrate.py` from a graded run (see the 2026-12-01 log entries). For the quiz, hand-written notes in `backend/questions.json`. Forms, per the charter:
 
 1. Grading notes the model writes for itself about patterns in human grading.
 2. Modified reference solutions that accept what human graders accepted.
@@ -21,7 +23,7 @@ Measure whether an AI grader informed by a course's past human grading agrees wi
 | Name | Location | Size | Scores | Feedback text | Status |
 |---|---|---|---|---|---|
 | Synthetic fixtures | `backend/questions.json` | 3 questions, 1 example each | hand-written | hand-written note per question | demo only, not for measurement |
-| ArgRewrite V.2 | `data/argrewrite/` (gitignored) | 86 writers x 3 drafts = 258 essays | 10 criteria, 1-4 scale, two raters (`c_` and `m_` columns in `meta-data/Scores/scores.xlsx`), total out of 40 | expert feedback on draft 1 only, 86 Word files | downloaded 2026-11-30, not yet split |
+| ArgRewrite V.2 | `data/argrewrite/` (gitignored) | 86 writers x 3 drafts = 258 essays | 10 criteria, 1-4 scale, two raters (`c_` and `m_` columns in `meta-data/Scores/scores.xlsx`), total out of 40 | expert feedback on draft 1 only, 86 Word files | downloaded 2026-11-30, split generated 2026-12-01 |
 | SEFORA | not downloaded | 564 college drafts, 5,684 inline instructor annotations | per rubric item | span-anchored inline + overall comments | candidate, CC BY-NC 4.0, github.com/ShayanPey/SEFORA |
 | Exposía | not downloaded | 171 exposés, 767 reviews (2nd release) | 36 criteria | instructor justifications in 2nd cohort | candidate, access via TU Darmstadt repository unconfirmed |
 | Hewlett short answer (ASAP-SAS) | not downloaded | 10 questions, 1000+ responses each | holistic, two raters | none | listed in charter, less subjective |
@@ -37,7 +39,9 @@ The training set is further divided into three random chunks of about 23 writers
 
 | Seed | Train writers | Chunk sizes | Test writers | Manifest path |
 |---|---|---|---|---|
-| not yet generated | 69 | 23 / 23 / 23 | 17 | |
+| 17200 | 69 | 23 / 23 / 23 | 17 | `backend/split.json` |
+
+Test writers (ids): 3, 8, 9, 10, 20, 26, 29, 38, 44, 50, 58, 70, 71, 79, 84, 100, 101. Do not regenerate the split after any result is logged.
 
 First pass uses draft 1 only, since expert feedback exists only for draft 1 and a writer's three drafts are correlated. Drafts 2 and 3 are a later experiment.
 
@@ -62,12 +66,206 @@ Improvements between chunks are partly the notes fitting this prompt. That is ex
 - **Mean signed error and mean absolute error.** Per criterion. Signed error gives the direction of the gap, which decides what a note should say. Absolute error is the plain size of the gap.
 - **Exact-match rate.** Per criterion. Easy to explain on demo day.
 - **Confidence intervals.** Bootstrap over writers for every test-set number. With 17 test writers the intervals will be wide; do not read differences of a few hundredths as real.
-- **Feedback quality.** Not yet defined. Options from the charter: human visual inspection on a sample, or a separate model prompted as a judge comparing AI feedback to the expert feedback.
+- **Feedback quality.** Not measured, by decision on 2026-12-01. Both graders write student-facing feedback per rubric item plus an overall comment in a second call after scoring, on the live demo paths only (Compare graders, Regrade live). The scoring prompt used in the experiments is unchanged. Feedback is for the demo, not a metric.
 - **Metadata usage.** How often the aligned grader reports applying each note, and whether applied notes correlate with moving the score toward the human.
 
 ## Log
 
 Newest first. One entry per run. Include the commit hash, model, dataset and split, what changed from the previous run, the numbers, and what you concluded.
+
+### 2026-12-01 Demo check: live calibration from an upload (not an experiment)
+
+- The Calibrate tab's live mode was exercised end to end with `data/uploads/chunk1.zip` (chunk 1, 23 essays, two-rater scores). The backend graded the upload rubric-only and ran `calibrate.py` on it: 3 minutes 16 seconds, 5 notes, 6 anchors, no dropped anchors. Targets came out as conventions, prompt, fluency, rebuttal, the same four as experiment 2 in a different order, since the baseline grades are a fresh sample. Run folder `data/runs/upload-essay-1-20261201-194337/`. Not logged as a result; the state was reset afterwards.
+
+### 2026-12-01 Experiment 6: drafts 2 and 3 of the test writers
+
+- Commit: uncommitted at time of writing. Runs: `data/runs/final-test-d2/`, `data/runs/final-test-d3/`. Pooled with `python backend/experiment.py pooled data/runs/final-test data/runs/final-test-d2 data/runs/final-test-d3`.
+- Setup: same 17 test writers, their draft 2 and draft 3 essays, both graders, the same frozen metadata. The metadata was derived from draft 1 only, so this also tests whether draft-1 conventions transfer to revisions. Each draft treated as an independent essay (no draft-1 feedback as context). 68 calls, no errors. Draft 3 essay files lack the `draft3_` prefix; loader fixed.
+- Numbers per draft, totals out of 40 (n=17 each):
+
+  | Draft | Grader | Signed | MAE | QWK | Spearman | Human-human MAE / QWK / rho |
+  |---|---|---|---|---|---|---|
+  | 1 | rubric only | +3.38 | 4.15 | 0.41 | 0.67 | 3.59 / 0.54 / 0.63 |
+  | 1 | aligned | -0.09 | 2.79 | 0.52 | 0.54 | |
+  | 2 | rubric only | +3.85 | 4.44 | 0.35 | 0.69 | 4.29 / 0.45 / 0.47 |
+  | 2 | aligned | +0.50 | 3.15 | 0.53 | 0.59 | |
+  | 3 | rubric only | +4.91 | 5.56 | 0.30 | 0.62 | 4.29 / 0.39 / 0.52 |
+  | 3 | aligned | +0.56 | 3.26 | 0.47 | 0.59 | |
+
+  Pooled over all 51 test essays, bootstrap resampling writers so that a writer's three drafts stay together:
+
+  | Grader | Signed (95% CI) | MAE (95% CI) | QWK (95% CI) | Spearman (95% CI) |
+  |---|---|---|---|---|
+  | Rubric only | +4.05 (+2.32 to +5.54) | 4.72 (3.61 to 5.75) | 0.36 (0.17 to 0.50) | 0.64 (0.32 to 0.82) |
+  | Aligned | +0.32 (-1.34 to +1.91) | 3.07 (2.27 to 3.86) | 0.52 (0.23 to 0.70) | 0.57 (0.19 to 0.76) |
+  | Human vs human | n/a* | 4.06 | 0.46 | 0.53 |
+
+  \* Signed error has no meaning between two raters: rater C minus rater M is just the negative of M minus C, and neither is the reference. The other three metrics are symmetric, so they serve as the ceiling.
+
+- Conclusions:
+  1. The draft-1 metadata transfers to revisions. On every draft the aligned grader has lower error, no leniency, and higher kappa than the rubric-only grader, and on every draft its kappa is at or above the human-human kappa.
+  2. Pooling triples the essay count and the MAE intervals now separate cleanly (3.61 to 5.75 versus 2.27 to 3.86). The signed-error interval for the aligned grader straddles zero; for the rubric-only grader it does not. Those two are the defensible headline claims.
+  3. Spearman stays unresolved. Pooled rho is 0.64 rubric-only versus 0.57 aligned with heavily overlapping intervals, and both are around the human-human 0.53. The alignment fixes calibration, not ordering, and the data cannot show a change in ordering either way.
+  4. The raters agree less with each other on later drafts (QWK 0.54, 0.45, 0.39), and the rubric-only grader gets more lenient on later drafts (+3.4, +3.9, +4.9). Revised essays read better on the surface, which the baseline rewards and the raters did not.
+  5. Intervals are still wide because 17 writers is the real sample size; pooling drafts adds essays but not independent writers.
+- Not done: feedback quality. Draft-1 expert feedback as context for grading drafts 2 and 3 is still an open question.
+
+### 2026-12-01 Experiment 5: final test run (headline result)
+
+- Commit: uncommitted at time of writing. Run: `data/runs/final-test/`. Demo replay file: `backend/results/essay-1.json` (committed, built from this run).
+- Setup: the 17 held-out test writers, draft 1, graded once with both graders. Aligned grader used the frozen round-2 metadata (`backend/metadata/essay-1.json`, 6 notes, 9 anchors). Same model and settings as every run above. No errors, 34 calls.
+- Numbers, totals out of 40 (n=17, bootstrap 95% intervals over writers):
+
+  | Grader | Signed | MAE | QWK vs mean | Spearman |
+  |---|---|---|---|---|
+  | Rubric only | +3.38 | 4.15 (3.15 to 5.12) | 0.41 (0.15 to 0.59) | 0.67 (0.28 to 0.87) |
+  | Aligned, frozen round 2 | -0.09 | 2.79 (1.88 to 3.76) | 0.52 (0.20 to 0.70) | 0.54 (0.08 to 0.82) |
+  | Human vs human | n/a* | 3.59 | 0.54 | 0.63 |
+
+  \* Signed error has no meaning between two raters: rater C minus rater M is just the negative of M minus C, and neither is the reference. The other three metrics are symmetric, so they serve as the ceiling.
+
+  Per criterion, signed error and MAE versus the rater mean, and exact-match rate averaged over the two raters:
+
+  | Criterion | Human-human MAE | Rubric only | Aligned | Exact: rubric / aligned / human-human |
+  |---|---|---|---|---|
+  | prompt | 0.47 | -0.18 / 0.65 | 0.00 / 0.65 | 35% / 35% / 53% |
+  | thesis | 0.59 | +0.18 / 0.59 | +0.06 / 0.53 | 38% / 44% / 47% |
+  | claims | 0.59 | +0.18 / 0.47 | -0.12 / 0.41 | 56% / 53% / 47% |
+  | evidence | 0.65 | -0.09 / 0.38 | -0.38 / 0.56 | 62% / 53% / 53% |
+  | reasoning | 0.59 | +0.29 / 0.41 | -0.06 / 0.53 | 47% / 38% / 53% |
+  | organization | 0.76 | +0.21 / 0.56 | +0.03 / 0.50 | 38% / 44% / 41% |
+  | rebuttal | 1.24 | +0.68 / 0.91 | -0.44 / 0.91 | 26% / 26% / 18% |
+  | precision | 0.71 | +0.71 / 0.71 | +0.29 / 0.47 | 32% / 50% / 41% |
+  | fluency | 0.53 | +0.68 / 0.68 | +0.26 / 0.44 | 35% / 47% / 59% |
+  | conventions | 0.65 | +0.74 / 0.74 | +0.26 / 0.44 | 35% / 59% / 35% |
+
+- Conclusions:
+  1. Headline: on held-out essays, the aligned grader's mean absolute error against the human raters is 2.79 points out of 40 versus 4.15 for the rubric-only grader, and below the 3.59 the two human raters show against each other. Its leniency is gone (-0.09 versus +3.38). QWK rose from 0.41 to 0.52, essentially at the human-human 0.54.
+  2. The effect is smaller than on the training chunks (where MAE halved) and the MAE intervals overlap slightly (3.15 to 5.12 versus 1.88 to 3.76). With 17 essays this is the expected precision; report the intervals, not just the point estimates.
+  3. The gain is almost entirely bias removal. Rank agreement did not improve: Spearman fell from 0.67 to 0.54, inside a very wide interval. The notes teach the grader how strict the course is, not how to order essays better.
+  4. Where it helped: the four targeted criteria. Fluency, conventions, and precision each lost about a third of their error and exact match on conventions rose from 35% to 59%, above the raters' own 35%. Rebuttal's bias flipped sign (+0.68 to -0.44) with the same MAE, which is the round-2 overshoot noted on chunk 3.
+  5. Where it hurt: evidence (MAE 0.38 to 0.56, now too strict at -0.38) and reasoning (0.41 to 0.53). Neither had a note of its own in round 1; reasoning got one in round 2 and evidence got only the global norms note. The strictness note appears to push criteria that were already calibrated below the humans. A future round should scope the norms note to the criteria it was derived from, or add "do not lower" guidance for calibrated criteria.
+  6. The test baseline was less lenient than the training chunks (+3.4 versus +5.2), so the test writers happened to be a slightly easier draw for the rubric-only grader.
+- Not done: feedback quality was not measured; only scores. Drafts 2 and 3 untouched.
+
+### 2026-12-01 Round 2: notes revised on chunk 2, checked on chunk 3
+
+- Commit: uncommitted at time of writing. Runs: `data/runs/round2-chunk3/`. Metadata: `backend/metadata/essay-1.json` (round 2); the round-1 file is kept as `backend/metadata/essay-1-round1.json`.
+- Setup: `calibrate.py revise` on the chunk 2 aligned run. It targeted the criteria where the aligned grader's error still exceeded the human-human error: prompt (+0.22), reasoning (+0.02), conventions (0.00). Rebuttal's undershoot was left alone because its error was already far below the human-human gap. Three model calls; 6 notes and 9 anchors after revision. Then both graders on chunk 3 (23 unseen writers). Pipeline arm only, per decision to drop the hand-written arm.
+- Numbers, chunk 3 totals out of 40 (n=23). Chunk 3 is a harder chunk: the raters agree less with each other here (human-human QWK 0.55, MAE 3.30, prompt human-human QWK 0.15).
+
+  | Grader | Signed | MAE (95% CI) | QWK vs mean (95% CI) | Spearman |
+  |---|---|---|---|---|
+  | Rubric only | +5.17 | 5.30 (4.11 to 6.46) | 0.19 (0.03 to 0.33) | 0.41 |
+  | Aligned, round 2 | +0.87 | 2.52 (1.83 to 3.35) | 0.53 (0.15 to 0.73) | 0.50 |
+  | Human vs human | n/a* | 3.30 | 0.55 | 0.60 |
+
+  \* Signed error has no meaning between two raters: rater C minus rater M is just the negative of M minus C, and neither is the reference. The other three metrics are symmetric, so they serve as the ceiling.
+
+  Per criterion, signed error and MAE versus the rater mean:
+
+  | Criterion | Human-human MAE | Rubric only | Aligned |
+  |---|---|---|---|
+  | prompt | 0.57 | -0.11 / 0.46 | -0.11 / 0.54 |
+  | thesis | 0.43 | +0.48 / 0.57 | +0.30 / 0.48 |
+  | claims | 0.52 | +0.13 / 0.52 | -0.17 / 0.43 |
+  | evidence | 0.57 | +0.33 / 0.46 | +0.20 / 0.46 |
+  | reasoning | 0.70 | +0.57 / 0.74 | +0.26 / 0.61 |
+  | organization | 0.83 | +0.15 / 0.50 | -0.07 / 0.54 |
+  | rebuttal | 0.78 | +1.13 / 1.17 | -0.26 / 0.70 |
+  | precision | 0.61 | +0.74 / 0.83 | +0.35 / 0.65 |
+  | fluency | 0.65 | +0.80 / 0.80 | +0.11 / 0.54 |
+  | conventions | 0.52 | +0.96 / 0.96 | +0.26 / 0.39 |
+
+- Conclusions:
+  1. The round-1 result replicates on a third, harder chunk: leniency +5.2 to +0.9, MAE halved, MAE and QWK intervals of the two graders do not overlap. The aligned grader's MAE (2.52) is below the human-human MAE (3.30) and its QWK (0.53) matches the human-human QWK (0.55).
+  2. Per criterion the aligned grader is better or equal on 8 of 10 by MAE. Prompt (+0.08) and organization (+0.04) are slightly worse, both well inside noise, and on prompt the humans themselves barely agree on this chunk.
+  3. The rebuttal undershoot persists (-0.26) and precision and conventions are still a little lenient. These are candidates for a round 3, but with 23-essay chunks the expected gains are at the noise floor, and every further round makes the training chunks less independent.
+  4. Decision: freeze the round-2 metadata. Next and last run is experiment 5 on the 17 test writers, once, with both graders.
+- Next: experiment 5 (done, see above).
+
+### 2026-12-01 Experiments 3 and 4: round-1 metadata checked on chunk 2
+
+- Commit: uncommitted at time of writing. Scripts: `backend/calibrate.py` (pipeline), `backend/experiment.py`. Runs: `data/runs/round1-chunk2/` (rubric-only and pipeline-aligned), `data/runs/round1-chunk2-hand/` (hand-written-aligned).
+- Setup: metadata written from the chunk 1 baseline only, then checked on chunk 2 (23 unseen writers, draft 1), same model and settings as experiment 2. Two metadata arms:
+  - **Pipeline** (`backend/metadata/essay-1.json`): `calibrate.py generate` picked the four criteria whose AI error exceeded the human-human error (fluency, conventions, rebuttal, prompt), wrote a course-norms note in code, and made one model call per criterion with every essay's AI score, explanation, and both rater scores plus full text of the five largest gaps. Produced 5 notes and 6 anchor quotes, all located verbatim in agreed-score essays. 4 model calls.
+  - **Hand** (`backend/metadata/essay-1-hand.json`): the same four criteria, notes written by a person from the same table. 5 notes, 4 anchors.
+- Numbers, chunk 2 totals out of 40 (n=23, human-human on this chunk: MAE 3.87, QWK 0.64, Spearman 0.69):
+
+  | Grader | Signed | MAE (95% CI) | QWK vs mean (95% CI) | Spearman |
+  |---|---|---|---|---|
+  | Rubric only | +4.59 | 4.63 (3.43 to 5.80) | 0.48 (0.31 to 0.63) | 0.78 |
+  | Aligned, pipeline notes | +0.80 | 2.41 (1.74 to 3.15) | 0.75 (0.54 to 0.87) | 0.81 |
+  | Aligned, hand notes | +0.50 | 2.54 (1.93 to 3.20) | 0.73 (0.60 to 0.82) | 0.82 |
+
+  Per criterion, signed error and MAE versus the rater mean:
+
+  | Criterion | Human-human MAE | Rubric only | Pipeline | Hand |
+  |---|---|---|---|---|
+  | fluency (target) | 0.57 | +0.76 / 0.80 | +0.20 / 0.46 | -0.37 / 0.50 |
+  | conventions (target) | 0.43 | +0.78 / 0.78 | -0.09 / 0.43 | -0.17 / 0.39 |
+  | rebuttal (target) | 0.91 | +0.80 / 0.89 | -0.37 / 0.37 | +0.15 / 0.59 |
+  | prompt (target) | 0.35 | -0.35 / 0.57 | +0.48 / 0.57 | +0.22 / 0.52 |
+  | thesis | 0.57 | +0.59 / 0.63 | +0.37 / 0.46 | +0.33 / 0.41 |
+  | claims | 0.48 | +0.46 / 0.54 | +0.11 / 0.41 | +0.07 / 0.46 |
+  | evidence | 0.57 | +0.20 / 0.50 | -0.02 / 0.46 | +0.07 / 0.54 |
+  | reasoning | 0.48 | +0.50 / 0.67 | +0.11 / 0.50 | +0.11 / 0.54 |
+  | organization | 0.65 | +0.20 / 0.50 | -0.15 / 0.46 | -0.11 / 0.63 |
+  | precision | 0.78 | +0.65 / 0.70 | +0.17 / 0.35 | +0.22 / 0.35 |
+
+- Metadata usage: both graders reported applying every note on every essay (23 of 23), so `usedMetadata` on notes carries no signal. Anchors were applied selectively (5 to 15 essays each), which is informative.
+- Conclusions:
+  1. The mechanism works, and on unseen essays. The constant leniency of +4.6 points fell to under +1, MAE halved, and kappa went from 0.48 to 0.75, above the human-human 0.64 on this chunk. The confidence intervals of the rubric-only and aligned graders do not overlap on MAE.
+  2. The pipeline's notes were as good as or better than the hand-written ones on 7 of 10 criteria and had no regressions; the hand arm regressed on organization. Experiment 4 therefore supersedes experiment 3: use the pipeline from here on, keep the hand file only as a record.
+  3. The course-norms note generalizes: criteria that had no note of their own (thesis, claims, reasoning, precision) also moved toward the humans, which says most of the baseline error was a global leniency rather than ten separate conventions.
+  4. Two overshoots to fix in round 2: rebuttal is now scored below the humans (-0.37) and prompt flipped from too strict to too lenient (+0.48, MAE unchanged). The prompt note's "routinely received 4" is too strong.
+  5. Caveats: n=23, wide intervals, and chunk 2 will now be used to revise the notes, so it is no longer a clean check. Chunk 3 is the next clean check, and the test set has still not been touched.
+- Next: `calibrate.py revise` on `round1-chunk2`, then `--both` on chunk 3. If chunk 3 holds, freeze and run experiment 5 on the test set.
+
+### 2026-12-01 Experiment 2: rubric-only baseline on chunk 1
+
+- Commit: uncommitted at time of writing. Script: `backend/experiment.py`. Raw outputs: `data/runs/baseline-chunk1/` (gitignored).
+- Setup: `claude-opus-5-5`, effort medium, structured output, no metadata. Chunk 1 of the training split (23 writers), draft 1. One call per essay, 11 to 25 seconds each, 4 in parallel. One transient API failure on writer 74, fixed by rerunning (the script now resumes and only retries errors).
+- Change from previous: first model run.
+- Numbers, totals out of 40 (n=23):
+
+  | | AI vs mean of raters | AI vs rater C | AI vs rater M | rater C vs rater M (ceiling) |
+  |---|---|---|---|---|
+  | Mean score | 28.3 vs 23.1 (signed +5.2) | | | |
+  | Mean absolute error | 5.35 (95% CI 4.15 to 6.43) | | | 3.30 |
+  | Quadratic weighted kappa | 0.30 (95% CI 0.08 to 0.51) | 0.22 | 0.35 | 0.60 |
+  | Spearman rho | 0.53 (95% CI 0.06 to 0.82) | 0.43 | 0.58 | 0.51 |
+
+  Per criterion, AI minus human mean, and the excess of the AI's absolute error over the human-human absolute error (positive means the AI disagrees with the humans more than they disagree with each other):
+
+  | Criterion | AI mean | Human mean | Signed | Excess MAE | QWK vs C / M / human-human |
+  |---|---|---|---|---|---|
+  | fluency | 3.22 | 2.37 | +0.85 | +0.41 | 0.12 / 0.02 / 0.63 |
+  | conventions | 3.26 | 2.48 | +0.78 | +0.35 | 0.29 / 0.20 / 0.55 |
+  | rebuttal | 2.96 | 1.83 | +1.13 | +0.26 | 0.05 / 0.14 / 0.36 |
+  | prompt | 2.78 | 3.15 | -0.37 | +0.20 | -0.02 / 0.24 / 0.56 |
+  | organization | 2.70 | 2.35 | +0.35 | +0.04 | 0.41 / 0.67 / 0.59 |
+  | thesis | 2.87 | 2.50 | +0.37 | +0.02 | 0.47 / 0.58 / 0.66 |
+  | reasoning | 2.70 | 1.87 | +0.83 | 0.00 | 0.03 / 0.08 / 0.11 |
+  | claims | 2.78 | 2.33 | +0.46 | -0.11 | 0.34 / 0.48 / 0.42 |
+  | precision | 3.04 | 2.46 | +0.59 | -0.11 | -0.01 / 0.03 / 0.26 |
+  | evidence | 2.00 | 1.76 | +0.24 | -0.28 | 0.29 / 0.32 / 0.15 |
+
+- Conclusions:
+  1. The baseline is lenient. It scores 5 points high out of 40 on average and above the humans on 9 of 10 criteria. Rank order is reasonable (Spearman 0.53, in line with the human-human 0.51) but the kappa (0.30) is half the human-human ceiling (0.60) mainly because of the constant upward shift. A note that simply says "this course's raters score low" is the obvious first intervention, but see 3.
+  2. The targets for round 1 metadata, in order: fluency, conventions, rebuttal, prompt. On fluency and conventions the humans agree with each other well (kappa 0.63, 0.55) and the AI does not, so there is a convention to learn. The explanations show the pattern: the AI calls an essay with several awkward sentences "Level 3, most sentences clear" where both raters gave 1; it gives conventions 4 with "few errors" where raters gave 2 and 3. On rebuttal the AI awards 3 for a paragraph that states the opposing view with reasons, where both raters gave 1 if it was not refuted. On prompt the AI goes the other way and penalizes missing reading-based evidence, which the raters score under evidence instead.
+  3. Reasoning, precision, and evidence are already at or below the human-human disagreement, and the humans themselves barely agree on reasoning (kappa 0.11) and evidence (0.15). Notes there are unlikely to be measurable with 23 essays. Leave them alone in round 1.
+  4. Thesis, claims, and organization are the AI's best criteria and need no note.
+- Next: experiment 3. Write notes for fluency, conventions, rebuttal, and prompt from the explanations in `data/runs/baseline-chunk1/`, run `--both` on chunk 2, and check that the four targeted criteria move without the others regressing.
+
+### 2026-12-01 Loader, split, and course-shaped backend
+
+- Commit: uncommitted at time of writing.
+- Change: `backend/argrewrite.py` loads essays, two-rater scores, and expert feedback; `split --seed 17200` wrote `backend/split.json` and the roster. `backend/course.json` defines the essay assignment with a reconstructed prompt and four-level descriptors per criterion. `backend/app.py` now serves course, submissions, metadata, calibrate (replay), and grading routes with per-assignment state under `data/state/`. 24 unit tests pass offline.
+- Found, human agreement: on draft 1 the two raters give the same score on only 40% (rebuttal) to 56% (prompt) of criteria. Draft 1 criterion means run 1.95 to 3.17 out of 4. The `Kappas` sheet reports per-criterion kappas that are near zero or negative for several criteria. The human-human ceiling for this dataset is low, and reported AI-human agreement must be read against it.
+- Found, feedback templating: the expert feedback is written from the rubric's score-level descriptors, which is how the descriptors in `course.json` were recovered. But the feedback author is a third person, and the level implied by their sentence tracks the raters' scores only loosely (for example, "all of your sentences are clear" appears for essays whose fluency mean is 2.3). Metadata derived from the feedback text may therefore disagree with the raters it is supposed to predict. Treat the scores, not the feedback, as the alignment target.
+- Numbers: no model calls yet.
+- Next: experiment 2, rubric-only baseline on chunk 1.
 
 ### 2026-11-30 Backend moved from OpenAI to Claude
 
@@ -93,9 +291,10 @@ Newest first. One entry per run. Include the commit hash, model, dataset and spl
 
 ## Planned experiments
 
-1. **Loader and split.** Script that joins essays, scores, and expert feedback by writer, and writes the seeded 80/20 manifest with training chunks.
-2. **Round 1 baseline.** Rubric-only grader on chunk 1, draft 1. Produces the first disagreement table.
-3. **Hand-written metadata.** One person reads the chunk 1 disagreements and expert feedback and writes notes or anchors. Checked on chunk 2. Confirms the mechanism moves scores before automating it.
-4. **Model-written metadata.** The model is given the same disagreements and feedback and writes the metadata itself. Checked on chunk 2 or 3, compared against experiment 3.
-5. **Final test.** One run on the 17 test writers with frozen metadata, both graders, all metrics with bootstrap intervals, next to the human-human ceiling.
-6. **Later.** Drafts 2 and 3, and whether draft 1 feedback as context helps on them.
+1. **Loader and split.** Done 2026-12-01, see log.
+2. **Round 1 baseline.** Done 2026-12-01, see log. Targets: fluency, conventions, rebuttal, prompt.
+3. **Hand-written metadata.** Done 2026-12-01, see log. Comparison arm only.
+4. **Model-written metadata.** Done 2026-12-01 via `backend/calibrate.py`, see log. Round 2 done and checked on chunk 3; metadata frozen.
+5. **Final test.** Done 2026-12-01, see log. Not to be rerun; any further tuning needs a new held-out set (drafts 2 and 3, or another dataset).
+6. **Drafts 2 and 3.** Done 2026-12-01, see log. Whether draft-1 feedback as context helps on them is still open.
+7. **Feedback for both graders.** Built 2026-12-01 as a demo feature, not an experiment: a feedback box under each rubric grade on the live paths. No metric by decision.

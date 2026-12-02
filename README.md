@@ -1,21 +1,30 @@
 # CourseAligned
 
-Research prototype for aligning AI grading with a course's own history of human grading. A React frontend and a Flask backend compare two graders side by side on the same student response: a rubric-only baseline, and an aligned grader that also receives human-readable notes about how course staff applied the rubric in the past.
+Research prototype for aligning AI grading with a course's own history of human grading. A React frontend and a Flask backend present a small course with two assignments. Inside each assignment, two graders can be compared side by side on the same student response: a rubric-only baseline, and an aligned grader that also receives human-readable notes about how course staff applied the rubric in the past.
 
-All questions, conventions, and offline demo scores are synthetic. Offline demo comparisons illustrate behavior and are not measured accuracy results. No submissions are persisted. See `experiments.md` for what has been tested and what is planned.
+The first assignment is a synthetic short-answer quiz. The second is the ArgRewrite essay corpus, which has real human scores, so the AI can be measured against them. Offline demo paths illustrate behavior and are not measured accuracy results. See `TODO.md` for the product spec and `experiments.md` for what has been tested and what is planned.
 
 ## Repository layout
 
 ```
 backend/            Flask API and grading logic
-  app.py            /api/questions and /api/compare, Claude grader
-  questions.json    synthetic demo fixtures (questions, rubrics, metadata notes)
-  test_app.py       unit tests (run without an API key)
+  app.py            course, assignment, submission, metadata, and grading routes; Claude grader
+  argrewrite.py     ArgRewrite loader, seeded split, fake-name roster (CLI)
+  experiment.py     grade a chunk or the test set and compute agreement metrics (CLI)
+  calibrate.py      alignment pipeline: write metadata notes and anchors from a graded run (CLI)
+  course.json       course, two assignment definitions (prompt, rubric with levels), roster
+  split.json        seeded 80/20 writer split with three training chunks
+  questions.json    synthetic quiz fixtures (questions, rubrics, metadata notes)
+  metadata/         pre-run calibration metadata per assignment (produced by experiments)
+  results/          pre-run grading results per assignment (produced by experiments)
+  test_app.py       unit tests (run without an API key and without data/)
   requirements.txt  Python dependencies
   .env.example      template for backend/.env
-src/                React frontend (Vite)
+src/                React frontend (Vite): pages/, tabs/, hash router, no extra dependencies
 Context/            team charter and technical scoping documents
-data/               datasets, gitignored, see "Datasets" below
+data/               datasets and app state, gitignored, see "Datasets" below
+TODO.md             product spec and task list
+DEMO.md             checklist for running a fresh demo
 experiments.md      experiment log and plan
 ```
 
@@ -68,17 +77,40 @@ Frontend:
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. Choose a question, load the prepared example or type a response, and press "Compare graders".
+Set `BACKEND_PORT` to proxy the frontend to a backend on another port, for example `BACKEND_PORT=5002 npm run dev -- --port 5174`.
 
-- **Without an API key**, only the prepared example works and returns a hard-coded "Offline demo" result.
+Open http://127.0.0.1:5173. The course home lists two assignments. Each assignment page has a tab sidebar: Rubric, Reference solutions, Grade (student catalog and per-student detail), Settings, and under AI grading: Start AI grading, Compare graders, Metadata, Settings, Calibrate.
+
+A small **demo switch** sits bottom right. When on, Calibrate and Start AI grading replay pre-run files from `backend/metadata/` and `backend/results/` instead of calling the model. When off, Calibrate takes a zip of past graded work, grades it rubric-only, and runs the alignment pipeline live (a few minutes for 23 essays), and Start AI grading grades the roster live. Compare graders and the per-student Regrade live button always call the model and also write student-facing feedback under each rubric grade.
+
+To build an upload for live calibration from a training chunk (real essays, keep under `data/`):
+
+```sh
+python backend/argrewrite.py export-upload --chunks 1 --out data/uploads/chunk1.zip
+```
+
+The zip format is `scores.csv` with an `id` column plus either `c_<criterion>` and `m_<criterion>` columns or a single `<criterion>` column per rubric item, and `essays/<id>.txt`.
+
+- **Without an API key**, replay paths work; live paths return a clear message. On the quiz, Compare graders still returns a hard-coded "Offline demo" result for the prepared example.
 - **With an API key**, any response is graded live by both graders.
+- **Without the ArgRewrite data**, the quiz works fully and the essay assignment explains how to download the data.
+
+App state (saved metadata, AI results) is written to `data/state/<assignment>.json`, gitignored. Delete it, or use "Reset demo state" on the Start AI grading tab, to start over.
 
 Never enter sensitive student information in this demo.
 
 ## API
 
-- `GET /api/questions` returns the fixtures.
-- `POST /api/compare` with `{questionId, response}` returns `{mode, basic, aligned}`. Each grader result has `total`, `items` (one per rubric item with `score` and `explanation`), `feedback`, and `usedMetadata`. A grader that fails returns `{error}` in its slot without affecting the other.
+Grader results have `total`, `items` (one per rubric item with `score` and `explanation`), `feedback`, and `usedMetadata`. A grader that fails returns `{error}` in its slot without affecting the other.
+
+- `GET /api/course` course, assignments with submitted and graded counts, whether credentials are present.
+- `GET /api/assignments/<id>` assignment definition including rubric with `min`, `max`, and level descriptors.
+- `GET /api/assignments/<id>/submissions` catalog rows; `GET .../submissions/<sid>` one submission with text, human scores, expert feedback, saved AI result.
+- `POST /api/assignments/<id>/grade` with `{submissionId}` grades one student live; with `{all: true, replay: true}` loads `backend/results/<id>.json`; with `{all: true}` grades the roster live.
+- `POST /api/assignments/<id>/compare` with `{submissionId}` or `{response}` (plus `questionId` for the quiz) runs both graders without saving.
+- `GET` / `PUT /api/assignments/<id>/metadata` read or replace the saved calibration metadata. `POST .../calibrate` with JSON `{replay: true}` loads `backend/metadata/<id>.json`; as multipart form data with a `file` zip it calibrates live.
+- `GET /api/assignments/<id>/results` saved AI results; `DELETE /api/assignments/<id>/state` resets them.
+- `GET /api/questions` and `POST /api/compare` are the original quiz routes and still work.
 
 ## Tests
 
@@ -122,6 +154,7 @@ Resulting layout:
 ```
 data/argrewrite/
   essays/Draft1|Draft2|Draft3/     86 .txt essays per draft, named draft<N>_2018argrewrite_<id>.txt
+                                   (Draft3 files lack the draft3_ prefix; the loader handles both)
   meta-data/Scores/scores.xlsx     one row per draft; columns writer, draft, essay, then
                                    c_* and m_* criterion scores for the two raters
   meta-data/ExpertFeedback/        feedback_<id>.docx, draft 1 only
@@ -134,6 +167,36 @@ Score criteria, each on a 1 to 4 scale: prompt, thesis, claim, evidence, reasoni
 
 Essays are real student writing. Keep them out of slides, shared docs, and git.
 
-### Planned
+The dataset does not include the writing prompt or the rubric descriptors. The ones in `backend/course.json` are reconstructed from the templated expert feedback and the papers, and are marked as such.
 
-The train, validation, and test split is not generated yet. The plan is 80/10/10 by writer, so all drafts from one student fall in the same bucket. The split manifest and a loader script will live under `backend/` and be documented here when added. Other candidate datasets are listed in `experiments.md`.
+#### Split and roster
+
+`backend/split.json` is committed. It was generated with:
+
+```sh
+python backend/argrewrite.py split --seed 17200
+```
+
+That writes an 80/20 split by writer (69 train in three chunks of 23, 17 test) and fills the fake-name roster in `course.json`. Regenerating with `--force` changes which writers are held out, so do not do it after any result has been logged. Other useful commands: `python backend/argrewrite.py summary` and `python backend/argrewrite.py show <writer>`.
+
+#### Running an experiment
+
+```sh
+python backend/experiment.py grade --chunk 1 --name baseline-chunk1
+python backend/experiment.py grade --chunk 2 --name round1-chunk2 --metadata backend/metadata/essay-1.json --both
+python backend/experiment.py metrics data/runs/baseline-chunk1
+python backend/experiment.py disagreements data/runs/baseline-chunk1
+```
+
+Each essay is one model call. Raw outputs land in `data/runs/<name>/` and are gitignored; log the numbers in `experiments.md`. Rerunning the same command resumes and retries only failed essays.
+
+#### Generating metadata (the alignment pipeline)
+
+```sh
+python backend/calibrate.py generate --run data/runs/baseline-chunk1 --out backend/metadata/essay-1.json
+python backend/calibrate.py revise --run data/runs/round1-chunk2 --metadata backend/metadata/essay-1.json --out backend/metadata/essay-1.json
+```
+
+`generate` ranks criteria by how much the AI's error exceeds the human-human error, writes a course-norms note from the score distribution in code, and makes one model call per target criterion to write a convention note and pick anchor quotes, which are then located in the essays. `revise` does the same against a run that already used the metadata. Add `--dry` to see targets and payload sizes without calling the model. `backend/metadata/essay-1-hand.json` is a hand-written comparison arm.
+
+Other candidate datasets are listed in `experiments.md`.

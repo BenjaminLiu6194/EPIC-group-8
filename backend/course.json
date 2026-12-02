@@ -1,0 +1,251 @@
+{
+  "course": {
+    "title": "Writing and Argument",
+    "code": "ENGL 0101",
+    "term": "Fall 2026",
+    "instructor": "Dr. Avery Lindqvist",
+    "mocked": true
+  },
+  "assignments": [
+    {
+      "id": "quiz-1",
+      "title": "Short-answer quiz 1",
+      "kind": "questions",
+      "source": "questions.json",
+      "description": "Three short conceptual questions with reference solutions. Synthetic fixtures for exercising the grader on an ordinary assignment.",
+      "due": "2026-10-09T23:59:00",
+      "settings": {
+        "latePolicy": "10% per day, up to 3 days",
+        "anonymousGrading": false,
+        "released": true
+      }
+    },
+    {
+      "id": "essay-1",
+      "title": "Argumentative essay: self-driving cars, draft 1",
+      "kind": "argrewrite",
+      "draft": 1,
+      "description": "First draft of a persuasive essay written after reading an assigned article on self-driving cars. Scored by two trained raters on ten criteria.",
+      "due": "2026-11-13T23:59:00",
+      "prompt": "Read the assigned article on self-driving cars. Then write an argumentative essay in which you take a clear stance for or against allowing self-driving cars on public roads. State your thesis near the beginning, support it with multiple distinct claims, back each claim with evidence from the reading, explain how the evidence supports each claim, and address at least one opposing point of view.",
+      "promptNote": "Reconstructed from the ArgRewrite V.2 corpus feedback and papers (Kashefi et al. 2022; Afrin et al. 2021). The dataset does not ship the original prompt text. Confirm against the paper before reporting results.",
+      "reference": [],
+      "rubricNote": "Score-level descriptors are reconstructed from the templated expert feedback in the corpus, which quotes the rubric. Levels 1 and parts of level 2 are inferred where the feedback never used them.",
+      "rubric": [
+        {
+          "id": "prompt",
+          "label": "Prompt",
+          "min": 1,
+          "max": 4,
+          "levels": {
+            "4": "Responds to all parts of the prompt; the entire essay stays focused on the prompt.",
+            "3": "Responds to one but not all parts of the prompt; the essay stays focused on the prompt.",
+            "2": "Responds to the prompt only partly, or drifts off topic at points.",
+            "1": "Does not respond to the prompt, or the topic is not addressed through most of the essay."
+          }
+        },
+        {
+          "id": "thesis",
+          "label": "Thesis",
+          "min": 1,
+          "max": 4,
+          "levels": {
+            "4": "A clear, nuanced, and original statement that takes a specific stance for or against self-driving cars.",
+            "3": "A brief statement that reflects a thesis and indicates the stance toward self-driving cars.",
+            "2": "A statement that somewhat shows a stance but is unclear or only restates the prompt.",
+            "1": "No statement that clearly shows a stance for or against self-driving cars."
+          }
+        },
+        {
+          "id": "claims",
+          "label": "Claims",
+          "min": 1,
+          "max": 4,
+          "levels": {
+            "4": "Multiple distinct, clear claims that align with both the thesis and the given reading; each is easily located in its paragraph and fully supports the argument.",
+            "3": "Multiple distinct, clear claims that align with either the thesis or the reading, but not both.",
+            "2": "Claims are present but unclear or not fully connected to the thesis or reading, or one claim is made repeatedly.",
+            "1": "Claims are difficult to locate or understand, or there is only one claim."
+          }
+        },
+        {
+          "id": "evidence",
+          "label": "Evidence",
+          "min": 1,
+          "max": 4,
+          "levels": {
+            "4": "Specific, convincing evidence for each claim, mostly through relevant direct quotations or detailed examples from the reading; sources are credible and acknowledged.",
+            "3": "All claims have relevant supporting evidence, though it may be brief or general.",
+            "2": "Fewer than half of the claims are supported with relevant or credible evidence, or the connection between evidence and claims is unclear.",
+            "1": "No evidence supports the thesis or claims."
+          }
+        },
+        {
+          "id": "reasoning",
+          "label": "Reasoning",
+          "min": 1,
+          "max": 4,
+          "levels": {
+            "4": "All claims are supported with clear reasoning that shows thoughtful, elaborated analysis.",
+            "3": "All claims are supported with reasoning that connects evidence to claim, though some is not fully explained or is hard to follow.",
+            "2": "Fewer than half of the claims are supported with reasoning, or the reasoning is so brief it essentially repeats the claim.",
+            "1": "Reasoning is absent, unclear, or illogical."
+          }
+        },
+        {
+          "id": "organization",
+          "label": "Organization",
+          "min": 1,
+          "max": 4,
+          "levels": {
+            "4": "Introduction, body, and conclusion with a logical sequence of ideas; each body paragraph makes a distinct claim.",
+            "3": "Sequence of ideas is inconsistent, with some clear and some unclear progression; not all body paragraphs make a distinct claim.",
+            "2": "Sequence of ideas is difficult to follow; body paragraphs are not organized around distinct claims, or a section such as the conclusion is missing.",
+            "1": "No discernible organization."
+          }
+        },
+        {
+          "id": "rebuttal",
+          "label": "Rebuttal",
+          "min": 1,
+          "max": 4,
+          "levels": {
+            "4": "A strong rebuttal that explains a different point of view and elaborates on why it is not convincing or correct.",
+            "3": "Acknowledges a different point of view and the reasons for it, but does not fully explain why those reasons are incorrect or unconvincing.",
+            "2": "A brief acknowledgment of a different point of view.",
+            "1": "No rebuttal."
+          }
+        },
+        {
+          "id": "precision",
+          "label": "Precision",
+          "min": 1,
+          "max": 4,
+          "levels": {
+            "4": "Word choices are specific throughout the essay.",
+            "3": "Word choices are at times specific but at other times overly general or informal.",
+            "2": "Word choices are mostly general or informal.",
+            "1": "Word choices are vague or inappropriate throughout."
+          }
+        },
+        {
+          "id": "fluency",
+          "label": "Fluency",
+          "min": 1,
+          "max": 4,
+          "levels": {
+            "4": "All sentences are clear because of word choice and sentence structure.",
+            "3": "Most sentences are clear because of word choice and sentence structure.",
+            "2": "A noticeable number of sentences are difficult to understand because of word choice and structure, although the overall point is understandable.",
+            "1": "Many sentences are difficult to understand and the overall point is unclear."
+          }
+        },
+        {
+          "id": "conventions",
+          "label": "Conventions",
+          "min": 1,
+          "max": 4,
+          "levels": {
+            "4": "Few or no grammatical or spelling errors; the meaning is clear.",
+            "3": "Several grammatical or spelling errors, but they do not interfere with meaning.",
+            "2": "Many grammatical or spelling errors, though they rarely interfere with meaning.",
+            "1": "Many grammatical or spelling errors that interfere with meaning."
+          }
+        }
+      ],
+      "settings": {
+        "latePolicy": "No late submissions; revision drafts follow",
+        "anonymousGrading": true,
+        "released": false
+      }
+    }
+  ],
+  "roster": {
+    "1": "Orla Ferreira",
+    "2": "Quentin Marchetti",
+    "3": "Tariq Zahra",
+    "4": "Mateus Ivashko",
+    "5": "Noor Tanaka",
+    "6": "Wanjiru Kaur",
+    "8": "Ulla Jankowski",
+    "9": "Grainne Tanaka",
+    "10": "Zofia Jovanovic",
+    "11": "Ines Achterberg",
+    "13": "Sunniva Yilmaz",
+    "14": "Orla Sorensen",
+    "15": "Gudrun Villanueva",
+    "16": "Farid Jankowski",
+    "17": "Rhiannon Ivashko",
+    "18": "Kalinda Quiroga",
+    "19": "Ursula Varga",
+    "20": "Yara Rahimi",
+    "21": "Nikhil Zielinski",
+    "22": "Valentin Takahashi",
+    "23": "Leandro Quiroga",
+    "24": "Leandro Fontaine",
+    "25": "Quentin Jovanovic",
+    "26": "Kalinda Okafor",
+    "27": "Catalina Oyelaran",
+    "28": "Finnian Novak",
+    "29": "Wanjiru Iqbal",
+    "31": "Quentin Petrova",
+    "32": "Pavel Uzun",
+    "33": "Ulla Holmqvist",
+    "34": "Valentin Sandoval",
+    "35": "Bashir Ivashko",
+    "36": "Benedikt Delacroix",
+    "37": "Ulla Tanaka",
+    "38": "Grainne Yamamoto",
+    "39": "Mateus Tanaka",
+    "40": "Gudrun Zahra",
+    "41": "Amara Eriksen",
+    "42": "Rhiannon Villanueva",
+    "43": "Gudrun Yilmaz",
+    "44": "Vikram Rasmussen",
+    "45": "Nikhil Yamamoto",
+    "46": "Elif Yamamoto",
+    "47": "Benedikt Gallagher",
+    "49": "Grainne Novak",
+    "50": "Mateus Bankole",
+    "51": "Leandro Umeh",
+    "52": "Catalina Achterberg",
+    "53": "Zofia Marchetti",
+    "54": "Yusuf Pacheco",
+    "55": "Mateus Zahra",
+    "56": "Rosalind Varga",
+    "57": "Pavel Jankowski",
+    "58": "Ulla Castellanos",
+    "59": "Ulla Wojcik",
+    "60": "Yusuf Lefebvre",
+    "61": "Sunniva Villanueva",
+    "62": "Kwame Jovanovic",
+    "63": "Priya Eriksen",
+    "64": "Lucia Yilmaz",
+    "65": "Esperanza Rahimi",
+    "66": "Jovan Abernathy",
+    "67": "Noor Sorensen",
+    "68": "Rosalind Holmqvist",
+    "69": "Rhiannon Jankowski",
+    "70": "Zofia Fontaine",
+    "71": "Ulla Uzun",
+    "72": "Soren Quiroga",
+    "73": "Nikhil Xu",
+    "74": "Mateus Haddad",
+    "75": "Rosalind Petrova",
+    "76": "Kwame Kimathi",
+    "77": "Ximena Yamamoto",
+    "78": "Bashir Okafor",
+    "79": "Vikram Rahimi",
+    "80": "Hiroshi Holmqvist",
+    "81": "Esperanza Tanaka",
+    "82": "Noor Eriksen",
+    "83": "Ximena Iqbal",
+    "84": "Catalina Espinoza",
+    "85": "Jovan Novak",
+    "87": "Kalinda Kimathi",
+    "100": "Zubair Gallagher",
+    "101": "Gudrun Eriksen",
+    "102": "Yusuf Takahashi",
+    "103": "Ines Mensah"
+  }
+}
