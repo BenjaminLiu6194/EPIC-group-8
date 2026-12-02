@@ -34,7 +34,7 @@ Course home
         Calibrate
 ```
 
-The current frontend is one component in `src/main.tsx` with no router. Task 1 below adds routes; pick `react-router-dom` or a small hash router and do not revisit.
+Routing is a small hash router in `src/router.tsx` (URLs like `#/assignments/essay-1/grade/42`), chosen over `react-router-dom` to avoid a new dependency. Pages live in `src/pages/`, tabs in `src/tabs/`, API types and calls in `src/api.ts`.
 
 ## Pages
 
@@ -58,7 +58,7 @@ The current frontend is one component in `src/main.tsx` with no router. Task 1 b
 
 ### Assignment page, AI grading tabs
 
-**Compare graders.** The current comparison page, moved here as a tab. Pick a submission from the roster or paste a response; the side-by-side rubric-only versus aligned cards, per-criterion explanations, feedback, and the "how past grading informed this result" panel stay as they are. Adds a third column with the human scores when the submission has them, so the viewer can see which grader landed closer. For assignment 1 the picker lists the three synthetic questions and the response box is editable, which is exactly the app today.
+**Compare graders.** The current comparison page, moved here as a tab. Pick a submission from the roster or paste a response; the side-by-side rubric-only versus aligned cards, per-criterion explanations, feedback, and the "how past grading informed this result" panel stay as they are. Adds a third column with the human scores when the submission has them, so the viewer can see which grader landed closer. On live runs each rubric grade also gets a feedback box addressed to the student, from both graders, plus an overall comment; replayed results do not carry it. For assignment 1 the picker lists the three synthetic questions and the response box is editable, which is exactly the app today.
 
 **Start AI grading.** One button, a progress bar over the roster with an ETA, and a summary when done: mean AI score, agreement with humans if human scores exist, count of submissions flagged for review. Grades every submission in the catalog with the aligned grader when metadata exists, otherwise with the rubric-only grader, and says which it used.
 
@@ -76,8 +76,8 @@ One switch pinned bottom right of the assignment page, labelled **Use pre-run re
 
 | Operation | Switch on | Switch off |
 |---|---|---|
-| Calibrate | steps animate, metadata read from `backend/metadata/argrewrite.json` | real pipeline on the uploaded files (task 12) |
-| Start AI grading | ~10 second fake ETA, scores read from `backend/results/argrewrite_test.json` | real grading of the roster, ETA from completed calls |
+| Calibrate | steps animate, metadata read from `backend/metadata/essay-1.json` | uploaded zip is graded rubric-only and run through `calibrate.py` |
+| Start AI grading | ~10 second fake ETA, scores read from `backend/results/essay-1.json` | real grading of the roster, ETA from completed calls |
 | Compare graders | always live | always live |
 | Regrade live | always live | always live |
 
@@ -89,7 +89,7 @@ The real pipeline is experiments 2 to 4 in `experiments.md` and takes several mo
 
 1. Instructor drags in "solutions + instructor feedback". For assignment 2 this is a zip or folder of past graded essays, their score sheet, and the expert feedback documents. The upload is accepted and listed regardless of mode. In mock mode the files are not parsed; in live mode they are.
 2. Instructor presses **Launch calibration**. A step list animates: load submissions, grade with rubric only, compare to human scores, rank disagreements, write notes, verify on held-back chunk.
-3. **Switch on.** Each step completes after a short delay and the result is read from a pre-run file, `backend/metadata/argrewrite.json`, produced offline by the real pipeline on the 69 training writers. The disagreement table and notes shown are the real ones.
+3. **Switch on.** Each step completes after a short delay and the result is read from a pre-run file, `backend/metadata/essay-1.json`, produced offline by the real pipeline on the 69 training writers. The disagreement table and notes shown are the real ones.
 4. **Switch off.** The backend actually runs the pipeline on the uploaded files. Out of scope until experiments 2 to 4 have run at least once by script.
 5. On completion the metadata is saved for the assignment. From that moment the same metadata feeds both the student-detail comparison and Start AI grading, because both call the same backend grader with the same metadata list. There is one metadata store per assignment, not two.
 
@@ -97,7 +97,7 @@ The real pipeline is experiments 2 to 4 in `experiments.md` and takes several mo
 
 The catalog for assignment 2 is the 17 held-out test writers, shown as already submitted with mocked names. My recommendation is to keep all 17 and cut live API calls instead of cutting students:
 
-- The 17 writers get graded by both graders anyway as experiment 5, the final test run. Save those results to `backend/results/argrewrite_test.json` and ship them with the app.
+- The 17 writers get graded by both graders anyway as experiment 5, the final test run. Save those results to `backend/results/essay-1.json` and ship them with the app.
 - Start AI grading with the demo switch on replays that file behind the fake ETA. The numbers on screen then match the numbers in the report, and the demo does not depend on 34 model calls finishing on stage.
 - Compare graders and the student detail's **Regrade live** button always call the API for one student at a time, so there is a live path in every demo.
 - Seventeen rows make the catalog look like a section. Three rows look like a fixture.
@@ -113,8 +113,8 @@ Essays are real student writing. They may be displayed inside the running app on
 | `backend/questions.json` | yes | assignment 1 fixtures, unchanged |
 | `backend/course.json` | yes | course title; per assignment the prompt, rubric (criterion id, label, descriptor per score level, `min`, `max`), reference solutions if any, settings defaults; roster of fake names keyed by writer ID |
 | `backend/split.json` | yes | seeded manifest from experiment 1: train writers in three chunks, test writers |
-| `backend/metadata/argrewrite.json` | yes | pre-run metadata: notes per criterion, plus anchor examples stored as references (writer ID, draft, character span, human score) rather than essay text. The backend fills in the excerpt text from `data/argrewrite/` at load time, so no student writing is committed. |
-| `backend/results/argrewrite_test.json` | yes | both graders' scores and explanations for the 17 test writers, plus the human scores. This is the replay source and is never written by the app. |
+| `backend/metadata/essay-1.json` | yes | pre-run metadata: notes per criterion, plus anchor examples stored as references (writer ID, draft, character span, human score) rather than essay text. The backend fills in the excerpt text from `data/argrewrite/` at load time, so no student writing is committed. |
+| `backend/results/essay-1.json` | yes | both graders' scores and explanations for the 17 test writers, plus the human scores. This is the replay source and is never written by the app. |
 | `data/state/<assignment>.json` | no | what the running app has produced: saved metadata after Calibrate, AI results after Start AI grading or Regrade live. Survives a backend restart. Delete it to reset the demo. |
 | `data/argrewrite/` | no | essays, scores, feedback |
 
@@ -156,27 +156,29 @@ The dry run has to work on a laptop with no network. With no key set: the demo s
 
 Owners are suggestions from the charter roles. Reassign freely.
 
-- [ ] 1. Routing and shell: course home, assignment page with tab sidebar, empty tab bodies. (frontend)
-- [ ] 2. Experiment 1 script: loader joining essays, scores, and feedback by writer; seeded split manifest written to `backend/split.json`; roster of fake names in `backend/course.json`. (data)
-- [ ] 2b. Assignment 2 definition in `course.json`: prompt wording and per-criterion descriptors reconstructed from the ArgRewrite paper, `min` 1 and `max` 4. (data)
-- [ ] 3. Backend course and submissions endpoints reading from the manifest and `data/`. (grader)
-- [ ] 4. Rubric, Reference solutions, Grade catalog, Settings tabs wired to the endpoints, with assignment 1 working end to end on the existing fixtures. (frontend)
-- [ ] 5. Compare graders tab: port the existing comparison UI, add the submission picker and the human column. Then the student detail page with Regrade live. (frontend)
-- [ ] 6. Generalize `grade()` to assignment rubrics with a 1 to 4 scale; add single and roster grading endpoint with replay mode. (grader)
-- [ ] 7. Experiments 2 to 4 by script on the training chunks; produce `backend/metadata/argrewrite.json`. (grader, data)
-- [ ] 8. Experiment 5: final test run on the 17 writers; produce `backend/results/argrewrite_test.json`; log numbers in `experiments.md`. (grader)
-- [ ] 9. Metadata tab and AI Settings tab. (frontend)
-- [ ] 10. Demo switch component and Calibrate tab with upload and step animation. (frontend, grader)
-- [ ] 11. Start AI grading with fake ETA countdown, row-by-row progress, and summary, replaying the results file. (frontend)
-- [ ] 12. Live calibration mode. Only if 7 is scripted cleanly and time remains. (grader)
-- [ ] 13. Backend unit tests for every new endpoint, running with no key and no `data/` folder, alongside the existing five. (grader)
-- [ ] 14. Dry run of the whole demo without a network connection, then with one. (all)
+- [x] 1. Routing and shell: course home, assignment page with tab sidebar, empty tab bodies. (frontend)
+- [x] 2. Experiment 1 script: loader joining essays, scores, and feedback by writer; seeded split manifest written to `backend/split.json`; roster of fake names in `backend/course.json`. (data)
+- [x] 2b. Assignment 2 definition in `course.json`: prompt wording and per-criterion descriptors reconstructed from the ArgRewrite paper, `min` 1 and `max` 4. (data)
+- [x] 3. Backend course and submissions endpoints reading from the manifest and `data/`. (grader)
+- [x] 4. Rubric, Reference solutions, Grade catalog, Settings tabs wired to the endpoints, with assignment 1 working end to end on the existing fixtures. (frontend)
+- [x] 5. Compare graders tab: port the existing comparison UI, add the submission picker and the human column. Then the student detail page with Regrade live. (frontend)
+- [x] 6. Generalize `grade()` to assignment rubrics with a 1 to 4 scale; add single and roster grading endpoint with replay mode. (grader)
+- [x] 7. Experiments 2 to 4 by script on the training chunks; produce the metadata file. (grader, data) Done as `backend/metadata/essay-1.json` via `calibrate.py`, frozen after round 2.
+- [x] 8. Experiment 5: final test run on the 17 writers; produce `backend/results/essay-1.json`; log numbers in `experiments.md`. (grader) Done 2026-12-01.
+- [x] 9. Metadata tab and AI Settings tab. (frontend)
+- [x] 10. Demo switch component and Calibrate tab with upload and step animation. (frontend, grader) Replays the frozen metadata.
+- [x] 11. Start AI grading with fake ETA countdown, row-by-row progress, and summary, replaying the results file. (frontend) Replays the final test results.
+- [x] 12. Live calibration mode: upload a zip (`scores.csv` + `essays/<id>.txt`), the backend grades it rubric-only and runs `calibrate.py`. Build an upload with `python backend/argrewrite.py export-upload --chunks 1 --out data/uploads/chunk1.zip`. Done 2026-12-01; about 3 minutes for 23 essays.
+- [x] 13. Backend unit tests for every new endpoint, running with no key and no `data/` folder, alongside the existing five. (grader)
+- [x] 14. Student feedback box under each rubric grade for both graders, live paths only (Compare graders, Regrade live). Separate call after scoring so the experiment prompt is unchanged. Done 2026-12-01.
+- [x] 15. Dry run with a network connection, scripted in headless Chrome on 2026-12-01: live calibration from the chunk-1 zip, Metadata tab, Start AI grading replay, catalog, Regrade live with feedback boxes, live Compare graders with the human column, quiz offline example. All passed. The no-network dry run was dropped by decision.
 
 Items 1 to 6 and 13 do not need any model calls and can proceed in parallel with 7 and 8.
 
-## Open decisions
+## Decisions made
 
-- Router library versus hash routing.
-- Human column target: rater average, or pick one rater. Same question as in `experiments.md`.
-- Should Start AI grading also run the rubric-only grader for every student so the catalog can show the gap, or is the comparison only in the Compare graders tab? Running both costs nothing in replay mode, so default yes.
-- Whether assignment 1 gets a roster at all, or stays as the single editable textarea.
+- Human column shows the mean of the two raters, with both raters' values on hover. Metrics in `experiments.md` report against each rater and the mean.
+- Start AI grading runs both graders for every student; the catalog shows both totals next to the human total.
+- Assignment 1 has a three-row catalog, one prepared response per question, and keeps the editable textarea on Compare graders.
+- Student feedback is a demo feature on live paths only, not a metric.
+- The test set is frozen. Any further tuning needs a new held-out set.
