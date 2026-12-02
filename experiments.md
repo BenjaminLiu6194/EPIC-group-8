@@ -12,6 +12,8 @@ Measure whether an AI grader informed by a course's past human grading agrees wi
 
 **Rubric descriptors.** ArgRewrite provides criterion names and scores but not the rubric text or the writing prompt. Both are reconstructed in `backend/course.json` from the templated sentences in the expert feedback, with unused levels written by hand; see README "Reconstructed rubric and prompt". Both graders see the same reconstruction. The baseline's leniency is therefore partly a property of the reconstructed descriptors, and the aligned-versus-baseline comparison is the result that holds regardless.
 
+**Providers.** `backend/providers.py` puts every model call behind one function. `MODEL_PROVIDER=anthropic` (all results logged before 2026-12-02) or `fireworks` (OpenAI-compatible endpoint; first model tried: Kimi K3.1 Pro). Each run records the provider and model in its config, and the label appears in the log entries.
+
 **Experiment runner.** `backend/experiment.py` grades a chunk or the test set, resumes after failures, and computes every metric below in pure Python. `grade --chunk N --name X [--metadata file] [--both]`, then `metrics` and `disagreements` on `data/runs/X`.
 
 **Grading metadata.** Produced by `backend/calibrate.py` from a graded run (see the 2026-12-01 log entries). Forms, per the charter:
@@ -26,6 +28,7 @@ Measure whether an AI grader informed by a course's past human grading agrees wi
 |---|---|---|---|---|---|
 | Synthetic quiz fixtures | removed 2026-12-01 | 3 questions | hand-written | hand-written note per question | was the original demo; dropped once the essay assignment covered everything |
 | ArgRewrite V.2 | `data/argrewrite/` (gitignored) | 86 writers x 3 drafts = 258 essays | 10 criteria, 1-4 scale, two raters (`c_` and `m_` columns in `meta-data/Scores/scores.xlsx`), total out of 40 | expert feedback on draft 1 only, 86 Word files | downloaded 2026-11-30, split generated 2026-12-01 |
+| Mohler short answers | `data/mohler/` (gitignored) | 10 homeworks, 62 questions, 1,721 answers from 24-31 students each | 0-5 per answer, two graders (TA and author), reference answer per question | none | downloaded 2026-12-02, split generated (seed 17200), ladder pending a new API key |
 | SEFORA | not downloaded | 564 college drafts, 5,684 inline instructor annotations | per rubric item | span-anchored inline + overall comments | candidate, CC BY-NC 4.0, github.com/ShayanPey/SEFORA |
 | Exposía | not downloaded | 171 exposés, 767 reviews (2nd release) | 36 criteria | instructor justifications in 2nd cohort | candidate, access via TU Darmstadt repository unconfirmed |
 | Hewlett short answer (ASAP-SAS) | not downloaded | 10 questions, 1000+ responses each | holistic, two raters | none | listed in charter, less subjective |
@@ -45,6 +48,8 @@ The training set is further divided into three random chunks of about 23 writers
 
 Test writers (ids): 3, 8, 9, 10, 20, 26, 29, 38, 44, 50, 58, 70, 71, 79, 84, 100, 101. Do not regenerate the split after any result is logged.
 
+**Mohler short answers.** Per homework, 20% of students held out (5 or 6 per homework, 55 in all), the rest a single training set of 19 to 25. Seed 17200, `backend/split-mohler.json`. A submission is one student's whole homework; rubric items are the questions, 0 to 5 each. Metadata is per homework. The final metric pools every test answer across the ten homeworks at the item level (0 to 5), bootstrapping by submission.
+
 First pass uses draft 1 only, since expert feedback exists only for draft 1 and a writer's three drafts are correlated. Drafts 2 and 3 are a later experiment.
 
 ## Alignment flow
@@ -52,7 +57,7 @@ First pass uses draft 1 only, since expert feedback exists only for draft 1 and 
 Rounds of error analysis on the training chunks.
 
 1. Grade chunk 1 with the rubric-only baseline. Compare to human scores per criterion.
-2. Rank criteria by how often and in which direction the AI disagrees with the humans. A disagreement counts when the AI differs from the human by one or more points on the 1-4 scale. Ignore criteria where the AI-human gap is no larger than the gap between the two human raters.
+2. Rank criteria by how often and in which direction the AI disagrees with the humans. A disagreement counts when the AI differs from the human by one or more points on the 1-4 scale. Ignore criteria where the AI-human gap is no larger than the gap between the two human raters. Since 2026-12-02 the pipeline also targets a criterion when the AI's mean signed error is 0.5 points or more in one direction, because on short answers the raters often disagree as much as the AI does while the AI is still systematically biased. The essay metadata was frozen before this change.
 3. Write metadata targeting the top disagreements. Two forms, since ArgRewrite has a rubric but no reference answer:
    - **Notes per criterion.** For example "Evidence: graders awarded 3 when a claim had one relevant direct quotation even if the connection was not spelled out."
    - **Anchor examples.** A training essay excerpt at each score level for a criterion, with its human score.
@@ -74,6 +79,14 @@ Improvements between chunks are partly the notes fitting this prompt. That is ex
 ## Log
 
 Newest first. One entry per run. Include the commit hash, model, dataset and split, what changed from the previous run, the numbers, and what you concluded.
+
+### 2026-12-02 Experiment 8, pending: short-answer ladder on the Mohler homeworks
+
+- Design, decided 2026-12-02: **one training set per homework, no rounds.** With 24 to 31 students per homework, three chunks would rest each note on 8 answers per question. Instead the rubric-only grader runs on the whole training set (19 to 25 students), the pipeline writes notes and reference-answer edits from that in one pass, the metadata is frozen, and the held-out 5 or 6 students are graded once with both graders. This is also how a course would calibrate on last semester's class. The essay keeps its three-chunk protocol; the ladder script reads the design from the split file.
+- A first attempt under the three-chunk design ran homeworks 1 and 2 before the API credits ran out. Those artifacts were discarded so that every homework is run under the same design; their early read, that the short-answer baseline is too strict by 3 to 4 points out of 35 and that reference-answer edits remove most of it, is noted here only as a hint and will be re-established by the real run.
+- Script: `python backend/ladder.py saq-1 ... saq-10`, about 40 calls per homework. Runs under `data/runs/saq-<k>-train-baseline` and `saq-<k>-final-test`; metadata in `backend/metadata/saq-<k>.json`; replay results in `backend/results/saq-<k>.json`.
+- Headline to report: the item-level pool across all test answers (about 380 answers on the 0 to 5 scale), `python backend/experiment.py pooled --level item data/runs/saq-*-final-test`, bootstrapped by student.
+- Status: waiting on a new API key.
 
 ### 2026-12-01 Demo check: live calibration from an upload (not an experiment)
 
@@ -300,3 +313,4 @@ Newest first. One entry per run. Include the commit hash, model, dataset and spl
 5. **Final test.** Done 2026-12-01, see log. Not to be rerun; any further tuning needs a new held-out set (drafts 2 and 3, or another dataset).
 6. **Drafts 2 and 3.** Done 2026-12-01, see log. Whether draft-1 feedback as context helps on them is still open.
 7. **Feedback for both graders.** Built 2026-12-01 as a demo feature, not an experiment: a feedback box under each rubric grade on the live paths. No metric by decision.
+8. **Short answers.** One-round ladder on the ten Mohler homeworks with `backend/ladder.py`, adding reference-answer edits as a metadata form. Pooled item-level result across all test answers is the headline for this dataset. Pending.

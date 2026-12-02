@@ -4,11 +4,11 @@ Spec for turning the single-page comparison prototype into a small course site t
 
 ## Scope
 
-One course, one assignment. The synthetic quiz that was assignment 1 was removed on 2026-12-01 once the essay assignment covered every feature; the rows below are kept as the record of the original scope.
+One course, two assignments. The synthetic quiz that was assignment 1 was removed on 2026-12-01 and replaced on 2026-12-02 by a real short-answer homework from the Mohler dataset (ten homeworks exist; one is shown, the rest are hidden but served). The rows below are kept as the record of the original scope.
 
 | # | Assignment | Source | Purpose |
 |---|---|---|---|
-| 1 | Mock short-answer quiz | removed | Was the original demo fixture. Removed to reduce surface area. |
+| 1 | Short-answer homework | Mohler short-answer corpus, `data/mohler/` | Real CS homework with reference answers and two graders. Exercises reference-answer edits as a metadata form. Replaced the synthetic quiz. |
 | 2 | Argumentative essay, draft 1 | ArgRewrite V.2 held-out writers from `data/argrewrite/` | The real one. Human scores exist, so the AI can be compared to them. |
 
 The dataset ships essays, scores, and feedback but not the writing prompt or the rubric descriptors. The essays argue for or against self-driving cars. The prompt wording and the one-line descriptor for each of the ten criteria at each score level have to be reconstructed from Kashefi et al. 2022 and written into `course.json` by hand before the grader can run on assignment 2. That is task 2b.
@@ -171,6 +171,7 @@ Owners are suggestions from the charter roles. Reassign freely.
 - [x] 12. Live calibration mode: upload a zip (`scores.csv` + `essays/<id>.txt`), the backend grades it rubric-only and runs `calibrate.py`. Build an upload with `python backend/argrewrite.py export-upload --chunks 1 --out data/uploads/chunk1.zip`. Done 2026-12-01; about 3 minutes for 23 essays.
 - [x] 13. Backend unit tests for every new endpoint, running with no key and no `data/` folder, alongside the existing five. (grader)
 - [x] 14. Student feedback box under each rubric grade for both graders, live paths only (Compare graders, Regrade live). Separate call after scoring so the experiment prompt is unchanged. Done 2026-12-01.
+- [x] 16. Short-answer assignment: Mohler loader and split, dataset adapter over both datasets, question-style rubric and reference views, reference-answer edits in the pipeline and grader, ladder script with a one-round design for short answers. (grader, data) 2026-12-02. The ten-homework run is pending a new API key.
 - [x] 15. Dry run with a network connection, scripted in headless Chrome on 2026-12-01: live calibration from the chunk-1 zip, Metadata tab, Start AI grading replay, catalog, Regrade live with feedback boxes, live Compare graders with the human column, quiz offline example. All passed. The no-network dry run was dropped by decision.
 
 Items 1 to 6 and 13 do not need any model calls and can proceed in parallel with 7 and 8.

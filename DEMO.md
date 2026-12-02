@@ -14,7 +14,7 @@ Checklist for demo day. Environment setup is in `README.md`; this assumes it is 
 
 2. **Check the pieces are in place.**
    - `backend/.env` has `ANTHROPIC_API_KEY` set. Without it, Compare graders and Regrade live show a key error; replay paths still work.
-   - `data/argrewrite/` is downloaded and `backend/split.json` exists (see README "Datasets"). Without the data, the essay assignment shows a setup message.
+   - `data/argrewrite/` and `data/mohler/` are downloaded (see README "Datasets"); both splits are committed. Without the data, the assignment shows a setup message.
    - For live calibration, `data/uploads/chunk1.zip` exists. Build it with:
 
      ```sh
@@ -41,7 +41,7 @@ Checklist for demo day. Environment setup is in `README.md`; this assumes it is 
 
 ## Suggested order
 
-1. Course home: the essay assignment, "Not started".
+1. Course home: two assignments, the essay and the short-answer homework, both "Not started".
 2. Open the essay assignment. Rubric tab: ten criteria, four levels.
 3. Grade tab: the catalog of 17 students with human totals and no AI scores yet.
 4. Calibrate: with the switch off, drop in `chunk1.zip` and launch, or with the switch on, launch for the instant version. Either way the steps complete, the notes are saved, and a calibration report appears: signed error, absolute error, weighted kappa, and Spearman rho, each with a plain-language caption, next to the rater-vs-rater ceiling. In replay mode the report is before-versus-after on the held-out essays; in live mode it is the rubric-only diagnosis on the upload.
@@ -49,6 +49,7 @@ Checklist for demo day. Environment setup is in `README.md`; this assumes it is 
 6. Start AI grading: the roster fills in behind the ETA, then the summary shows what an instructor would see: how many graded, and the aligned grader's mean, lowest, and highest total. No human numbers here, since a real batch has none.
 7. Click a student in the catalog: human, rubric-only, and aligned scores side by side. Press Regrade live to get the feedback boxes under each criterion.
 8. Compare graders: pick a student so the human column appears, press Compare graders, and read the three columns.
+9. Optional, the short-answer homework: Rubric shows the questions and reference answers; Reference solutions shows accepted-answer edits after Calibrate; the rest of the tabs work the same way.
 
 ## What the numbers mean
 

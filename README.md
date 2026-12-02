@@ -1,8 +1,8 @@
 # CourseAligned
 
-Research prototype for aligning AI grading with a course's own history of human grading. A React frontend and a Flask backend present a small course with one essay assignment. Inside it, two graders can be compared side by side on the same student response: a rubric-only baseline, and an aligned grader that also receives human-readable notes about how course staff applied the rubric in the past.
+Research prototype for aligning AI grading with a course's own history of human grading. A React frontend and a Flask backend present a small course with two assignments, an argumentative essay and a short-answer CS homework. Inside each, two graders can be compared side by side on the same student response: a rubric-only baseline, and an aligned grader that also receives human-readable notes about how course staff applied the rubric in the past.
 
-The assignment is the ArgRewrite essay corpus, which has real human scores, so the AI can be measured against them. Replayed demo results come from the logged experiments; live paths call the model. See `TODO.md` for the product spec and `experiments.md` for what has been tested and what is planned.
+Both assignments come from public datasets with two human graders per submission, so the AI can be measured against them: the ArgRewrite essay corpus and the Mohler short-answer corpus. Replayed demo results come from the logged experiments; live paths call the model. See `TODO.md` for the product spec and `experiments.md` for what has been tested and what is planned.
 
 ## Repository layout
 
@@ -10,10 +10,14 @@ The assignment is the ArgRewrite essay corpus, which has real human scores, so t
 backend/            Flask API and grading logic
   app.py            course, assignment, submission, metadata, and grading routes; Claude grader
   argrewrite.py     ArgRewrite loader, seeded split, fake-name roster (CLI)
+  mohler.py         Mohler short-answer loader, seeded per-homework split, rosters (CLI)
+  datasets.py       one adapter interface over both datasets, used by app, experiment, and calibrate
+  ladder.py         run the whole alignment ladder for an assignment unattended
   experiment.py     grade a chunk or the test set and compute agreement metrics (CLI)
   calibrate.py      alignment pipeline: write metadata notes and anchors from a graded run (CLI)
-  course.json       course, the essay assignment definition (prompt, rubric with levels), roster
-  split.json        seeded 80/20 writer split with three training chunks
+  course.json       course, assignment definitions (essay rubric with levels; ten short-answer homeworks whose rubrics are the questions), rosters
+  split.json        seeded 80/20 writer split with three training chunks (essay)
+  split-mohler.json seeded per-homework student split with three training chunks (short answers)
   metadata/         pre-run calibration metadata per assignment (produced by experiments)
   results/          pre-run grading results per assignment (produced by experiments)
   test_app.py       unit tests (run without an API key and without data/)
@@ -58,6 +62,8 @@ cp backend/.env.example backend/.env
 ```
 
 Edit `backend/.env` and set `ANTHROPIC_API_KEY`. The grading model defaults to `claude-opus-5-5`; override with `ANTHROPIC_MODEL` if needed. `backend/.env` is gitignored. Never commit it.
+
+**Other providers.** Set `MODEL_PROVIDER=fireworks` with `FIREWORKS_API_KEY` to run every model call (grading, student feedback, and the pipeline's note writing) through Fireworks' OpenAI-compatible endpoint instead. `FIREWORKS_MODEL` defaults to `accounts/fireworks/models/kimi-k3p1-pro`; `FIREWORKS_NOTES_MODEL` can point the note writer at a different model; `FIREWORKS_REASONING` (default `low` for grading, `high` for notes, `none` for feedback) controls the model's reasoning, and `none` switches to Fireworks' schema-enforced JSON mode, which turns reasoning off. The provider is recorded in every run's config as the model label, e.g. `fireworks:kimi-k3p1-pro`. All logged results so far used Anthropic.
 
 ## Running the app
 
@@ -202,5 +208,27 @@ python backend/calibrate.py revise --run data/runs/round1-chunk2 --metadata back
 ```
 
 `generate` ranks criteria by how much the AI's error exceeds the human-human error, writes a course-norms note from the score distribution in code, and makes one model call per target criterion to write a convention note and pick anchor quotes, which are then located in the essays. `revise` does the same against a run that already used the metadata. Add `--dry` to see targets and payload sizes without calling the model. `backend/metadata/essay-1-hand.json` is a hand-written comparison arm.
+
+### Mohler short answers (UNT Computer Science Short Answer Dataset v2.0)
+
+Ten homework assignments from an introductory CS course at the University of North Texas, 4 to 7 short-answer questions each, 24 to 31 students per homework, 1,721 usable answers. Each answer has the instructor's reference answer and was graded 0 to 5 by two graders (the course TA and one of the authors). Research-use dataset; cite Mohler, Bunescu and Mihalcea 2011, "Learning to Grade Short Answer Questions using Semantic Similarity Measures and Dependency Graph Alignments," ACL. Exams 11 and 12 (0 to 10 scale) and the questions the authors flagged are excluded.
+
+```sh
+mkdir -p data/mohler-download data/mohler
+curl -sSL -o data/mohler-download/P11-1076.Datasets.zip https://aclanthology.org/attachments/P11-1076.Datasets.zip
+python -c "import zipfile; z=zipfile.ZipFile('data/mohler-download/P11-1076.Datasets.zip'); z.extractall('data/mohler', [n for n in z.namelist() if n=='README' or n.split('/')[1:2] in (['raw'],['sent'],['scores'],['docs'])])"
+```
+
+Resulting layout: `data/mohler/data/raw/<hw>.<q>` (one student answer per line), `raw/questions`, `raw/answers` (reference answers), `scores/<hw>.<q>/{other,me,ave}` (TA, author, mean), `docs/files` (question list; `#` marks excluded ones). Within a homework, line z of every question file is the same student, so a submission is one student's whole homework and the rubric items are the questions.
+
+`backend/split-mohler.json` is committed. It was generated with `python backend/mohler.py split --seed 17200`: per homework, 20% of students held out (5 or 6), the rest a single training set. `python backend/mohler.py summary` prints counts and grader agreement.
+
+#### Running the whole ladder for one assignment
+
+```sh
+python backend/ladder.py saq-1
+```
+
+The ladder reads the design from the split. For the essay's three chunks: baseline on chunk 1, generate, check on chunk 2, revise, check on chunk 3, freeze, test. For the short answers' single training set: baseline on the training set, generate, freeze, test. Either way it writes `backend/metadata/<id>.json` and `backend/results/<id>.json`. Rerunning resumes and never repeats a finished test run. Assignments `saq-2` to `saq-10` are hidden from the course home but served by the API, so the ladder can run on all ten and the results can be pooled with `python backend/experiment.py pooled --level item data/runs/saq-*-final-test`.
 
 Other candidate datasets are listed in `experiments.md`.
