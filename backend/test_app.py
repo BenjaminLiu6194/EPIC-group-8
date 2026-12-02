@@ -13,7 +13,8 @@ import app as appmod
 from app import app, validate, validate_feedback
 
 NO_KEY = {'ANTHROPIC_API_KEY': '', 'ANTHROPIC_AUTH_TOKEN': ''}
-REAL_AVAILABLE, REAL_ESSAY_TEXT = appmod.argrewrite.available, appmod.argrewrite.essay_text  # captured before any patch
+ds = appmod.datasets
+REAL_AVAILABLE, REAL_TEXT = ds.available, ds.text  # captured before any patch
 RUBRIC = appmod.ASSIGNMENTS['essay-1']['rubric']
 CIDS = [r['id'] for r in RUBRIC]
 
@@ -28,9 +29,14 @@ def fake_human(writer, draft=1):
     return {'c': c, 'm': m, 'mean': mean, 'totals': {'c': sum(c.values()), 'm': sum(m.values()), 'mean': sum(mean.values())}}
 
 
-def fake_submission(writer, draft=1, with_feedback=True):
-    return {'writer': writer, 'draft': draft, 'essayId': 100 + writer, 'text': FAKE_TEXT[writer], 'human': fake_human(writer, draft),
-            'feedback': {'strengths': ['s'], 'improvements': ['i']} if with_feedback else None}
+def fake_submission(a, sid):
+    w = int(sid) if str(sid).isdigit() else None
+    if w not in FAKE_TEXT:
+        return None
+    return {'id': str(w), 'text': FAKE_TEXT[w], 'human': fake_human(w), 'feedback': {'strengths': ['s'], 'improvements': ['i']}}
+
+
+FAKE_SPLIT_STR = {'train': {'chunks': [['4'], ['5'], ['6']], 'all': ['4', '5', '6']}, 'test': ['1', '2', '3']}
 
 
 class Base(unittest.TestCase):
@@ -40,15 +46,14 @@ class Base(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.prerun = Path(self.tmp.name) / 'prerun'
         self.prerun.mkdir()
-        ar = appmod.argrewrite
         self.patches = [
             patch.object(appmod, 'STATE_DIR', Path(self.tmp.name) / 'state'),
             patch.dict('os.environ', NO_KEY),
-            patch.object(ar, 'available', return_value=True),
-            patch.object(ar, 'load_split', return_value=FAKE_SPLIT),
-            patch.object(ar, 'human_scores', side_effect=fake_human),
-            patch.object(ar, 'submission', side_effect=fake_submission),
-            patch.object(ar, 'essay_text', side_effect=lambda w, d=1: FAKE_TEXT[w]),
+            patch.object(ds, 'available', side_effect=lambda a: True),
+            patch.object(ds, 'split', side_effect=lambda a: FAKE_SPLIT_STR),
+            patch.object(ds, 'submission', side_effect=fake_submission),
+            patch.object(ds, 'text', side_effect=lambda a, sid: FAKE_TEXT[int(sid)]),
+            patch.object(ds, 'name', side_effect=lambda a, sid: f'Student {sid}'),
         ]
         for p in self.patches:
             p.start()
@@ -107,9 +112,11 @@ class FeedbackTests(unittest.TestCase):
 
 
 class CourseTests(Base):
-    def test_course_lists_the_essay_assignment(self):
+    def test_course_lists_visible_assignments(self):
         d = self.client.get('/api/course').json
-        self.assertEqual([a['id'] for a in d['assignments']], ['essay-1'])
+        self.assertEqual([a['id'] for a in d['assignments']], ['essay-1', 'saq-1'])
+        self.assertNotIn('saq-2', [a['id'] for a in d['assignments']])
+        self.assertEqual(self.client.get('/api/assignments/saq-2').status_code, 200)  # hidden but served
         self.assertFalse(d['credentials'])
         a = d['assignments'][0]
         self.assertTrue(a['dataAvailable'])
@@ -139,7 +146,7 @@ class CourseTests(Base):
         self.assertEqual(self.client.get('/api/assignments/essay-1/submissions/abc').status_code, 404)
 
     def test_without_data_is_503(self):
-        with patch.object(appmod.argrewrite, 'available', return_value=False):
+        with patch.object(ds, 'available', side_effect=lambda a: False):
             d = self.client.get('/api/course').json
             self.assertFalse(d['assignments'][0]['dataAvailable'])
             r = self.client.get('/api/assignments/essay-1/submissions')
@@ -194,14 +201,17 @@ class MetadataTests(Base):
         body = {'notes': [{'id': 'evidence-1', 'criterion': 'evidence', 'note': 'One relevant quotation earns a 3.'}],
                 'anchors': [{'id': 'ok', 'criterion': 'evidence', 'score': 3, 'writer': 4, 'draft': 1, 'span': [0, 15]},
                             {'id': 'bad-anchor', 'criterion': 'evidence', 'score': 3, 'writer': 999999, 'draft': 1, 'span': [0, 10]}]}
-        with patch.object(appmod.argrewrite, 'essay_text', side_effect=lambda w, d=1: FAKE_TEXT[w]):
+        body['referenceEdits'] = [{'id': 'evidence-ref-1', 'criterion': 'evidence', 'text': 'Accept one quotation.'}]
+        with patch.object(ds, 'text', side_effect=lambda a, sid: FAKE_TEXT[int(sid)]):
             d = self.client.put('/api/assignments/essay-1/metadata', json=body).json
         self.assertEqual(d['notes'][0]['id'], 'evidence-1')
         self.assertEqual([a['excerpt'] for a in d['anchors']], ['Essay number 4.'])
         self.assertEqual(d['droppedAnchors'], 1)
         self.assertTrue(self.client.get('/api/assignments/essay-1').json['hasMetadata'])
         gm = appmod.grader_metadata('essay-1')
-        self.assertEqual([m['id'] for m in gm], ['evidence-1', 'ok'])
+        self.assertEqual([m['id'] for m in gm], ['evidence-1', 'ok', 'evidence-ref-1'])
+        self.assertEqual(gm[-1]['referenceEdit'], 'Accept one quotation.')
+        self.assertEqual(self.client.put('/api/assignments/essay-1/metadata', json={'notes': [], 'referenceEdits': [{'id': 'x'}]}).status_code, 400)
         self.assertTrue(self.client.delete('/api/assignments/essay-1/state').json['ok'])
         self.assertEqual(self.client.get('/api/assignments/essay-1/metadata').json['notes'], [])
 
@@ -226,9 +236,10 @@ class MetadataTests(Base):
         md = json.loads(p.read_text())
         self.assertGreaterEqual(len(md['notes']), 5)
         self.assertTrue(all('excerpt' not in a for a in md['anchors']), 'committed anchors must not inline essay text')
-        if REAL_AVAILABLE():
-            with patch.object(appmod.argrewrite, 'essay_text', side_effect=REAL_ESSAY_TEXT):
-                resolved = appmod.resolve_anchors(md)
+        a = appmod.ASSIGNMENTS['essay-1']
+        if REAL_AVAILABLE(a):
+            with patch.object(ds, 'text', side_effect=REAL_TEXT):
+                resolved = appmod.resolve_anchors(md, a)
             self.assertEqual(resolved['droppedAnchors'], 0)
             self.assertTrue(all(len(a['excerpt']) > 20 for a in resolved['anchors']))
 

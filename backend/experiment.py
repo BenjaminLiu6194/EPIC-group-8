@@ -1,6 +1,7 @@
 """Run and score grading experiments on ArgRewrite (see experiments.md).
 
-    python backend/experiment.py grade --chunk 1 --name baseline-chunk1
+    python backend/experiment.py grade --chunk 1 --name baseline-chunk1                      # essay-1 by default
+    python backend/experiment.py grade --assignment saq-1 --chunk 1 --name saq1-baseline-chunk1
     python backend/experiment.py grade --chunk 2 --name aligned-chunk2 --metadata backend/metadata/essay-1.json
     python backend/experiment.py grade --test --name final --metadata backend/metadata/essay-1.json --both
     python backend/experiment.py metrics data/runs/baseline-chunk1
@@ -17,24 +18,26 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import argrewrite  # noqa: E402
+import datasets  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 RUNS = ROOT.parent / 'data' / 'runs'
 ASSIGNMENT_ID = 'essay-1'
 
 
-def assignment():
+def assignment(aid=None):
     course = json.loads((ROOT / 'course.json').read_text())
-    return next(a for a in course['assignments'] if a['id'] == ASSIGNMENT_ID)
+    return datasets.with_rubric(next(a for a in course['assignments'] if a['id'] == (aid or ASSIGNMENT_ID)))
 
 
-def load_metadata(path):
+def load_metadata(path, a=None):
     import app
     raw = json.loads(Path(path).read_text())
-    resolved = app.resolve_anchors(raw)
+    resolved = app.resolve_anchors(raw, a)
     entries = [{'id': n['id'], 'criterion': n.get('criterion'), 'note': n['note']} for n in resolved['notes']]
     entries += [{'id': x['id'], 'criterion': x.get('criterion'), 'anchor': {'humanScore': x['score'], 'excerpt': x['excerpt'], 'comment': x.get('comment', '')}}
                 for x in resolved['anchors']]
+    entries += [{'id': e['id'], 'criterion': e.get('criterion'), 'referenceEdit': e['text']} for e in resolved.get('referenceEdits', [])]
     return entries
 
 
@@ -48,9 +51,9 @@ def graded(app, ctx, text, metadata):
         return {'error': f'{type(e).__name__}: {str(e)[:300]}'}
 
 
-def grade_writers(writers, draft, metadata, both, workers, out_dir, model_label, chunks=None, metadata_path=None):
+def grade_writers(writers, draft, metadata, both, workers, out_dir, model_label, chunks=None, metadata_path=None, a=None):
     import app
-    a = assignment()
+    a = a or assignment()
     ctx = {'prompt': a['prompt'], 'reference': a.get('reference', []), 'rubric': a['rubric']}
     results_path = out_dir / 'results.json'
     done = json.loads(results_path.read_text())['results'] if results_path.exists() else {}
@@ -60,7 +63,7 @@ def grade_writers(writers, draft, metadata, both, workers, out_dir, model_label,
         prev = done.get(str(w), {})
         if all(k in prev and 'error' not in prev[k] for k in needed):
             return str(w), prev
-        sub = argrewrite.submission(w, draft, with_feedback=False)
+        sub = datasets.submission(dict(a, draft=draft) if datasets.kind(a) == 'argrewrite' else a, str(w))
         rec = {'human': sub['human']}
         t0 = time.time()
         if both or not metadata:
@@ -73,7 +76,7 @@ def grade_writers(writers, draft, metadata, both, workers, out_dir, model_label,
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         results = dict(pool.map(one, writers))
-    payload = {'config': {'assignment': ASSIGNMENT_ID, 'draft': draft, 'writers': writers, 'chunks': chunks or [], 'model': model_label,
+    payload = {'config': {'assignment': a['id'], 'draft': draft, 'writers': writers, 'chunks': chunks or [], 'model': model_label,
                           'metadata': bool(metadata), 'metadataPath': metadata_path, 'metadataEntries': len(metadata or []), 'both': both,
                           'date': datetime.now().isoformat(timespec='minutes')},
                'results': results}
@@ -135,16 +138,15 @@ def pair_metrics(ai, hum, lo, hi):
             'within1': st.mean(1.0 if abs(x - y) <= 1 else 0.0 for x, y in zip(ai, hum))}
 
 
-def compute_metrics(payload, grader, boot=1000, seed=0):
-    a = assignment()
-    rubric = a['rubric']
+def compute_metrics(payload, grader, boot=1000, seed=0, rubric=None):
+    rubric = rubric or assignment(payload.get('config', {}).get('assignment'))['rubric']
     rows = [(w, r) for w, r in payload['results'].items() if grader in r and 'error' not in r[grader]]
     if not rows:
         return None
     score = lambda r, cid: next(i['score'] for i in r[grader]['items'] if i['id'] == cid)
-    out = {'grader': grader, 'n': len(rows), 'criteria': {}, 'total': {}}
+    out = {'grader': grader, 'n': len(rows), 'criteria': {}, 'total': {}, 'maxTotal': sum(r['max'] for r in rubric)}
     for crit in rubric:
-        cid, lo, hi = crit['id'], crit['min'], crit['max']
+        cid, lo, hi = crit['id'], crit.get('min', 0), crit['max']
         ai = [score(r, cid) for _, r in rows]
         c = [r['human']['c'][cid] for _, r in rows]
         m = [r['human']['m'][cid] for _, r in rows]
@@ -156,7 +158,7 @@ def compute_metrics(payload, grader, boot=1000, seed=0):
             'humanHuman': pair_metrics(c, m, lo, hi),
             'aiMean': st.mean(ai), 'humanMean': st.mean(mean),
         }
-    lo_t, hi_t = sum(r['min'] for r in rubric), sum(r['max'] for r in rubric)
+    lo_t, hi_t = sum(r.get('min', 0) for r in rubric), sum(r['max'] for r in rubric)
     ai_t = [r[grader]['total'] for _, r in rows]
     c_t = [r['human']['totals']['c'] for _, r in rows]
     m_t = [r['human']['totals']['m'] for _, r in rows]
@@ -193,7 +195,7 @@ def print_metrics(mx):
     for cid, c in mx['criteria'].items():
         print(f"{cid:13s} {c['aiMean']:5.2f} {c['humanMean']:5.2f} {c['vsMean']['signed']:+6.2f} {c['vsMean']['mae']:6.2f} {c['vsMean']['off1']:6.0%} | {f(c['vsC']['qwk'])} {f(c['vsM']['qwk'])} {f(c['humanHuman']['qwk'])} | {c['vsC']['exact']:7.0%} {c['vsM']['exact']:7.0%} {c['humanHuman']['exact']:8.0%}")
     t = mx['total']
-    print(f"\ntotal /40: AI mean {t['aiMean']:.1f}, human mean {t['humanMean']:.1f}, signed {t['vsMean']['signed']:+.2f}, MAE {t['vsMean']['mae']:.2f}")
+    print(f"\ntotal /{mx.get('maxTotal', '?')}: AI mean {t['aiMean']:.1f}, human mean {t['humanMean']:.1f}, signed {t['vsMean']['signed']:+.2f}, MAE {t['vsMean']['mae']:.2f}")
     print(f"  QWK vs mean {t['vsMean']['qwk']:.2f} (95% CI {t['bootstrap95']['qwkVsMean'][0]:.2f} to {t['bootstrap95']['qwkVsMean'][1]:.2f}); vs c {t['vsC']['qwk']:.2f}; vs m {t['vsM']['qwk']:.2f}; human-human {t['humanHuman']['qwk']:.2f}")
     print(f"  Spearman vs mean {t['vsMean']['spearman']:.2f} (95% CI {t['bootstrap95']['spearmanVsMean'][0]:.2f} to {t['bootstrap95']['spearmanVsMean'][1]:.2f}); vs c {t['vsC']['spearman']:.2f}; vs m {t['vsM']['spearman']:.2f}; human-human {t['humanHuman']['spearman']:.2f}")
     print(f"  MAE vs mean 95% CI {t['bootstrap95']['maeVsMean'][0]:.2f} to {t['bootstrap95']['maeVsMean'][1]:.2f}; human-human MAE {t['humanHuman']['mae']:.2f}")
@@ -218,16 +220,19 @@ def disagreements(payload, grader, top):
             print(f"  writer {w}: AI {s}, human {hc}/{hm} ({gap:+.1f}). {expl[:220]}")
 
 
-def pooled(run_dirs, boot=1000, seed=0):
-    """Total-level metrics pooling several runs (e.g. three drafts of the same writers). Bootstrap resamples writers,
-    carrying all of a writer's essays together, so correlated drafts do not narrow the intervals falsely."""
-    rub = assignment()['rubric']
-    lo_t, hi_t = sum(r['min'] for r in rub), sum(r['max'] for r in rub)
-    by_writer = {}
+def pooled(run_dirs, boot=1000, seed=0, level='total'):
+    """Metrics pooling several runs. level='total': totals per submission (e.g. three drafts of the same writers; the bootstrap
+    resamples writers, carrying all of a writer's essays together). level='item': every rubric item score as one observation on
+    its own scale (for short answers across homeworks), bootstrap by submission."""
+    by_writer, scales = {}, set()
     for d in run_dirs:
         payload = json.loads((Path(d) / 'results.json').read_text())
+        rub = assignment(payload.get('config', {}).get('assignment'))['rubric']
+        scales.add((sum(r.get('min', 0) for r in rub), sum(r['max'] for r in rub)) if level == 'total' else (min(r.get('min', 0) for r in rub), max(r['max'] for r in rub)))
         for w, r in payload['results'].items():
-            by_writer.setdefault(w, []).append(r)
+            by_writer.setdefault(f'{d}:{w}', []).append(r)
+    assert len(scales) == 1, f'runs use different scales: {scales}'
+    lo_t, hi_t = scales.pop()
     writers_ = sorted(by_writer)
     rng = random.Random(seed)
     summary = {'n': None, 'writers': len(writers_), 'runs': [str(d) for d in run_dirs]}
@@ -236,8 +241,13 @@ def pooled(run_dirs, boot=1000, seed=0):
             ai, hum, c, m = [], [], [], []
             for w in ws:
                 for r in by_writer[w]:
-                    if grader in r and 'error' not in r[grader]:
+                    if grader not in r or 'error' in r[grader]:
+                        continue
+                    if level == 'total':
                         ai.append(r[grader]['total']); hum.append(r['human']['totals']['mean']); c.append(r['human']['totals']['c']); m.append(r['human']['totals']['m'])
+                    else:
+                        for it in r[grader]['items']:
+                            ai.append(it['score']); hum.append(r['human']['mean'][it['id']]); c.append(r['human']['c'][it['id']]); m.append(r['human']['m'][it['id']])
             return {'n': len(ai), 'signed': st.mean(x - y for x, y in zip(ai, hum)), 'mae': st.mean(abs(x - y) for x, y in zip(ai, hum)),
                     'qwk': qwk(ai, hum, lo_t, hi_t), 'spearman': spearman(ai, hum),
                     'hh_mae': st.mean(abs(x - y) for x, y in zip(c, m)), 'hh_qwk': qwk(c, m, lo_t, hi_t), 'hh_spearman': spearman(c, m)}
@@ -252,7 +262,7 @@ def pooled(run_dirs, boot=1000, seed=0):
         summary[grader] = {k: point[k] for k in ('signed', 'mae', 'qwk', 'spearman')}
         summary[grader]['ci95'] = {k: list(ci(k)) for k in ('signed', 'mae', 'qwk', 'spearman')}
         summary['humanHuman'] = {'mae': point['hh_mae'], 'qwk': point['hh_qwk'], 'spearman': point['hh_spearman']}
-        print(f"\n== pooled {grader} grader over {len(run_dirs)} runs, {point['n']} essays from {len(writers_)} writers (bootstrap by writer) ==")
+        print(f"\n== pooled {grader} grader over {len(run_dirs)} runs, {point['n']} {'submissions' if level == 'total' else 'item scores'} from {len(writers_)} submissions/writers (bootstrap by submission) ==")
         for key, label in (('signed', 'signed error'), ('mae', 'MAE'), ('qwk', 'QWK vs mean'), ('spearman', 'Spearman vs mean')):
             lo, hi = ci(key)
             print(f"  {label:18s} {point[key]:+.2f} (95% CI {lo:+.2f} to {hi:+.2f})" if key == 'signed' else f"  {label:18s} {point[key]:.2f} (95% CI {lo:.2f} to {hi:.2f})")
@@ -267,6 +277,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest='cmd', required=True)
     g = sub.add_parser('grade')
     g.add_argument('--name', required=True)
+    g.add_argument('--assignment', default=ASSIGNMENT_ID, help='assignment id from course.json (default essay-1)')
     g.add_argument('--chunk', type=int, help='training chunk 1-3')
     g.add_argument('--test', action='store_true', help='held-out test writers (only with frozen metadata)')
     g.add_argument('--writers', type=int, nargs='*', help='explicit writer ids')
@@ -276,7 +287,7 @@ def main(argv=None):
     g.add_argument('--workers', type=int, default=4)
     g.add_argument('--limit', type=int, help='grade only the first N writers (smoke test)')
     m = sub.add_parser('metrics'); m.add_argument('run'); m.add_argument('--grader', default=None)
-    pl = sub.add_parser('pooled', help='total-level metrics over several runs, bootstrap by writer (cluster)'); pl.add_argument('runs', nargs='+')
+    pl = sub.add_parser('pooled', help='metrics over several runs, bootstrap by submission'); pl.add_argument('runs', nargs='+'); pl.add_argument('--level', choices=['total', 'item'], default='total')
     d = sub.add_parser('disagreements'); d.add_argument('run'); d.add_argument('--grader', default=None); d.add_argument('--top', type=int, default=4)
     a = ap.parse_args(argv)
 
@@ -284,9 +295,10 @@ def main(argv=None):
         import app
         if not app.has_credentials():
             sys.exit('ANTHROPIC_API_KEY missing in backend/.env')
-        split = argrewrite.load_split()
+        asg = assignment(a.assignment)
+        split = datasets.split(asg)
         if a.writers:
-            writers = a.writers
+            writers = [str(w) for w in a.writers]
         elif a.test:
             writers = split['test']
         elif a.chunk:
@@ -295,18 +307,18 @@ def main(argv=None):
             sys.exit('give --chunk, --test, or --writers')
         if a.limit:
             writers = writers[:a.limit]
-        metadata = load_metadata(a.metadata) if a.metadata else None
+        metadata = load_metadata(a.metadata, asg) if a.metadata else None
         out_dir = RUNS / a.name
-        print(f'grading {len(writers)} writers, draft {a.draft}, model {app.MODEL}, metadata entries {len(metadata or [])}, output {out_dir}')
+        print(f'grading {len(writers)} submissions of {asg["id"]}, draft {a.draft}, model {app.MODEL}, metadata entries {len(metadata or [])}, output {out_dir}')
         chunks = ['test'] if a.test else ([a.chunk] if a.chunk else [])
-        payload = grade_writers(writers, a.draft, metadata, a.both, a.workers, out_dir, app.MODEL, chunks, a.metadata)
+        payload = grade_writers(writers, a.draft, metadata, a.both, a.workers, out_dir, app.MODEL, chunks, a.metadata, asg)
         for grader in ('basic', 'aligned'):
             mx = compute_metrics(payload, grader)
             if mx:
                 print_metrics(mx)
                 (out_dir / f'metrics-{grader}.json').write_text(json.dumps(mx, indent=1))
     elif a.cmd == 'pooled':
-        pooled(a.runs)
+        pooled(a.runs, level=a.level)
     else:
         payload = json.loads((Path(a.run) / 'results.json').read_text())
         graders = [a.grader] if a.grader else [g for g in ('basic', 'aligned') if any(g in r for r in payload['results'].values())]
