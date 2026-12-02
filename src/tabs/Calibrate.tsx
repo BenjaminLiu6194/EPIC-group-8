@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Assignment, Metadata, api } from '../api';
 import { href } from '../router';
-import { ErrorBox, useDemo } from '../ui';
+import { CalibrationReportView, ErrorBox, useDemo } from '../ui';
 
 const STEPS = ['Load past submissions and scores', 'Grade with rubric only', 'Compare to human scores', 'Rank disagreements by criterion', 'Write grading notes', 'Verify on held-back chunk'];
 const STEP_MS = 900;
@@ -75,6 +75,7 @@ export default function Calibrate({ a, aid, reload }: { a: Assignment; aid: stri
         <div className="notice ok">
           <p><b>Calibration saved.</b> {done.notes.length} notes and {done.anchors.length} anchors now feed the aligned grader on this assignment.</p>
           {done.log && done.log.length > 0 && <pre className="log">{done.log.join('\n')}</pre>}
+          {done.report && <CalibrationReportView report={done.report} />}
           <p className="small">
             Review them under <a href={href('assignments', aid, 'metadata')}>Metadata</a>, try one essay in <a href={href('assignments', aid, 'compare')}>Compare graders</a>, or run <a href={href('assignments', aid, 'start')}>Start AI grading</a>.
           </p>

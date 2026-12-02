@@ -60,7 +60,7 @@ Routing is a small hash router in `src/router.tsx` (URLs like `#/assignments/ess
 
 **Compare graders.** The current comparison page, moved here as a tab. Pick a submission from the roster or paste a response; the side-by-side rubric-only versus aligned cards, per-criterion explanations, feedback, and the "how past grading informed this result" panel stay as they are. Adds a third column with the human scores when the submission has them, so the viewer can see which grader landed closer. On live runs each rubric grade also gets a feedback box addressed to the student, from both graders, plus an overall comment; replayed results do not carry it. For assignment 1 the picker lists the three synthetic questions and the response box is editable, which is exactly the app today.
 
-**Start AI grading.** One button, a progress bar over the roster with an ETA, and a summary when done: mean AI score, agreement with humans if human scores exist, count of submissions flagged for review. Grades every submission in the catalog with the aligned grader when metadata exists, otherwise with the rubric-only grader, and says which it used.
+**Start AI grading.** One button, a progress bar over the roster with an ETA, and a summary when done: count graded and the aligned grader's mean, lowest, and highest total. No human comparison here (a real batch has no human scores; decided 2026-12-01); that lives on Compare graders, student detail, and the calibration report. Grades every submission in the catalog with the aligned grader when metadata exists, otherwise with the rubric-only grader, and says which it used.
 
 With the demo switch on, the run is a replay: the ETA starts at about 10 seconds and counts down, rows flip to "graded" one by one, and the scores come from the pre-run results file. With the switch off, the backend grades the roster for real and the ETA is estimated from completed calls. Either way the per-student results land in the same place, so the catalog and student detail do not know which mode produced them.
 
@@ -68,7 +68,7 @@ With the demo switch on, the run is a replay: the ETA starts at about 10 seconds
 
 **Settings.** Model name, effort level, whether to grade with or without metadata, whether to run the rubric-only comparison alongside. Reads and writes the same values the backend uses so the demo can switch modes without restarting.
 
-**Calibrate.** The instructor uploads past graded work, the system derives metadata from it. See the next section.
+**Calibrate.** The instructor uploads past graded work, the system derives metadata from it, and shows a calibration report (signed error, absolute error, weighted kappa, Spearman rho with captions, next to the rater-vs-rater ceiling). See the next section.
 
 ## The demo switch
 

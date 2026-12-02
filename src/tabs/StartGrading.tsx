@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Assignment, Comparison, Row, api, isError } from '../api';
+import { Assignment, Comparison, GraderResult, Row, api, isError } from '../api';
 import { href } from '../router';
 import { ErrorBox, Loading, maxTotal, useAsync, useDemo } from '../ui';
 
@@ -49,7 +49,7 @@ export default function StartGrading({ a, aid, reload }: { a: Assignment; aid: s
     <>
       <h1>Start AI grading</h1>
       <p className="small">
-        Grades every submission in the catalog with the aligned grader{a.hasMetadata ? ' using the saved calibration metadata' : ' (no metadata saved yet, so it falls back to rubric only)'}, and the rubric-only grader alongside for comparison.
+        Grades every submission in the catalog with the aligned grader{a.hasMetadata ? ' using the saved calibration metadata' : ' (no metadata saved yet, so it falls back to rubric only)'}.
         {replay ? ' Demo switch is on: results replay from the pre-run file behind a short ETA.' : ' Demo switch is off: this calls the model for every student.'}
       </p>
       <ErrorBox msg={error} />
@@ -95,24 +95,15 @@ export default function StartGrading({ a, aid, reload }: { a: Assignment; aid: s
 }
 
 function Summary({ rows, results, max }: { rows: Row[]; results: Record<string, Comparison>; max: number }) {
-  const pairs = rows.map(r => ({ r, res: results[r.id] })).filter(p => p.res);
-  const num = (xs: number[]) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : NaN);
-  const al = pairs.map(p => (!isError(p.res.aligned) && p.res.aligned ? p.res.aligned.total : NaN)).filter(x => !isNaN(x));
-  const withHuman = pairs.filter(p => p.r.human);
-  const mae = (key: 'basic' | 'aligned') => num(withHuman.map(p => { const s = p.res[key]; return s && !isError(s) ? Math.abs(s.total - p.r.human!.mean) : NaN; }).filter(x => !isNaN(x)));
-  const flagged = withHuman.filter(p => { const s = p.res.aligned; return s && !isError(s) && Math.abs(s.total - p.r.human!.mean) >= max / 10; }).length;
+  const totals = rows.map(r => results[r.id]?.aligned).filter((s): s is GraderResult => !!s && !isError(s)).map(s => s.total);
+  if (!totals.length) return null;
+  const mean = totals.reduce((a, b) => a + b, 0) / totals.length;
   return (
     <div className="summary">
-      <div><b>{pairs.length}</b><span>graded</span></div>
-      <div><b>{al.length ? num(al).toFixed(1) : '–'}</b><span>mean aligned AI total / {max}</span></div>
-      {withHuman.length > 0 && (
-        <>
-          <div><b>{num(withHuman.map(p => p.r.human!.mean)).toFixed(1)}</b><span>mean human total / {max}</span></div>
-          <div><b>{mae('aligned').toFixed(2)}</b><span>mean abs. error, aligned</span></div>
-          <div><b>{mae('basic').toFixed(2)}</b><span>mean abs. error, rubric only</span></div>
-          <div><b>{flagged}</b><span>flagged for review (off by {max / 10}+ points)</span></div>
-        </>
-      )}
+      <div><b>{totals.length}</b><span>graded</span></div>
+      <div><b>{mean.toFixed(1)}</b><span>mean total / {max}</span></div>
+      <div><b>{Math.min(...totals)}</b><span>lowest / {max}</span></div>
+      <div><b>{Math.max(...totals)}</b><span>highest / {max}</span></div>
     </div>
   );
 }

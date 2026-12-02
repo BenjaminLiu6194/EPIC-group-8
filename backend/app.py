@@ -428,6 +428,60 @@ def parse_upload(data, rubric):
     return essays, humans
 
 
+def no_nan(x):
+    """Replace NaN (e.g. kappa on constant scores) with None so the JSON stays valid for browsers."""
+    if isinstance(x, float) and x != x:
+        return None
+    if isinstance(x, dict):
+        return {k: no_nan(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [no_nan(v) for v in x]
+    return x
+
+
+def metrics_block(m):
+    """Total-level numbers from an experiment.compute_metrics result, for the calibration report."""
+    t = m['total']
+    out = {'signed': t['vsMean']['signed'], 'mae': t['vsMean']['mae'], 'qwk': t['vsMean']['qwk'], 'spearman': t['vsMean']['spearman']}
+    if 'bootstrap95' in t:
+        out['ci95'] = {'mae': t['bootstrap95']['maeVsMean'], 'qwk': t['bootstrap95']['qwkVsMean'], 'spearman': t['bootstrap95']['spearmanVsMean']}
+    return out
+
+
+def report_from_run(payload, grader='basic'):
+    """Calibration report for a run that has human scores: the grader versus the raters, per criterion excess, and the ceiling."""
+    import experiment
+    m = experiment.compute_metrics(payload, grader, boot=300)
+    if not m:
+        return None
+    crit = [{'id': cid, 'signed': c['vsMean']['signed'], 'mae': c['vsMean']['mae'], 'humanHumanMae': c['humanHuman']['mae'],
+             'excess': c['vsMean']['mae'] - c['humanHuman']['mae']} for cid, c in m['criteria'].items()]
+    crit.sort(key=lambda c: c['excess'], reverse=True)
+    return no_nan({'n': m['n'], 'before': metrics_block(m), 'after': None,
+                   'humanHuman': {'mae': m['total']['humanHuman']['mae'], 'qwk': m['total']['humanHuman']['qwk'], 'spearman': m['total']['humanHuman']['spearman']},
+                   'criteria': crit, 'source': 'the uploaded past essays, rubric-only grader versus the raters before calibration'})
+
+
+def report_from_results_file(aid):
+    """Calibration report for replay mode: before and after on the held-out essays, from backend/results/<aid>.json."""
+    src = PRERUN_RESULTS / f'{aid}.json'
+    if not src.exists():
+        return None
+    d = json.loads(src.read_text())
+    pooled = d.get('summaryPooled')
+    if pooled:  # all drafts of the held-out writers, with a signed-error interval too
+        pick = lambda g: {'signed': g['signed'], 'mae': g['mae'], 'qwk': g['qwk'], 'spearman': g['spearman'], 'ci95': g.get('ci95')}
+        return no_nan({'n': pooled['n'], 'before': pick(pooled['basic']), 'after': pick(pooled['aligned']), 'humanHuman': pooled['humanHuman'], 'criteria': None,
+                       'source': f'all {pooled["n"]} held-out essays ({pooled["writers"]} writers, drafts {", ".join(map(str, pooled["drafts"]))}) graded once with the frozen notes, rubric-only versus aligned, both against the raters. Intervals resample writers, so a writer\'s drafts stay together'})
+    sm = d.get('summary')
+    if not sm:
+        return None
+    pick = lambda g: {'signed': g['signed'], 'mae': g['mae'], 'qwk': g['qwk'], 'spearman': g['spearman'],
+                      'ci95': {'mae': g['ci95']['maeVsMean'], 'qwk': g['ci95']['qwkVsMean'], 'spearman': g['ci95']['spearmanVsMean']} if g.get('ci95') else None}
+    return no_nan({'n': sm['n'], 'before': pick(sm['basic']), 'after': pick(sm['aligned']), 'humanHuman': sm['humanHuman'], 'criteria': None,
+                   'source': f'{sm["n"]} held-out essays graded once with the frozen notes, rubric-only versus aligned, both against the raters'})
+
+
 def live_calibrate(a, data, workers=4):
     """Grade the uploaded essays rubric-only, write a run folder, and run the pipeline on it. Returns resolved metadata."""
     import calibrate
@@ -450,8 +504,7 @@ def live_calibrate(a, data, workers=4):
                             essay_text=lambda w, d: essays[str(w)], inline_excerpts=True, log=log.append)
     md['generatedFrom']['uploadedEssays'] = len(ids)
     md['generatedFrom']['gradingFailures'] = len(failed)
-    md['log'] = log
-    return resolve_anchors(md) | {'generatedFrom': md['generatedFrom'], 'log': log}
+    return resolve_anchors(md) | {'generatedFrom': md['generatedFrom'], 'log': log, 'report': report_from_run(payload)}
 
 
 @app.post('/api/assignments/<aid>/calibrate')
@@ -478,6 +531,7 @@ def calibrate(aid):
     if not src.exists():
         return jsonify(error=f'No pre-run metadata at backend/metadata/{aid}.json yet. It is produced by experiments 3 and 4 in experiments.md.'), 404
     resolved = resolve_anchors(json.loads(src.read_text()))
+    resolved['report'] = report_from_results_file(aid)
     state = update_state(aid, lambda s: s.__setitem__('metadata', resolved))
     return jsonify({'steps': ['load submissions', 'grade with rubric only', 'compare to human scores', 'rank disagreements', 'write notes', 'verify on held-back chunk'],
                     'metadata': state['metadata'], 'uploaded': body.get('files', []), 'mode': 'replay'})

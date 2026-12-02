@@ -1,7 +1,7 @@
 import React from 'react';
 import { Assignment, api, isError } from '../api';
 import { href } from '../router';
-import { ErrorBox, Loading, useAsync } from '../ui';
+import { CalibrationReportView, ErrorBox, Loading, useAsync } from '../ui';
 
 export default function Metadata({ a }: { a: Assignment }) {
   const { data: md, error, loading } = useAsync(() => api.metadata(a.id), [a.id, a.hasMetadata]);
@@ -56,6 +56,7 @@ export default function Metadata({ a }: { a: Assignment }) {
           {md.notes.filter(n => !criteria.some(c => c.id === keyOf(n))).map(n => (
             <div className="note" key={n.id}><p>{n.note}</p><p className="small">{n.id} · unassigned criterion</p></div>
           ))}
+          {md.report && <div className="block"><CalibrationReportView report={md.report} /></div>}
         </>
       )}
     </>

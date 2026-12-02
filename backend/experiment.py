@@ -230,6 +230,7 @@ def pooled(run_dirs, boot=1000, seed=0):
             by_writer.setdefault(w, []).append(r)
     writers_ = sorted(by_writer)
     rng = random.Random(seed)
+    summary = {'n': None, 'writers': len(writers_), 'runs': [str(d) for d in run_dirs]}
     for grader in ('basic', 'aligned'):
         def stats(ws):
             ai, hum, c, m = [], [], [], []
@@ -247,11 +248,16 @@ def pooled(run_dirs, boot=1000, seed=0):
         def ci(key):
             xs = sorted(s[key] for s in samples if not math.isnan(s[key]))
             return (xs[int(0.025 * len(xs))], xs[max(0, int(0.975 * len(xs)) - 1)]) if len(xs) >= 20 else (float('nan'),) * 2
+        summary['n'] = point['n']
+        summary[grader] = {k: point[k] for k in ('signed', 'mae', 'qwk', 'spearman')}
+        summary[grader]['ci95'] = {k: list(ci(k)) for k in ('signed', 'mae', 'qwk', 'spearman')}
+        summary['humanHuman'] = {'mae': point['hh_mae'], 'qwk': point['hh_qwk'], 'spearman': point['hh_spearman']}
         print(f"\n== pooled {grader} grader over {len(run_dirs)} runs, {point['n']} essays from {len(writers_)} writers (bootstrap by writer) ==")
         for key, label in (('signed', 'signed error'), ('mae', 'MAE'), ('qwk', 'QWK vs mean'), ('spearman', 'Spearman vs mean')):
             lo, hi = ci(key)
             print(f"  {label:18s} {point[key]:+.2f} (95% CI {lo:+.2f} to {hi:+.2f})" if key == 'signed' else f"  {label:18s} {point[key]:.2f} (95% CI {lo:.2f} to {hi:.2f})")
         print(f"  human-human        MAE {point['hh_mae']:.2f}, QWK {point['hh_qwk']:.2f}, Spearman {point['hh_spearman']:.2f}")
+    return summary
 
 
 # ------------------------------------------------------------------ cli

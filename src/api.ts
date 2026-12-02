@@ -63,7 +63,16 @@ export type Submission = {
 };
 export type Note = { id: string; criterion?: string | null; note: string; evidence?: string; round?: number };
 export type Anchor = { id: string; criterion?: string; score: number; writer: number; draft?: number; excerpt: string; comment?: string };
-export type Metadata = { notes: Note[]; anchors: Anchor[]; generatedFrom?: Record<string, unknown> | null; droppedAnchors?: number; source?: string; log?: string[] };
+export type MetricBlock = { signed: number; mae: number; qwk: number | null; spearman: number | null; ci95?: { signed?: number[]; mae: number[]; qwk: number[]; spearman: number[] } | null };
+export type CalibrationReport = {
+  n: number;
+  before: MetricBlock;
+  after: MetricBlock | null;
+  humanHuman: { mae: number; qwk: number | null; spearman: number | null };
+  criteria: { id: string; signed: number; mae: number; humanHumanMae: number; excess: number }[] | null;
+  source: string;
+};
+export type Metadata = { notes: Note[]; anchors: Anchor[]; generatedFrom?: Record<string, unknown> | null; droppedAnchors?: number; source?: string; log?: string[]; report?: CalibrationReport | null };
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
   const r = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...init });

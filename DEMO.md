@@ -44,15 +44,15 @@ Checklist for demo day. Environment setup is in `README.md`; this assumes it is 
 1. Course home: the essay assignment, "Not started".
 2. Open the essay assignment. Rubric tab: ten criteria, four levels.
 3. Grade tab: the catalog of 17 students with human totals and no AI scores yet.
-4. Calibrate: with the switch off, drop in `chunk1.zip` and launch, or with the switch on, launch for the instant version. Either way the steps complete and the notes are saved.
+4. Calibrate: with the switch off, drop in `chunk1.zip` and launch, or with the switch on, launch for the instant version. Either way the steps complete, the notes are saved, and a calibration report appears: signed error, absolute error, weighted kappa, and Spearman rho, each with a plain-language caption, next to the rater-vs-rater ceiling. In replay mode the report is before-versus-after on the held-out essays; in live mode it is the rubric-only diagnosis on the upload.
 5. Metadata: the notes and anchor excerpts the aligned grader will now read.
-6. Start AI grading: the roster fills in behind the ETA, then the summary tiles show mean AI versus human totals and the error of each grader.
+6. Start AI grading: the roster fills in behind the ETA, then the summary shows what an instructor would see: how many graded, and the aligned grader's mean, lowest, and highest total. No human numbers here, since a real batch has none.
 7. Click a student in the catalog: human, rubric-only, and aligned scores side by side. Press Regrade live to get the feedback boxes under each criterion.
 8. Compare graders: pick a student so the human column appears, press Compare graders, and read the three columns.
 
 ## What the numbers mean
 
-The replayed Start AI grading results are the experiment 5 test run: 17 held-out writers, one pass, frozen metadata. Mean absolute error 2.79 for the aligned grader versus 4.15 rubric-only, with the two human raters at 3.59 against each other. Full tables and intervals are in `experiments.md`. Do not rerun the test set with different metadata; it is spent.
+The replayed Start AI grading results are the experiment 5 test run: draft 1 of the 17 held-out writers, one pass, frozen metadata. The calibration report shown after Calibrate (and on the Metadata tab) pools all three drafts of those writers, 51 essays: mean absolute error 3.07 for the aligned grader (95% CI 2.27 to 3.86) versus 4.72 rubric-only (3.61 to 5.75), with the two human raters at 4.06 against each other; signed error +0.32 (-1.34 to +1.91) versus +4.05 (+2.32 to +5.54). Full tables are in `experiments.md`. Do not rerun the test set with different metadata; it is spent.
 
 ## Rules
 

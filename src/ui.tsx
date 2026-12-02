@@ -1,6 +1,6 @@
 // Shared hooks and small components.
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { GraderSlot, HumanScores, Note, RubricItem, isError } from './api';
+import { CalibrationReport, GraderSlot, HumanScores, MetricBlock, Note, RubricItem, isError } from './api';
 
 export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]) {
   const [state, set] = useState<{ data?: T; error?: string; loading: boolean }>({ loading: true });
@@ -39,6 +39,76 @@ export function DemoSwitch() {
 }
 
 export const maxTotal = (rubric: RubricItem[]) => rubric.reduce((s, r) => s + r.max, 0);
+
+// Calibration report: agreement with the human raters, each metric with a plain-language caption.
+const METRICS: { key: keyof MetricBlock; label: string; caption: string; fmt: (v: number) => string }[] = [
+  { key: 'signed', label: 'Mean signed error', caption: 'How generous the grader is. Positive means it scores above the raters, out of 40. Zero is ideal.', fmt: v => (v > 0 ? '+' : '') + v.toFixed(2) },
+  { key: 'mae', label: 'Mean absolute error', caption: 'Typical distance from the raters\' score, out of 40, ignoring direction. Lower is better.', fmt: v => v.toFixed(2) },
+  { key: 'qwk', label: 'Weighted kappa', caption: 'Agreement beyond chance, from 0 (chance) to 1 (perfect). A two-point miss counts more than a one-point miss.', fmt: v => v.toFixed(2) },
+  { key: 'spearman', label: 'Spearman rho', caption: 'Whether the grader orders essays best to worst the way the raters do, from -1 to 1. Blind to generosity.', fmt: v => v.toFixed(2) },
+];
+const fmtOrDash = (v: number | null | undefined, fmt: (v: number) => string) => (v === null || v === undefined ? '–' : fmt(v));
+
+export function CalibrationReportView({ report }: { report: CalibrationReport }) {
+  const cols: { title: string; block: Partial<MetricBlock> | null }[] = [
+    { title: 'Rubric only', block: report.before },
+    ...(report.after ? [{ title: 'Aligned', block: report.after }] : []),
+    { title: 'Rater vs rater', block: { mae: report.humanHuman.mae, qwk: report.humanHuman.qwk, spearman: report.humanHuman.spearman } },
+  ];
+  return (
+    <div className="report">
+      <p className="eyebrow">CALIBRATION REPORT</p>
+      <p className="small">Measured on {report.source}. The rater-vs-rater column is the two human raters compared with each other.</p>
+      <table className="rubric reporttable">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            {cols.map(c => <th key={c.title} className="num">{c.title}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {METRICS.map(m => (
+            <tr key={m.key}>
+              <td>
+                <b>{m.label}</b>
+                <span className="small caption">{m.caption}</span>
+              </td>
+              {cols.map(c => (
+                <td key={c.title} className="num">
+                  {c.block && m.key in c.block ? fmtOrDash(c.block[m.key] as number | null, m.fmt) : <span className="small">n/a</span>}
+                  {c.block && c.block.ci95 && c.block.ci95[m.key as 'signed' | 'mae' | 'qwk' | 'spearman'] && (
+                    <span className="small ci">{(c.block.ci95[m.key as 'signed' | 'mae' | 'qwk' | 'spearman'] as number[]).map(x => (m.key === 'signed' && x > 0 ? '+' : '') + x.toFixed(2)).join(' to ')}</span>
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {report.criteria && (
+        <>
+          <p className="small">Criteria ranked by how much further the grader was from the raters than the raters were from each other. Positive values are where notes were written.</p>
+          <table className="rubric reporttable">
+            <thead>
+              <tr><th>Criterion</th><th className="num">Grader vs raters</th><th className="num">Rater vs rater</th><th className="num">Excess</th><th className="num">Generosity</th></tr>
+            </thead>
+            <tbody>
+              {report.criteria.map(c => (
+                <tr key={c.id} className={c.excess > 0 ? 'target' : ''}>
+                  <td>{c.id}</td>
+                  <td className="num">{c.mae.toFixed(2)}</td>
+                  <td className="num">{c.humanHumanMae.toFixed(2)}</td>
+                  <td className="num">{(c.excess > 0 ? '+' : '') + c.excess.toFixed(2)}</td>
+                  <td className="num">{(c.signed > 0 ? '+' : '') + c.signed.toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+    </div>
+  );
+}
 
 export const FeedbackBox = ({ text, label = 'Feedback to student' }: { text: string; label?: string }) => (
   <div className="feedbackbox">

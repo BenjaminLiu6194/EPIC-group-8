@@ -145,3 +145,10 @@ label.radio input{margin-top:4px}
 .feedbackbox p{margin:0;color:#172a38}
 
 .log{font-size:12px;background:#f7f9fa;border:1px solid #e3e9ed;border-radius:8px;padding:10px 12px;white-space:pre-wrap;margin:10px 0}
+
+/* calibration report */
+.report{margin-top:18px}
+.reporttable{margin:10px 0 18px}
+.reporttable td .caption{display:block;font-weight:400;margin-top:2px;max-width:520px}
+.reporttable td .ci{display:block;font-size:11px}
+.reporttable tr.target td{background:#f3f8f7}
