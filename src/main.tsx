@@ -35,7 +35,7 @@ function App() {
       </header>
       {page}
       <footer>
-        Benjamin Liu · Brady Gho · Daniel Guo · Daniel Mai<span>Human-readable alignment. Instructor accountability.</span>
+        Benjamin Liu · Brady Gho · Daniel Guo · Daniel Mai
       </footer>
     </DemoContext.Provider>
   );

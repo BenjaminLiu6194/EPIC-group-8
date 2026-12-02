@@ -1,11 +1,11 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f4f6f8;color:#172a38;font:16px/1.5 system-ui,sans-serif}
 a{color:#157c72}
-header{padding:18px 5%;border-bottom:1px solid #d8e0e5;display:flex;justify-content:space-between;align-items:center;background:white}
+header{padding:18px 2.5%;border-bottom:1px solid #d8e0e5;display:flex;justify-content:space-between;align-items:center;background:white}
 header .brand{color:inherit;text-decoration:none}
 header span,.eyebrow{font-size:12px;letter-spacing:1.7px;color:#526b79}
 .eyebrow{margin:18px 0 6px}
-main{max-width:1500px;margin:auto;padding:32px 5%}
+main{max-width:1920px;margin:auto;padding:28px 2.5%}
 h1{font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-1px;margin:6px 0 10px}
 h2{font-size:20px;line-height:1.4}
 h3{font-size:17px;margin:0 0 8px}
@@ -14,7 +14,7 @@ em{font-style:normal;color:#157c72}
 .error{color:#a72e35;background:#fff0f0;padding:12px;border-radius:7px}
 .error.inline{padding:0 6px;background:none}
 .mode{font-size:13px;color:#15776d}
-footer{max-width:1500px;margin:35px auto;padding:0 5%;font-size:12px;color:#627582;display:flex;justify-content:space-between;gap:15px}
+footer{max-width:1920px;margin:35px auto;padding:0 2.5%;font-size:12px;color:#627582;display:flex;justify-content:space-between;gap:15px}
 
 /* course home */
 .coursehead{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
@@ -65,7 +65,7 @@ table.scoring .total td{font-weight:650;border-top:2px solid #c8d4dc}
 .essay ul{padding-left:18px;font-size:14px}
 
 /* compare (original workspace) */
-.workspace{display:grid;grid-template-columns:minmax(270px,0.8fr) 1.5fr;gap:24px}
+.workspace{display:grid;grid-template-columns:minmax(270px,0.7fr) 2fr;gap:24px}
 section,article{background:white;border:1px solid #dce3e7;border-radius:12px;padding:24px}
 label{display:block;font-weight:650;font-size:14px}
 select,textarea,input{width:100%;font:inherit;border:1px solid #c8d4dc;border-radius:7px;padding:12px;background:white;color:inherit}

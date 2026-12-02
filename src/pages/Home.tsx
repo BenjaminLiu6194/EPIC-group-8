@@ -17,9 +17,6 @@ export default function Home() {
                 {data.course.code} · {data.course.term}
               </p>
               <h1>{data.course.title}</h1>
-              <p className="small">
-                {data.course.instructor} · {data.credentials ? `Live grading enabled (${data.model})` : 'No API key: offline demo paths only'}
-              </p>
             </div>
           </div>
           <h2 className="sectionhead">Assignments</h2>

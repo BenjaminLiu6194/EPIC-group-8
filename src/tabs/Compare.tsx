@@ -53,7 +53,7 @@ function EssayCompare({ a, initialSid }: { a: Assignment; initialSid?: string })
   return (
     <>
       <h1>Compare graders</h1>
-      <p className="small">Always live. Both graders read the same essay. {a.hasMetadata ? 'The aligned grader also receives the saved calibration metadata.' : 'No calibration metadata is saved yet, so the two graders should behave alike until you calibrate.'}</p>
+      <p className="small">Both graders read the same essay. {a.hasMetadata ? 'The aligned grader also receives the saved calibration metadata.' : 'No calibration metadata is saved yet, so the two graders should behave alike until you calibrate.'}</p>
       <div className="workspace">
         <section>
           <label htmlFor="student">Choose a submission</label>

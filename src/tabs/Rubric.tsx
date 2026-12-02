@@ -8,14 +8,11 @@ export default function Rubric({ a }: { a: Assignment }) {
   return (
     <>
       <h1>Rubric</h1>
-      <p>
-        {rubric.length} criteria, each scored 1 to 4. Total out of {maxTotal(rubric)}.
-      </p>
+      <p>Total out of {maxTotal(rubric)}.</p>
       {a.prompt && (
         <div className="block">
           <p className="eyebrow">WRITING PROMPT</p>
           <p>{a.prompt}</p>
-          {a.promptNote && <p className="small">{a.promptNote}</p>}
         </div>
       )}
       <table className="rubric levels">
@@ -42,7 +39,6 @@ export default function Rubric({ a }: { a: Assignment }) {
           ))}
         </tbody>
       </table>
-      {a.rubricNote && <p className="small">{a.rubricNote}</p>}
     </>
   );
 }

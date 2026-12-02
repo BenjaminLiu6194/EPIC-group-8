@@ -10,7 +10,6 @@ export default function Settings({ a }: { a: Assignment }) {
   return (
     <>
       <h1>Assignment settings</h1>
-      <p className="small">Mocked. Values live in this page only and are not sent to the server.</p>
       <form
         className="form"
         onSubmit={e => {
