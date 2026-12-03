@@ -3,6 +3,21 @@ import { Assignment, api, isError } from '../api';
 import { href } from '../router';
 import { CalibrationReportView, ErrorBox, Loading, useAsync } from '../ui';
 
+// Readable provenance line from the pipeline's generatedFrom block.
+function provenance(g: Record<string, unknown>): string {
+  const parts: string[] = [];
+  if (g.model) parts.push(`written by ${String(g.model)}`);
+  if (g.date) parts.push(`on ${String(g.date).slice(0, 10)}`);
+  const chunks = g.chunks as unknown[] | undefined;
+  if (chunks?.length) parts.push(chunks[0] === 'upload' ? 'from an uploaded set' : `from training chunk${chunks.length > 1 ? 's' : ''} ${chunks.join(', ')}`);
+  if (g.uploadedEssays) parts.push(`${String(g.uploadedEssays)} uploaded`);
+  const targets = g.targets as string[] | undefined;
+  if (targets?.length) parts.push(`targets: ${targets.join(', ')}`);
+  const revisions = g.revisions as { round: number; targets: string[] }[] | undefined;
+  if (revisions?.length) parts.push(`revised in round ${revisions.map(r => r.round).join(', ')}`);
+  return parts.join(', ');
+}
+
 export default function Metadata({ a }: { a: Assignment }) {
   const { data: md, error, loading } = useAsync(() => api.metadata(a.id), [a.id, a.hasMetadata]);
   const { data: results } = useAsync(() => api.results(a.id), [a.id, a.gradedCount]);
@@ -25,7 +40,7 @@ export default function Metadata({ a }: { a: Assignment }) {
         <>
           <p className="small">
             {md.notes.length} notes · {md.anchors.length} anchors{md.referenceEdits?.length ? ` · ${md.referenceEdits.length} accepted-answer edits` : ''}{md.droppedAnchors ? ` (${md.droppedAnchors} anchors dropped: essay text not found under data/)` : ''}
-            {md.generatedFrom ? ` · generated from ${JSON.stringify(md.generatedFrom)}` : md.source ? ` · from ${md.source}` : ''}
+            {md.generatedFrom ? ` · ${provenance(md.generatedFrom)}` : md.source ? ` · from ${md.source}` : ''}
             {gradedAligned.length ? ` · usage counted over ${gradedAligned.length} aligned results` : ''}
           </p>
           {criteria.map(c => {
