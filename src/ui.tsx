@@ -40,6 +40,21 @@ export function DemoSwitch() {
 
 export const maxTotal = (rubric: RubricItem[]) => rubric.reduce((s, r) => s + r.max, 0);
 
+// The questions behind a question-style rubric, so a submission's "Q1: ..." answers can be read against them.
+export function QuestionList({ rubric, compact = false }: { rubric: RubricItem[]; compact?: boolean }) {
+  if (!rubric.length || !rubric.every(r => r.question)) return null;
+  return (
+    <ol className={`questions ${compact ? 'compact' : ''}`}>
+      {rubric.map(r => (
+        <li key={r.id}>
+          <b>{r.label}</b> {r.question}
+          {!compact && r.reference && <span className="small ref">Reference: {r.reference}</span>}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 // Calibration report: agreement with the human raters, each metric with a plain-language caption.
 const metrics = (unit: string, max: number): { key: keyof MetricBlock; label: string; caption: string; fmt: (v: number) => string }[] => [
   { key: 'signed', label: 'Mean signed error', caption: `How generous the grader is. Positive means it scores above the raters, out of ${max}. Zero is ideal.`, fmt: v => (v > 0 ? '+' : '') + v.toFixed(2) },

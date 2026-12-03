@@ -166,3 +166,13 @@ label.radio input{margin-top:4px}
 .divider{border:0;border-top:1px solid #dce3e7;margin:4px 0}
 .workspace.stacked .cards.three{grid-template-columns:1fr 1fr 1fr}
 @media(max-width:1000px){.workspace.stacked .picker{grid-template-columns:1fr;grid-template-areas:"label" "select" "note" "editorhead" "textarea" "button"}}
+
+/* question list beside short-answer submissions */
+.questions{margin:12px 0 0;padding-left:0;list-style:none;font-size:14px;display:grid;gap:8px}
+.questions li{padding:8px 10px;background:#f7f9fa;border:1px solid #e3e9ed;border-radius:8px;line-height:1.4}
+.questions li .ref{display:block;margin-top:4px;color:#526b79}
+.questions.compact{gap:4px;font-size:13px}
+.questions.compact li{padding:5px 8px}
+.workspace.stacked .picker>.questions{grid-area:note;margin-top:10px;max-height:260px;overflow:auto}
+.workspace.stacked .picker{grid-template-areas:"label editorhead" "select textarea" "note textarea" "button textarea"}
+.essay details ol.questions{margin-top:8px}

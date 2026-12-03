@@ -1,7 +1,7 @@
 // The original comparison page, now a tab. Always live: it calls the model .
 import React, { useEffect, useState } from 'react';
 import { Assignment, Comparison, HumanScores, Note, RubricItem, api } from '../api';
-import { ErrorBox, GraderCard, HumanCard, useAsync } from '../ui';
+import { ErrorBox, GraderCard, HumanCard, QuestionList, useAsync } from '../ui';
 
 export default function Compare({ a, sid }: { a: Assignment; sid?: string }) {
   return <EssayCompare a={a} initialSid={sid} />;
@@ -62,6 +62,7 @@ function EssayCompare({ a, initialSid }: { a: Assignment; initialSid?: string })
             <option value="">Paste your own text…</option>
             {rows?.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
           </select>
+          <QuestionList rubric={rubric} compact />
           <div className="editorhead">
             <label htmlFor="essay">Submission</label>
             {edited && sid && <button className="link" onClick={() => setText(original)}>Restore original</button>}

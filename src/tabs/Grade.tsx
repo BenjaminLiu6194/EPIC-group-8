@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Assignment, Comparison, RubricItem, api, fmtDate, isError } from '../api';
 import { href, navigate } from '../router';
-import { Chip, ErrorBox, FeedbackBox, Loading, useAsync } from '../ui';
+import { Chip, ErrorBox, FeedbackBox, Loading, QuestionList, useAsync } from '../ui';
 
 export default function Grade({ a, sid, aid, reload }: { a: Assignment; sid?: string; aid: string; reload: () => void }) {
   return sid ? <StudentDetail a={a} aid={aid} sid={sid} reloadAssignment={reload} /> : <Catalog a={a} aid={aid} />;
@@ -103,6 +103,12 @@ function StudentDetail({ a, aid, sid, reloadAssignment }: { a: Assignment; aid: 
           )}
           <div className="detail">
             <div className="essay">
+              {rubric.every(r => r.question) && (
+                <details open>
+                  <summary>Questions</summary>
+                  <QuestionList rubric={rubric} />
+                </details>
+              )}
               <p className="eyebrow">SUBMISSION</p>
               <pre>{sub.text}</pre>
               {sub.feedback && (
