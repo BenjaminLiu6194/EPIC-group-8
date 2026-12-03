@@ -30,7 +30,7 @@ export default function AssignmentPage({ aid, tab, rest }: { aid: string; tab: s
       case 'start': body = <StartGrading a={a} {...common} />; break;
       case 'compare': body = <Compare a={a} sid={rest[0]} />; break;
       case 'metadata': body = <Metadata a={a} />; break;
-      case 'ai-settings': body = <AISettings a={a} />; break;
+      case 'ai-settings': body = <AISettings a={a} reload={reload} />; break;
       case 'calibrate': body = <Calibrate a={a} {...common} />; break;
       default: body = <ErrorBox msg="Unknown tab" />;
     }

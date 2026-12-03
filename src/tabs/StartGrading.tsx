@@ -62,7 +62,7 @@ export default function StartGrading({ a, aid, reload }: { a: Assignment; aid: s
               {phase === 'running' ? 'Grading…' : graded ? 'Regrade all' : 'Start AI grading'}
             </button>
             <span className="small">{rows.length} submissions · {graded} already graded</span>
-            {graded > 0 && phase !== 'running' && (
+            {(graded > 0 || a.hasMetadata) && phase !== 'running' && (
               <button className="link" onClick={async () => { await api.reset(aid); reload(); reloadRows(); setPhase('idle'); setResults(null); }}>Reset demo state</button>
             )}
           </div>
