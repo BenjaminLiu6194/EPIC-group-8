@@ -1,0 +1,282 @@
+{
+  "assignment": "essay-1",
+  "generatedFrom": {
+    "split": "backend/split.json",
+    "chunks": [
+      1
+    ],
+    "run": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/essay-1-baseline-chunk1",
+    "grader": "basic",
+    "method": "calibrate.py generate",
+    "model": "fireworks:kimi-k3p1-pro",
+    "date": "2026-12-02T21:08",
+    "targets": [
+      "rebuttal",
+      "reasoning",
+      "organization",
+      "fluency"
+    ],
+    "revisions": [
+      {
+        "run": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/essay-1-round1-chunk2",
+        "round": 2,
+        "date": "2026-12-02T21:23",
+        "targets": [
+          "claims",
+          "conventions",
+          "prompt",
+          "thesis"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    {
+      "id": "norms-1",
+      "criterion": null,
+      "round": 1,
+      "note": "Course norms: the raters in this course scored strictly. Across 23 past submissions the mean total was 23 out of 40, with a range of 16 to 35.5. The top score of 4 was given in 0% to 35% of ratings depending on the item, and never for evidence. Most common score per item: Prompt 3, Thesis 2, Claims 2, Evidence 2, Reasoning 2, Organization 2, Rebuttal 1, Precision 2, Fluency 2, Conventions 2. When torn between two levels, the raters chose the lower one.",
+      "evidence": "Computed from the human score distribution of 23 submissions."
+    },
+    {
+      "id": "rebuttal-1",
+      "criterion": "rebuttal",
+      "round": 1,
+      "note": "Rebuttal: The raters applied this criterion strictly and did not treat balanced pro/con discussion, lists of opposing benefits or concerns, concessions, or additional support for the writer’s own position as a rebuttal. To move reliably above 1, an essay needed a clearly identifiable opposing claim followed by a direct response to that claim; acknowledgment without such a response often received 1 rather than an automatic 2, and even a brief comparative response could remain at 1 when it mainly restated the writer’s position. A 2 represented a minimal but recognizable rebuttal move, a 3 required an opposing view and its reasons with an incomplete direct refutation, and a 4 required elaboration on why those reasons failed—not merely a judgment that the writer’s side was preferable or that its benefits outweighed the risks.",
+      "evidence": "Ten essays containing opposing reasons, concessions, or apparent responses received 1 from both raters; 25 of 46 ratings were 1, and the only score above 1 on which both raters agreed was a single 3."
+    },
+    {
+      "id": "reasoning-1",
+      "criterion": "reasoning",
+      "round": 1,
+      "note": "Reasoning: Raters credited support only when the writer explicitly explained how or why evidence, an example, or a causal link established the claim; lists of pros and cons, bare statistics or quotations, rhetorical questions, and scenarios without analysis did not count. Essays dominated by assertion remained at 1 even when they contained a few suggestive connections, while clear reasoning for only part of the argument, or explanations that were brief, repetitive, speculative, or rested on unexamined assumptions, typically earned 2. A 3 required consistent support for essentially all major claims across the essay, not merely two or three developed paragraphs, and a 4 additionally required thoughtful elaboration rather than plausible-sounding assertion. Fluent prose, a clear position, and engagement with a counterargument could strengthen partial support but did not by themselves justify a higher level.",
+      "evidence": "Across 46 ratings, 37 were 1 or 2 and only 9 were 3 or 4; 15 of the 23 essays received a 1 from at least one rater."
+    },
+    {
+      "id": "organization-1",
+      "criterion": "organization",
+      "round": 1,
+      "note": "Organization: A 4 required an introduction, a conclusion, and a consistently logical sequence in which each body paragraph developed one genuinely distinct claim; the mere presence of those sections, transitions, or a pros-then-cons arrangement did not earn 4. A 3 fit a complete, generally followable essay with some crowding or overlap, and raters were lenient enough to give 3 even when a single body paragraph combined several claims. They gave 2 when claim boundaries were crowded or overlapping, paragraphing was fragmented, or sequencing was difficult to follow, and a missing conclusion kept the essay at 2 or below. A 1 remained possible when these problems made the progression substantially unclear despite recognizable paragraphs.",
+      "evidence": "The raters assigned 28 of 46 ratings a 2 and only 4 a 4; all four essays without a distinct conclusion received 2 or lower from both raters, while one complete essay with a crowded single body paragraph received 3 from both."
+    },
+    {
+      "id": "fluency-1",
+      "criterion": "fluency",
+      "round": 1,
+      "note": "Fluency: Raters judged clarity sentence by sentence, not by sophisticated vocabulary or an understandable argument. Recurring agreement errors, fragments, missing words, and awkward or garbled constructions across paragraphs warranted a 2 even when the overall point remained understandable; a 1 required many difficult sentences and an unclear overall point. A 3 meant most sentences were clear with only occasional lapses, while a 4 was reserved for essentially all sentences being clear, so polished, readable essays with several awkward constructions still received 3. They were lenient about isolated grammar, punctuation, or informality when these did not impede understanding.",
+      "evidence": "The earlier score exceeded the two-rater mean on 20 of 23 essays and matched it on the other 3; among 46 human ratings there were 6 ones, 19 twos, 19 threes, and only 2 fours."
+    },
+    {
+      "id": "claims-2",
+      "criterion": "claims",
+      "round": 2,
+      "note": "Claims: Raters counted a claim only when it was a clear, locatable argumentative point, not merely a topic named in a list of benefits or drawbacks. They gave 1 when points were difficult to locate or understand, only one claim was present, or a run-on assortment lacked a clear controlling argument; they generally capped at 2 understandable claims that were listed, crowded together, repeated, or only loosely connected to the thesis or reading, including pro/con material that did not consistently advance the stated position. A clear thesis plus several distinct topics was not enough for 3: that score required multiple distinct, clear, separately developed claims aligned with either the thesis or the reading. They reserved 4 for paragraph-level claims that were each easy to locate, fully supported the argument, and explicitly aligned with both thesis and reading; general subject overlap or a passing reference to the article did not establish alignment. They did not require a formulaic thesis sentence when the controlling position was otherwise clear.",
+      "evidence": "The grader was above the two-rater mean on 18 of 23 essays, and among its nine 4s only one essay received 4 from both raters while three received 2 from both."
+    },
+    {
+      "id": "conventions-2",
+      "criterion": "conventions",
+      "round": 2,
+      "note": "Conventions: Raters counted error density across the whole essay, not merely whether the general argument was recoverable; recurring grammatical, spelling, word-form, agreement, article, punctuation, or missing-word errors in most paragraphs earned a 2 even when the meaning was usually clear. They reserved 3 for several noticeable but scattered errors in otherwise controlled prose, and 4 for virtually error-free writing rather than simply polished or sophisticated prose. They gave 1 when pervasive errors also repeatedly garbled sentence meaning or required substantial reconstruction, as distinct from many errors that rarely interfered with meaning (2). They were lenient about isolated typos, minor punctuation lapses, and awkward but immediately decipherable wording, none of which alone constituted interference.",
+      "evidence": "Scores exceeded the two-rater average on 16 of 23 essays, including five 3s where both raters gave 2, two 4s where both raters gave 3, and two 2s where both raters gave 1."
+    },
+    {
+      "id": "prompt-2",
+      "criterion": "prompt",
+      "round": 2,
+      "note": "Prompt: A 4 required a focused, developed argument for or against allowing self-driving cars, with several reasons and some engagement with drawbacks or opposition; thesis placement was flexible, and missing, general, or unattributed reading evidence did not by itself cap the score. A general endorsement of the cars’ benefits was not automatically a clear stance on whether they should be allowed. A 3 fit a focused essay that mainly surveyed pros and cons, took a delayed, qualified, or unclear position, or left reasoning or opposition thin. Reserve 2 for an only-partial response missing several core components or for substantial drift, such as an extended movie summary or a long unrelated industry discussion; no single missing citation, late thesis, or absent formal rebuttal justified a 2 by itself.",
+      "evidence": "Thirteen essays were underscored and three overscored; four of the six essays both raters scored 4 were marked down for reading-evidence issues, and three focused essays with 3/3 human scores were scored 2."
+    },
+    {
+      "id": "thesis-2",
+      "criterion": "thesis",
+      "round": 2,
+      "note": "Thesis: Raters gave 3 only for a brief, explicit, easily identifiable thesis in the introduction that stated the writer’s position, rather than for a generally favorable or unfavorable argument; a position first stated late was normally capped at 2. They gave 2 when a position was identifiable but vague, indirect, or delayed, including broad claims that benefits outweighed drawbacks, and gave 1 when the essay only presented supporting benefits or drawbacks without an overarching stance, even when its overall direction was obvious. They did not treat titles, topic sentences, predictions about accidents or pollution, or a concluding summary of benefits as substitutes for a thesis. They reserved 4 for a genuinely specific, nuanced, and original introductory thesis; acknowledging a concern or making a concession alone did not establish nuance.",
+      "evidence": "Both raters gave only 1 or 2 on five agreed-score essays where favorable language had been treated as a 3-level thesis; across all 46 human ratings, twelve were 1, twenty were 2, thirteen were 3, and one was 4."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "rebuttal-a1",
+      "criterion": "rebuttal",
+      "score": 1,
+      "writer": 22,
+      "draft": 1,
+      "span": [
+        2881,
+        3004
+      ],
+      "comment": "This concluding concession acknowledges benefits but only restates the writer’s risk-based position; it does not directly answer a specific opposing reason, so it remained at 1."
+    },
+    {
+      "id": "rebuttal-a1-1",
+      "criterion": "rebuttal",
+      "score": 1,
+      "writer": 34,
+      "draft": 1,
+      "span": [
+        1504,
+        1822
+      ],
+      "comment": "Even this concession and risk comparison did not reliably move the essay off 1: it asserts uncertainty about the opposing concern rather than developing a sustained explanation of why that concern is incorrect or unconvincing."
+    },
+    {
+      "id": "reasoning-a2",
+      "criterion": "reasoning",
+      "score": 2,
+      "writer": 34,
+      "draft": 1,
+      "span": [
+        2187,
+        2449
+      ],
+      "comment": "The explicit data-to-improvement chain counted as real support, but the essay stayed at 2 because other conclusions depended on brief comparisons and unproven assumptions rather than consistently developed analysis."
+    },
+    {
+      "id": "reasoning-a2-1",
+      "criterion": "reasoning",
+      "score": 2,
+      "writer": 74,
+      "draft": 1,
+      "span": [
+        1926,
+        2194
+      ],
+      "comment": "Applying the safety claim to the counterexample earned partial credit, but this short hypothetical extension did not amount to the sustained, fully explained support required for 3."
+    },
+    {
+      "id": "organization-a2",
+      "criterion": "organization",
+      "score": 2,
+      "writer": 22,
+      "draft": 1,
+      "span": [
+        1200,
+        1485
+      ],
+      "comment": "The essay had all three sections, but this body paragraph went on to combine hacking, weather, pedestrian ethics, and legal liability; that crowded claim structure kept it at 2 despite its conclusion."
+    },
+    {
+      "id": "organization-a2-1",
+      "criterion": "organization",
+      "score": 2,
+      "writer": 74,
+      "draft": 1,
+      "span": [
+        513,
+        697
+      ],
+      "comment": "A source quotation standing alone did not count as a distinct claim-focused body paragraph; together with the short, overlapping safety paragraphs, this fragmentation kept the otherwise complete essay at 2."
+    },
+    {
+      "id": "fluency-a2",
+      "criterion": "fluency",
+      "score": 2,
+      "writer": 5,
+      "draft": 1,
+      "span": [
+        1421,
+        1812
+      ],
+      "comment": "Recurring structural and wording problems, including the dangling opener, “advantages … outweighs,” and “hesitant to this idea,” made a noticeable number of sentences awkward although the argument remained understandable."
+    },
+    {
+      "id": "claims-a1",
+      "criterion": "claims",
+      "score": 1,
+      "writer": 18,
+      "draft": 1,
+      "span": [
+        244,
+        590
+      ],
+      "comment": "The points run together as a list rather than clearly located claims, so their sheer number did not raise the score above 1."
+    },
+    {
+      "id": "claims-a2-1",
+      "criterion": "claims",
+      "score": 2,
+      "writer": 32,
+      "draft": 1,
+      "span": [
+        251,
+        621
+      ],
+      "comment": "This names many topics, but the list itself did not establish multiple fully connected claims; with pro/con material only partly integrated into the argument, the raters kept the essay at 2."
+    },
+    {
+      "id": "conventions-a1",
+      "criterion": "conventions",
+      "score": 1,
+      "writer": 43,
+      "draft": 1,
+      "span": [
+        3309,
+        3698
+      ],
+      "comment": "Pervasive errors and garbled syntax require substantial reconstruction, so this is many errors that interfere with meaning, not merely many comprehensible mistakes."
+    },
+    {
+      "id": "conventions-a2-1",
+      "criterion": "conventions",
+      "score": 2,
+      "writer": 19,
+      "draft": 1,
+      "span": [
+        1945,
+        2375
+      ],
+      "comment": "Wrong word forms and missing or misplaced wording recur throughout the essay, yet the scenario stays understandable; that density with rare meaning loss was scored 2."
+    },
+    {
+      "id": "prompt-a4",
+      "criterion": "prompt",
+      "score": 4,
+      "writer": 6,
+      "draft": 1,
+      "span": [
+        1993,
+        2367
+      ],
+      "comment": "The developed position and direct response to job-loss concerns helped earn 4 even without assigned-reading evidence."
+    },
+    {
+      "id": "prompt-a3-1",
+      "criterion": "prompt",
+      "score": 3,
+      "writer": 45,
+      "draft": 1,
+      "span": [
+        1491,
+        1790
+      ],
+      "comment": "This late, briefly developed position followed a focused pros-and-cons survey; that combination earned 3, without requiring an opening thesis or reading citations."
+    },
+    {
+      "id": "thesis-a1",
+      "criterion": "thesis",
+      "score": 1,
+      "writer": 78,
+      "draft": 1,
+      "span": [
+        489,
+        601
+      ],
+      "comment": "This predicts a benefit but does not state an overarching position; the essay’s generally pro-car direction did not itself establish a thesis."
+    },
+    {
+      "id": "thesis-a2-1",
+      "criterion": "thesis",
+      "score": 2,
+      "writer": 1,
+      "draft": 1,
+      "span": [
+        720,
+        834
+      ],
+      "comment": "The end-of-introduction statement identifies a side, but its wording is too general and indirect for the explicit thesis required at 3."
+    }
+  ],
+  "referenceEdits": [],
+  "dropped": []
+}
