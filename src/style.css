@@ -152,3 +152,17 @@ label.radio input{margin-top:4px}
 .reporttable td .caption{display:block;font-weight:400;margin-top:2px;max-width:520px}
 .reporttable td .ci{display:block;font-size:11px}
 .reporttable tr.target td{background:#f3f8f7}
+
+/* compare graders: picker on top, divider, cards below */
+.workspace.stacked{grid-template-columns:1fr;gap:18px}
+.workspace.stacked .picker{display:grid;grid-template-columns:minmax(240px,320px) 1fr;grid-template-areas:"label editorhead" "select textarea" "note textarea" "button textarea";gap:0 24px;align-items:start}
+.workspace.stacked .picker>label[for=student]{grid-area:label}
+.workspace.stacked .picker>select{grid-area:select}
+.workspace.stacked .picker>.editorhead{grid-area:editorhead;margin:0 0 10px}
+.workspace.stacked .picker>textarea{grid-area:textarea;min-height:220px}
+.workspace.stacked .picker>p.small{grid-area:note}
+.workspace.stacked .picker>.primary.narrow{grid-area:button;margin-top:14px;justify-self:start}
+.workspace.stacked .picker>.error{grid-area:note}
+.divider{border:0;border-top:1px solid #dce3e7;margin:4px 0}
+.workspace.stacked .cards.three{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:1000px){.workspace.stacked .picker{grid-template-columns:1fr;grid-template-areas:"label" "select" "note" "editorhead" "textarea" "button"}}
