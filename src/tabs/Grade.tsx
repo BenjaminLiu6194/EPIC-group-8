@@ -13,7 +13,7 @@ function Catalog({ a, aid }: { a: Assignment; aid: string }) {
     <>
       <h1>Grade</h1>
       <p className="small">
-        Student names are fictional. Essays are real student writing from the ArgRewrite corpus; keep them inside the app.
+        Student names are fictional. {a.unit === 'homework' ? 'Answers are real student work from the Mohler short-answer corpus' : 'Essays are real student writing from the ArgRewrite corpus'}; keep them inside the app.
       </p>
       <ErrorBox msg={error} />
       {loading && <Loading />}
@@ -142,7 +142,7 @@ function StudentDetail({ a, aid, sid, reloadAssignment }: { a: Assignment; aid: 
                   </tr>
                 </tbody>
               </table>
-              {!result && <p className="small">Not AI graded yet. Use Regrade live for this student, or Start AI grading for the whole roster.</p>}
+              {!result && <p className="small">Not AI graded yet. Use Regrade live for this student, or Start AI grading for the whole class.</p>}
               {result && isError(result.aligned) && <ErrorBox msg={`Aligned grader: ${result.aligned.error}`} />}
               {result && isError(result.basic) && <ErrorBox msg={`Rubric-only grader: ${result.basic.error}`} />}
               {aligned && (

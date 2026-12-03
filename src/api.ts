@@ -40,6 +40,7 @@ export type Assignment = AssignmentSummary & {
   prompt?: string;
   promptNote?: string;
   hidden?: boolean;
+  unit?: 'essay' | 'homework';
   rubricNote?: string;
   rubric?: RubricItem[];
   reference?: string[];

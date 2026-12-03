@@ -8,6 +8,7 @@ const STEP_MS = 900;
 
 export default function Calibrate({ a, aid, reload }: { a: Assignment; aid: string; reload: () => void }) {
   const { replay } = useDemo();
+  const unit = a.unit || 'submission';
   const [files, setFiles] = useState<File[]>([]);
   const [step, setStep] = useState(-1);
   const [error, setError] = useState('');
@@ -46,7 +47,7 @@ export default function Calibrate({ a, aid, reload }: { a: Assignment; aid: stri
     <>
       <h1>Calibrate AI grading</h1>
       <p className="small">
-        Upload past graded work from this course: the essays and their human scores. The system grades them rubric-only, compares to the human scores, ranks the criteria where it disagrees more than the raters disagree with each other, and writes notes for those. The notes then feed every AI grading run on this assignment.
+        Upload past graded work from this course: the {unit}s and their human scores. The system grades them rubric-only, compares to the human scores, ranks the criteria where it disagrees more than the raters disagree with each other, and writes notes for those. The notes then feed every AI grading run on this assignment.
       </p>
       <div className="block">
         <label className="dropzone">
@@ -65,7 +66,7 @@ export default function Calibrate({ a, aid, reload }: { a: Assignment; aid: stri
           {STEPS.map((s, i) => (
             <li key={s} className={i < step ? 'done' : i === step && running ? 'active' : ''}>
               {s}
-              {!replay && running && i === 1 && <span className="small"> · grading every uploaded essay, {elapsed}s elapsed, expect a few minutes</span>}
+              {!replay && running && i === 1 && <span className="small"> · grading every uploaded {unit}, {elapsed}s elapsed, expect a few minutes</span>}
             </li>
           ))}
         </ol>
@@ -75,9 +76,9 @@ export default function Calibrate({ a, aid, reload }: { a: Assignment; aid: stri
         <div className="notice ok">
           <p><b>Calibration saved.</b> {done.notes.length} notes and {done.anchors.length} anchors now feed the aligned grader on this assignment.</p>
           {done.log && done.log.length > 0 && <pre className="log">{done.log.join('\n')}</pre>}
-          {done.report && <CalibrationReportView report={done.report} />}
+          {done.report && <CalibrationReportView report={done.report} unit={unit} max={(a.rubric || []).reduce((s, r) => s + r.max, 0)} />}
           <p className="small">
-            Review them under <a href={href('assignments', aid, 'metadata')}>Metadata</a>, try one essay in <a href={href('assignments', aid, 'compare')}>Compare graders</a>, or run <a href={href('assignments', aid, 'start')}>Start AI grading</a>.
+            Review them under <a href={href('assignments', aid, 'metadata')}>Metadata</a>, try one {unit} in <a href={href('assignments', aid, 'compare')}>Compare graders</a>, or run <a href={href('assignments', aid, 'start')}>Start AI grading</a>.
           </p>
         </div>
       )}

@@ -53,7 +53,7 @@ function EssayCompare({ a, initialSid }: { a: Assignment; initialSid?: string })
   return (
     <>
       <h1>Compare graders</h1>
-      <p className="small">Both graders read the same essay. {a.hasMetadata ? 'The aligned grader also receives the saved calibration metadata.' : 'No calibration metadata is saved yet, so the two graders should behave alike until you calibrate.'}</p>
+      <p className="small">Both graders read the same {a.unit || 'submission'}. {a.hasMetadata ? 'The aligned grader also receives the saved calibration metadata.' : 'No calibration metadata is saved yet, so the two graders should behave alike until you calibrate.'}</p>
       <div className="workspace">
         <section>
           <label htmlFor="student">Choose a submission</label>
@@ -66,7 +66,7 @@ function EssayCompare({ a, initialSid }: { a: Assignment; initialSid?: string })
             <label htmlFor="essay">Submission</label>
             {edited && sid && <button className="link" onClick={() => setText(original)}>Restore original</button>}
           </div>
-          <textarea id="essay" className="tall" value={text} maxLength={20000} onChange={e => { setText(e.target.value); setResult(null); }} placeholder="Paste a submission…" />
+          <textarea id="essay" className="tall" value={text} maxLength={20000} onChange={e => { setText(e.target.value); setResult(null); }} placeholder={`Paste a ${a.unit || 'submission'}…`} />
           {edited && sid && <p className="small">Edited: human scores no longer apply and are hidden.</p>}
           <button className="primary" disabled={busy || !text.trim()} onClick={run}>{busy ? 'Comparing graders…' : 'Compare graders'}</button>
         </section>

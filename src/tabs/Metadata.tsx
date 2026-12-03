@@ -13,7 +13,7 @@ export default function Metadata({ a }: { a: Assignment }) {
   return (
     <>
       <h1>Metadata</h1>
-      <p className="small">What the aligned grader reads in addition to the rubric. Notes are plain sentences about how course staff applied the rubric; anchors are scored excerpts from past essays.</p>
+      <p className="small">What the aligned grader reads in addition to the rubric. Notes are plain sentences about how course staff applied the rubric; anchors are scored excerpts from past {a.unit || 'submission'}s.</p>
       <ErrorBox msg={error} />
       {loading && <Loading />}
       {md && !md.notes.length && !md.anchors.length && !(md.referenceEdits || []).length && (
@@ -64,7 +64,7 @@ export default function Metadata({ a }: { a: Assignment }) {
           {md.notes.filter(n => !criteria.some(c => c.id === keyOf(n))).map(n => (
             <div className="note" key={n.id}><p>{n.note}</p><p className="small">{n.id} · unassigned criterion</p></div>
           ))}
-          {md.report && <div className="block"><CalibrationReportView report={md.report} /></div>}
+          {md.report && <div className="block"><CalibrationReportView report={md.report} unit={a.unit || 'submission'} max={(a.rubric || []).reduce((s, r) => s + r.max, 0)} /></div>}
         </>
       )}
     </>

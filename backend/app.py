@@ -443,11 +443,12 @@ def report_from_run(payload, grader='basic', assignment=None):
     crit.sort(key=lambda c: c['excess'], reverse=True)
     return no_nan({'n': m['n'], 'before': metrics_block(m), 'after': None,
                    'humanHuman': {'mae': m['total']['humanHuman']['mae'], 'qwk': m['total']['humanHuman']['qwk'], 'spearman': m['total']['humanHuman']['spearman']},
-                   'criteria': crit, 'source': 'the uploaded past essays, rubric-only grader versus the raters before calibration'})
+                   'criteria': crit, 'source': f'the uploaded past {datasets.unit(assignment) + "s" if assignment else "submissions"}, rubric-only grader versus the raters before calibration'})
 
 
 def report_from_results_file(aid):
-    """Calibration report for replay mode: before and after on the held-out essays, from backend/results/<aid>.json."""
+    """Calibration report for replay mode: before and after on the held-out submissions, from backend/results/<aid>.json."""
+    unit = datasets.unit(ASSIGNMENTS[aid]) + 's'
     src = PRERUN_RESULTS / f'{aid}.json'
     if not src.exists():
         return None
@@ -456,14 +457,14 @@ def report_from_results_file(aid):
     if pooled:  # all drafts of the held-out writers, with a signed-error interval too
         pick = lambda g: {'signed': g['signed'], 'mae': g['mae'], 'qwk': g['qwk'], 'spearman': g['spearman'], 'ci95': g.get('ci95')}
         return no_nan({'n': pooled['n'], 'before': pick(pooled['basic']), 'after': pick(pooled['aligned']), 'humanHuman': pooled['humanHuman'], 'criteria': None,
-                       'source': f'all {pooled["n"]} held-out essays ({pooled["writers"]} writers, drafts {", ".join(map(str, pooled["drafts"]))}) graded once with the frozen notes, rubric-only versus aligned, both against the raters. Intervals resample writers, so a writer\'s drafts stay together'})
+                       'source': f'all {pooled["n"]} held-out {unit} ({pooled["writers"]} writers, drafts {", ".join(map(str, pooled["drafts"]))}) graded once with the frozen notes, rubric-only versus aligned, both against the raters. Intervals resample writers, so a writer\'s drafts stay together'})
     sm = d.get('summary')
     if not sm:
         return None
     pick = lambda g: {'signed': g['signed'], 'mae': g['mae'], 'qwk': g['qwk'], 'spearman': g['spearman'],
                       'ci95': {'mae': g['ci95']['maeVsMean'], 'qwk': g['ci95']['qwkVsMean'], 'spearman': g['ci95']['spearmanVsMean']} if g.get('ci95') else None}
     return no_nan({'n': sm['n'], 'before': pick(sm['basic']), 'after': pick(sm['aligned']), 'humanHuman': sm['humanHuman'], 'criteria': None,
-                   'source': f'{sm["n"]} held-out essays graded once with the frozen notes, rubric-only versus aligned, both against the raters'})
+                   'source': f'{sm["n"]} held-out {unit} graded once with the frozen notes, rubric-only versus aligned, both against the raters'})
 
 
 def live_calibrate(a, data, workers=4):
@@ -476,7 +477,7 @@ def live_calibrate(a, data, workers=4):
         graded = dict(zip(ids, pool.map(lambda sid: safe_grade(ctx, essays[sid], None), ids)))
     failed = [sid for sid in ids if 'error' in graded[sid]]
     if len(failed) > len(ids) // 2:
-        raise GradingError(f'Grading failed for {len(failed)} of {len(ids)} uploaded essays. Check the API key and retry.')
+        raise GradingError(f'Grading failed for {len(failed)} of {len(ids)} uploaded submissions. Check the API key and retry.')
     run_dir = HERE.parent / 'data' / 'runs' / f'upload-{a["id"]}-{datetime.now().strftime("%Y%m%d-%H%M%S")}'
     run_dir.mkdir(parents=True, exist_ok=True)
     payload = {'config': {'assignment': a['id'], 'draft': 'upload', 'writers': ids, 'chunks': ['upload'], 'model': MODEL, 'metadata': False,

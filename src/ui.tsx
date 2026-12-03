@@ -41,15 +41,16 @@ export function DemoSwitch() {
 export const maxTotal = (rubric: RubricItem[]) => rubric.reduce((s, r) => s + r.max, 0);
 
 // Calibration report: agreement with the human raters, each metric with a plain-language caption.
-const METRICS: { key: keyof MetricBlock; label: string; caption: string; fmt: (v: number) => string }[] = [
-  { key: 'signed', label: 'Mean signed error', caption: 'How generous the grader is. Positive means it scores above the raters, out of 40. Zero is ideal.', fmt: v => (v > 0 ? '+' : '') + v.toFixed(2) },
-  { key: 'mae', label: 'Mean absolute error', caption: 'Typical distance from the raters\' score, out of 40, ignoring direction. Lower is better.', fmt: v => v.toFixed(2) },
+const metrics = (unit: string, max: number): { key: keyof MetricBlock; label: string; caption: string; fmt: (v: number) => string }[] => [
+  { key: 'signed', label: 'Mean signed error', caption: `How generous the grader is. Positive means it scores above the raters, out of ${max}. Zero is ideal.`, fmt: v => (v > 0 ? '+' : '') + v.toFixed(2) },
+  { key: 'mae', label: 'Mean absolute error', caption: `Typical distance from the raters' score, out of ${max}, ignoring direction. Lower is better.`, fmt: v => v.toFixed(2) },
   { key: 'qwk', label: 'Weighted kappa', caption: 'Agreement beyond chance, from 0 (chance) to 1 (perfect). A two-point miss counts more than a one-point miss.', fmt: v => v.toFixed(2) },
-  { key: 'spearman', label: 'Spearman rho', caption: 'Whether the grader orders essays best to worst the way the raters do, from -1 to 1. Blind to generosity.', fmt: v => v.toFixed(2) },
+  { key: 'spearman', label: 'Spearman rho', caption: `Whether the grader orders ${unit}s best to worst the way the raters do, from -1 to 1. Blind to generosity.`, fmt: v => v.toFixed(2) },
 ];
 const fmtOrDash = (v: number | null | undefined, fmt: (v: number) => string) => (v === null || v === undefined ? '–' : fmt(v));
 
-export function CalibrationReportView({ report }: { report: CalibrationReport }) {
+export function CalibrationReportView({ report, unit = 'submission', max = 40 }: { report: CalibrationReport; unit?: string; max?: number }) {
+  const METRICS = metrics(unit, max);
   const cols: { title: string; block: Partial<MetricBlock> | null }[] = [
     { title: 'Rubric only', block: report.before },
     ...(report.after ? [{ title: 'Aligned', block: report.after }] : []),

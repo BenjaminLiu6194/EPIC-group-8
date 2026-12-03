@@ -120,9 +120,15 @@ def name(a, sid): return _f(a, 'name')(a, sid)
 def rubric(a): return _f(a, 'rubric')(a)
 
 
+def unit(a):
+    """What one submission is called in the UI: 'essay' or 'homework'."""
+    return 'essay' if kind(a) == 'argrewrite' else 'homework'
+
+
 def with_rubric(a):
-    """Assignment dict with its rubric filled in (Mohler rubrics are generated from the data)."""
+    """Assignment dict with its rubric filled in (Mohler rubrics are generated from the data) and its unit name."""
     out = dict(a)
+    out['unit'] = unit(a)
     try:
         out['rubric'] = rubric(a)
     except Exception:  # data missing: keep whatever course.json has

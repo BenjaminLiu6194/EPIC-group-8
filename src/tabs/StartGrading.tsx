@@ -49,7 +49,7 @@ export default function StartGrading({ a, aid, reload }: { a: Assignment; aid: s
     <>
       <h1>Start AI grading</h1>
       <p className="small">
-        Grades every submission in the catalog with the aligned grader{a.hasMetadata ? ' using the saved calibration metadata' : ' (no metadata saved yet, so it falls back to rubric only)'}.
+        Grades every {a.unit || 'submission'} in the catalog with the aligned grader{a.hasMetadata ? ' using the saved calibration metadata' : ' (no metadata saved yet, so it falls back to rubric only)'}.
         {replay ? ' Demo switch is on: results replay from the pre-run file behind a short ETA.' : ' Demo switch is off: this calls the model for every student.'}
       </p>
       <ErrorBox msg={error} />
