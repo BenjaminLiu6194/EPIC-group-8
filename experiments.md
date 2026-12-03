@@ -68,7 +68,8 @@ Improvements between chunks are partly the notes fitting this prompt. That is ex
 
 ## Metrics
 
-- **Quadratic weighted kappa.** Headline metric. Per criterion and on the total out of 40, AI versus each human rater and versus their average. Weighted so a two-point miss costs more than a one-point miss. Report next to the human-human kappa for the same criterion as the ceiling; the `Kappas` sheet in `scores.xlsx` has the authors' numbers.
+- **Which human target.** Decided 2026-12-02 after review: every headline number scores the AI against each human rater individually and averages the two results. That is the same comparison the rater-vs-rater ceiling makes, so the two are comparable. Scoring against the raters' mean, as the log entries before this date did, flatters the AI because averaging two raters cancels part of each one's noise; those numbers are kept as a secondary "vs mean" line. The correction entry at the top of the log restates every headline table.
+- **Quadratic weighted kappa.** Headline metric. Per criterion and on the total, AI versus each human rater (averaged), with versus-mean as secondary. Weighted so a two-point miss costs more than a one-point miss. Report next to the human-human kappa for the same criterion as the ceiling; the `Kappas` sheet in `scores.xlsx` has the authors' numbers.
 - **Spearman rho.** Rank agreement on totals. Catches whether the AI orders essays the same way as humans. Blind to constant bias, so always pair with the signed error below. Coarse on single criteria because of ties on a 4-point scale.
 - **Mean signed error and mean absolute error.** Per criterion. Signed error gives the direction of the gap, which decides what a note should say. Absolute error is the plain size of the gap.
 - **Exact-match rate.** Per criterion. Easy to explain on demo day.
@@ -79,6 +80,30 @@ Improvements between chunks are partly the notes fitting this prompt. That is ex
 ## Log
 
 Newest first. One entry per run. Include the commit hash, model, dataset and split, what changed from the previous run, the numbers, and what you concluded.
+
+### 2026-12-02 Correction: headline numbers restated against each rater individually
+
+- Why: the entries below scored the AI against the mean of the two raters while comparing that to the two raters against each other. Averaging two raters cancels part of each one's noise, so the AI had an easier target than either human did. The visible symptom was the short-answer rubric-only grader "beating" the humans on error. From now on every headline scores the AI against rater C and against rater M separately and averages the two; the vs-mean numbers are kept as a secondary line. `experiment.py`, the pooled command, the replay summaries, and the in-app calibration report all use the fair comparison as of this entry. Bias (signed error) is identical under both targets.
+- **Short answers, Kimi K3.1 Pro (experiment 8), 340 held-out answers, 0 to 5, bootstrap by student:**
+
+  | Grader | Signed (95% CI) | MAE vs each rater (95% CI) | QWK vs each rater (95% CI) | Spearman vs each (95% CI) |
+  |---|---|---|---|---|
+  | Rubric only | -0.53 (-0.63 to -0.43) | 0.77 (0.66 to 0.87) | 0.63 (0.57 to 0.68) | 0.72 (0.66 to 0.78) |
+  | Aligned | -0.06 (-0.13 to +0.01) | 0.49 (0.40 to 0.57) | 0.71 (0.65 to 0.76) | 0.75 (0.70 to 0.80) |
+  | Grader C vs grader M | n/a* | 0.69 | 0.52 | 0.63 |
+
+  Secondary, vs mean: rubric only 0.73 / 0.68 / 0.81, aligned 0.41 / 0.80 / 0.83 (MAE / QWK / Spearman). Against the two raters separately: the AI agrees far better with grader M (aligned MAE 0.42, QWK 0.84) than with the TA, grader C (0.55, 0.58); the TA is the lenient grader. Reading: the rubric-only grader is now slightly worse than a second human on error, not better, which removes the suspicious result. The aligned grader is still better than a second human on every metric with non-overlapping intervals against rubric-only.
+- **Essay, Claude Opus 5.5 (experiments 5 and 6), 51 held-out essays, out of 40, bootstrap by writer:**
+
+  | Grader | Signed (95% CI) | MAE vs each rater (95% CI) | QWK vs each rater (95% CI) | Spearman vs each (95% CI) |
+  |---|---|---|---|---|
+  | Rubric only | +4.05 (+2.32 to +5.54) | 5.01 (4.08 to 5.90) | 0.31 (0.15 to 0.44) | 0.52 (0.22 to 0.69) |
+  | Aligned | +0.32 (-1.34 to +1.91) | 3.56 (2.84 to 4.29) | 0.42 (0.18 to 0.61) | 0.49 (0.15 to 0.68) |
+  | Human vs human | n/a* | 4.06 | 0.46 | 0.53 |
+
+  Secondary, vs mean: rubric only 4.72 / 0.36 / 0.64, aligned 3.07 / 0.52 / 0.57. Reading: the aligned grader's error is still below the human-human gap, but its kappa is now at the human-human level rather than above it. The bias removal and the error reduction stand; "agrees more closely than the raters agree with each other" is true for error and not for kappa.
+- **Essay, Kimi with the Claude-written notes (experiment 9):** rubric only MAE 7.66, QWK 0.16; aligned MAE 5.50, QWK 0.26; human-human 4.06 / 0.46. Same conclusion as before, partial transfer.
+- \* Signed error has no meaning between two raters.
 
 ### 2026-12-02 Experiment 9: essay test set graded by Kimi K3.1 Pro with the frozen Claude-written metadata
 
