@@ -112,6 +112,19 @@ class FeedbackTests(unittest.TestCase):
             self.assertNotIn('feedbackItems', r['aligned'])
 
 
+class DraftOverrideTests(unittest.TestCase):
+    """The runner's --draft must select a different essay than the assignment's default draft."""
+    def test_draft_override_wins(self):
+        import datasets
+        a = {'id': 'essay-1', 'source': {'dataset': 'argrewrite', 'draft': 1}, 'draft': 1}
+        self.assertEqual(datasets._ar_draft(a), 1)
+        self.assertEqual(datasets._ar_draft(dict(a, draft=3)), 3)
+        calls = []
+        with patch.object(datasets.argrewrite, 'submission', side_effect=lambda w, d: calls.append(d) or {'text': 't', 'human': {}, 'feedback': None}):
+            datasets.submission(dict(a, draft=2), '5')
+        self.assertEqual(calls, [2])
+
+
 class CourseTests(Base):
     def test_course_lists_visible_assignments(self):
         d = self.client.get('/api/course').json

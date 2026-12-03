@@ -44,7 +44,8 @@ def _ar_split(a):
 
 
 def _ar_draft(a):
-    return (a.get('source') or {}).get('draft', a.get('draft', 1))
+    """An explicit top-level 'draft' (set by the experiment runner's --draft) wins over the assignment's source default."""
+    return a.get('draft') or (a.get('source') or {}).get('draft', 1)
 
 
 def _ar_submission(a, sid):

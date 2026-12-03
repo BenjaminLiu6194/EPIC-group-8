@@ -64,6 +64,7 @@ def grade_writers(writers, draft, metadata, both, workers, out_dir, model_label,
         if all(k in prev and 'error' not in prev[k] for k in needed):
             return str(w), prev
         sub = datasets.submission(dict(a, draft=draft) if datasets.kind(a) == 'argrewrite' else a, str(w))
+        assert sub, f'no submission {w} for {a["id"]}'
         rec = {'human': sub['human']}
         t0 = time.time()
         if both or not metadata:
@@ -230,7 +231,7 @@ def pooled(run_dirs, boot=1000, seed=0, level='total'):
         rub = assignment(payload.get('config', {}).get('assignment'))['rubric']
         scales.add((sum(r.get('min', 0) for r in rub), sum(r['max'] for r in rub)) if level == 'total' else (min(r.get('min', 0) for r in rub), max(r['max'] for r in rub)))
         for w, r in payload['results'].items():
-            by_writer.setdefault(f'{d}:{w}', []).append(r)
+            by_writer.setdefault(w, []).append(r)  # same writer across runs (drafts) stays one cluster
     assert len(scales) == 1, f'runs use different scales: {scales}'
     lo_t, hi_t = scales.pop()
     writers_ = sorted(by_writer)
