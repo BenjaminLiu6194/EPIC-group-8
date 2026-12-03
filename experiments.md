@@ -12,7 +12,7 @@ Measure whether an AI grader informed by a course's past human grading agrees wi
 
 **Rubric descriptors.** ArgRewrite provides criterion names and scores but not the rubric text or the writing prompt. Both are reconstructed in `backend/course.json` from the templated sentences in the expert feedback, with unused levels written by hand; see README "Reconstructed rubric and prompt". Both graders see the same reconstruction. The baseline's leniency is therefore partly a property of the reconstructed descriptors, and the aligned-versus-baseline comparison is the result that holds regardless.
 
-**Providers.** `backend/providers.py` puts every model call behind one function. `MODEL_PROVIDER=anthropic` (all results logged before 2026-12-02) or `fireworks` (OpenAI-compatible endpoint; first model tried: Kimi K3.1 Pro). Each run records the provider and model in its config, and the label appears in the log entries.
+**Providers.** `backend/providers.py` puts every model call behind one function. `MODEL_PROVIDER=anthropic` (results logged before 2026-12-02) or `fireworks` (OpenAI-compatible endpoint). Since 2026-12-02 both datasets' headline results come from Kimi K3.1 Pro on Fireworks (experiments 8 and 10); the Claude essay results (experiments 5 and 6) are kept as the first run. Each run records the provider and model in its config.
 
 **Experiment runner.** `backend/experiment.py` grades a chunk or the test set, resumes after failures, and computes every metric below in pure Python. `grade --chunk N --name X [--metadata file] [--both]`, then `metrics` and `disagreements` on `data/runs/X`.
 
@@ -80,6 +80,39 @@ Improvements between chunks are partly the notes fitting this prompt. That is ex
 ## Log
 
 Newest first. One entry per run. Include the commit hash, model, dataset and split, what changed from the previous run, the numbers, and what you concluded.
+
+### 2026-12-02 Experiment 10: the essay ladder rerun end to end on Kimi K3.1 Pro (essay headline)
+
+- Commit: see the results commit. Runs: `data/runs/essay-1-baseline-chunk1`, `essay-1-round1-chunk2`, `essay-1-round2-chunk3`, `essay-1-final-test`, `-d2`, `-d3`. Metadata `backend/metadata/essay-1.json` (round-1 snapshot alongside); the Claude artifacts are kept as `essay-1-claude*.json`. Model `fireworks:kimi-k3p1-pro` for grading and note writing. 26 minutes for the ladder, no failed calls.
+- Why: so that both datasets' headline numbers come from one model and one procedure. Same split, same three chunks, same test writers as the Claude run. Order of events, for the record: the test set had been graded by Kimi once before with Claude's notes (experiment 9); that run wrote no notes and changed no settings, and this ladder used the design and targeting rule fixed before it. Kimi's notes here were written from the training chunks only.
+- Ladder, fair comparison (AI vs each rater averaged), totals out of 40:
+
+  | Step | Grader | Signed | MAE | QWK | Rater vs rater MAE / QWK |
+  |---|---|---|---|---|---|
+  | chunk 1 baseline | rubric only | +7.96 | 7.96 | 0.20 | 3.30 / 0.60 |
+  | chunk 2, round-1 notes | rubric only | +8.54 | 8.54 | 0.28 | 3.87 / 0.64 |
+  | chunk 2, round-1 notes | aligned | +2.76 | 3.85 | 0.58 | |
+  | chunk 3, round-2 notes | rubric only | +8.65 | 8.65 | 0.10 | 3.30 / 0.55 |
+  | chunk 3, round-2 notes | aligned | +3.09 | 4.00 | 0.36 | |
+
+  Round 1 targeted rebuttal, reasoning, organization, fluency; round 2 added claims, conventions, prompt, thesis. 9 notes, 15 anchors, no reference edits (the essay has no reference answer).
+- Test, draft 1, 17 writers: rubric only +6.97 / MAE 7.09 / QWK 0.13; aligned +1.85 / 3.32 (2.44 to 4.32) / 0.55 (0.25 to 0.73); rater vs rater 3.59 / 0.54.
+- Test, pooled over all 51 held-out essays (drafts 1 to 3), bootstrap by writer:
+
+  | Grader | Signed (95% CI) | MAE vs each rater (95% CI) | QWK vs each rater (95% CI) | Spearman vs each (95% CI) |
+  |---|---|---|---|---|
+  | Rubric only | +7.66 (+5.73 to +9.72) | 7.95 (6.20 to 9.84) | 0.12 (0.02 to 0.22) | 0.33 (-0.02 to 0.58) |
+  | Aligned | +2.34 (+0.60 to +4.03) | 4.32 (3.48 to 5.23) | 0.42 (0.20 to 0.58) | 0.49 (0.17 to 0.70) |
+  | Human vs human | n/a* | 4.06 | 0.46 | 0.53 |
+
+  Secondary, vs mean: rubric only 7.68 / 0.12 / 0.40, aligned 3.74 / 0.48 / 0.61.
+- Conclusions:
+  1. Kimi's rubric-only essay grader is very lenient, +7.7 points out of 40, and near chance on kappa. Kimi's own notes cut the bias by two thirds and the error by almost half, with no interval overlap, and bring kappa to the human-human level (0.42 vs 0.46) and error to just above it (4.32 vs 4.06, intervals overlapping).
+  2. Compared with experiment 9, Kimi-written notes beat Claude-written notes for Kimi on every metric (MAE 4.32 vs 5.50, QWK 0.42 vs 0.26). Metadata works best when the model that will grade is the one that wrote it, which is how the tool is meant to be used.
+  3. Compared with Claude's own run (experiments 5 and 6, fair numbers: aligned MAE 3.56, QWK 0.42), Kimi lands at the same kappa and a somewhat higher error, from a much worse starting point (+7.7 vs +4.1). The alignment effect is larger on Kimi because there was more to fix.
+  4. A residual +2.3 bias remains on the pooled drafts, mostly from drafts 2 and 3 where the notes, written from draft-1 chunks, do not fully carry over; on draft 1 alone the bias is +1.85 and the error is below the human-human gap.
+  5. Headline for the essay from here: this entry. Claude's entries stay as the record of the first run.
+- \* Signed error has no meaning between two raters.
 
 ### 2026-12-02 Correction: headline numbers restated against each rater individually
 
@@ -392,3 +425,4 @@ Newest first. One entry per run. Include the commit hash, model, dataset and spl
 7. **Feedback for both graders.** Built 2026-12-01 as a demo feature, not an experiment: a feedback box under each rubric grade on the live paths. No metric by decision.
 8. **Short answers.** Done 2026-12-02 on Kimi K3.1 Pro, see log. Aligned MAE 0.41 vs 0.73 rubric-only vs 0.69 grader-vs-grader, over 340 held-out answers.
 9. **Cross-model transfer.** Essay test set graded by Kimi K3.1 Pro with the frozen Claude-written metadata. Done 2026-12-02, see log: partial transfer.
+10. **Essay on Kimi end to end.** The three-chunk ladder rerun with Kimi writing its own notes. Done 2026-12-02, see log; the essay headline is now from this run, so both datasets are one model and one procedure.

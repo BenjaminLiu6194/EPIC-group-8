@@ -15,7 +15,7 @@ Checklist for demo day. Environment setup is in `README.md`; this assumes it is 
 2. **Check the pieces are in place.**
    - `backend/.env` has `ANTHROPIC_API_KEY` set. Without it, Compare graders and Regrade live show a key error; replay paths still work.
    - `data/argrewrite/` and `data/mohler/` are downloaded (see README "Datasets"); both splits are committed. Without the data, the assignment shows a setup message.
-   - The short-answer replay files were produced on Fireworks (Kimi K3.1 Pro); the essay's on Anthropic (Claude Opus 5.5). Live paths use whichever provider `backend/.env` selects, so set `MODEL_PROVIDER` to match the assignment you want to demo live.
+   - Both assignments' replay files were produced on Fireworks (Kimi K3.1 Pro). Live paths use whichever provider `backend/.env` selects; keep `MODEL_PROVIDER=fireworks` so live and replay match.
    - For live calibration, `data/uploads/chunk1.zip` exists. Build it with:
 
      ```sh
@@ -54,7 +54,7 @@ Checklist for demo day. Environment setup is in `README.md`; this assumes it is 
 
 ## What the numbers mean
 
-The replayed Start AI grading results are the experiment 5 test run: draft 1 of the 17 held-out writers, one pass, frozen metadata. The calibration report shown after Calibrate (and on the Metadata tab) pools all three drafts of those writers, 51 essays, scoring the AI against each rater individually and averaging: mean absolute error 3.56 for the aligned grader (95% CI 2.84 to 4.29) versus 5.01 rubric-only (4.08 to 5.90), with the two human raters at 4.06 against each other; signed error +0.32 (-1.34 to +1.91) versus +4.05 (+2.32 to +5.54). (Claude run; the Kimi rerun replaces these when it finishes.) Full tables are in `experiments.md`. Do not rerun the test set with different metadata; it is spent.
+The replayed Start AI grading results are the experiment 10 test run: draft 1 of the 17 held-out writers, graded by Kimi K3.1 Pro with Kimi-written notes, one pass. The calibration report shown after Calibrate (and on the Metadata tab) pools all three drafts of those writers, 51 essays, scoring the AI against each rater individually and averaging: mean absolute error 4.32 for the aligned grader (95% CI 3.48 to 5.23) versus 7.95 rubric-only (6.20 to 9.84), with the two human raters at 4.06 against each other; signed error +2.34 (+0.60 to +4.03) versus +7.66 (+5.73 to +9.72). Both assignments' replay files now come from Kimi on Fireworks. Full tables are in `experiments.md`. Do not rerun the test set with different metadata; it is spent.
 
 ## Rules
 
