@@ -15,6 +15,7 @@ Checklist for demo day. Environment setup is in `README.md`; this assumes it is 
 2. **Check the pieces are in place.**
    - `backend/.env` has `ANTHROPIC_API_KEY` set. Without it, Compare graders and Regrade live show a key error; replay paths still work.
    - `data/argrewrite/` and `data/mohler/` are downloaded (see README "Datasets"); both splits are committed. Without the data, the assignment shows a setup message.
+   - The short-answer replay files were produced on Fireworks (Kimi K3.1 Pro); the essay's on Anthropic (Claude Opus 5.5). Live paths use whichever provider `backend/.env` selects, so set `MODEL_PROVIDER` to match the assignment you want to demo live.
    - For live calibration, `data/uploads/chunk1.zip` exists. Build it with:
 
      ```sh
@@ -49,7 +50,7 @@ Checklist for demo day. Environment setup is in `README.md`; this assumes it is 
 6. Start AI grading: the roster fills in behind the ETA, then the summary shows what an instructor would see: how many graded, and the aligned grader's mean, lowest, and highest total. No human numbers here, since a real batch has none.
 7. Click a student in the catalog: human, rubric-only, and aligned scores side by side. Press Regrade live to get the feedback boxes under each criterion.
 8. Compare graders: pick a student so the human column appears, press Compare graders, and read the three columns.
-9. Optional, the short-answer homework: Rubric shows the questions and reference answers; Reference solutions shows accepted-answer edits after Calibrate; the rest of the tabs work the same way.
+9. The short-answer homework: Rubric shows the questions and reference answers; Calibrate (replay) loads notes and the rewritten reference answers; Reference solutions then shows each accepted answer next to the instructor's original; Start AI grading replays the held-out students. Its calibration report is per homework (5 or 6 students); the pooled result over all ten homeworks is in `experiments.md`: aligned error 0.41 out of 5 per answer, rubric-only 0.73, the two human graders 0.69 against each other.
 
 ## What the numbers mean
 

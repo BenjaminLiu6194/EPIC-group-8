@@ -28,7 +28,7 @@ Measure whether an AI grader informed by a course's past human grading agrees wi
 |---|---|---|---|---|---|
 | Synthetic quiz fixtures | removed 2026-12-01 | 3 questions | hand-written | hand-written note per question | was the original demo; dropped once the essay assignment covered everything |
 | ArgRewrite V.2 | `data/argrewrite/` (gitignored) | 86 writers x 3 drafts = 258 essays | 10 criteria, 1-4 scale, two raters (`c_` and `m_` columns in `meta-data/Scores/scores.xlsx`), total out of 40 | expert feedback on draft 1 only, 86 Word files | downloaded 2026-11-30, split generated 2026-12-01 |
-| Mohler short answers | `data/mohler/` (gitignored) | 10 homeworks, 62 questions, 1,721 answers from 24-31 students each | 0-5 per answer, two graders (TA and author), reference answer per question | none | downloaded 2026-12-02, split generated (seed 17200), ladder pending a new API key |
+| Mohler short answers | `data/mohler/` (gitignored) | 10 homeworks, 62 questions, 1,721 answers from 24-31 students each | 0-5 per answer, two graders (TA and author), reference answer per question | none | downloaded 2026-12-02, split generated (seed 17200), ladder run on all ten homeworks (experiment 8) |
 | SEFORA | not downloaded | 564 college drafts, 5,684 inline instructor annotations | per rubric item | span-anchored inline + overall comments | candidate, CC BY-NC 4.0, github.com/ShayanPey/SEFORA |
 | Exposía | not downloaded | 171 exposés, 767 reviews (2nd release) | 36 criteria | instructor justifications in 2nd cohort | candidate, access via TU Darmstadt repository unconfirmed |
 | Hewlett short answer (ASAP-SAS) | not downloaded | 10 questions, 1000+ responses each | holistic, two raters | none | listed in charter, less subjective |
@@ -80,13 +80,65 @@ Improvements between chunks are partly the notes fitting this prompt. That is ex
 
 Newest first. One entry per run. Include the commit hash, model, dataset and split, what changed from the previous run, the numbers, and what you concluded.
 
-### 2026-12-02 Experiment 8, pending: short-answer ladder on the Mohler homeworks
+### 2026-12-02 Experiment 9: essay test set graded by Kimi K3.1 Pro with the frozen Claude-written metadata
 
-- Design, decided 2026-12-02: **one training set per homework, no rounds.** With 24 to 31 students per homework, three chunks would rest each note on 8 answers per question. Instead the rubric-only grader runs on the whole training set (19 to 25 students), the pipeline writes notes and reference-answer edits from that in one pass, the metadata is frozen, and the held-out 5 or 6 students are graded once with both graders. This is also how a course would calibrate on last semester's class. The essay keeps its three-chunk protocol; the ladder script reads the design from the split file.
-- A first attempt under the three-chunk design ran homeworks 1 and 2 before the API credits ran out. Those artifacts were discarded so that every homework is run under the same design; their early read, that the short-answer baseline is too strict by 3 to 4 points out of 35 and that reference-answer edits remove most of it, is noted here only as a hint and will be re-established by the real run.
-- Script: `python backend/ladder.py saq-1 ... saq-10`, about 40 calls per homework. Runs under `data/runs/saq-<k>-train-baseline` and `saq-<k>-final-test`; metadata in `backend/metadata/saq-<k>.json`; replay results in `backend/results/saq-<k>.json`.
-- Headline to report: the item-level pool across all test answers (about 380 answers on the 0 to 5 scale), `python backend/experiment.py pooled --level item data/runs/saq-*-final-test`, bootstrapped by student.
-- Status: waiting on a new API key.
+- Commit: uncommitted at time of writing. Runs: `data/runs/final-test-kimi-d1`, `-d2`, `-d3`. Model `fireworks:kimi-k3p1-pro` via `backend/providers.py`, reasoning low. The metadata is the frozen essay file, written by Claude in experiments 3 and 4 and not changed.
+- Question: does the metadata transfer to a different model, and does a different model have the same baseline bias?
+- Numbers, pooled over all 51 test essays (17 writers, drafts 1 to 3), bootstrap by writer:
+
+  | Grader | Signed (95% CI) | MAE (95% CI) | QWK (95% CI) | Spearman (95% CI) |
+  |---|---|---|---|---|
+  | Rubric only, Kimi | +7.48 (+5.64 to +9.21) | 7.50 (5.66 to 9.21) | 0.17 (0.04 to 0.30) | 0.56 (0.22 to 0.76) |
+  | Aligned, Kimi | +4.52 (+2.65 to +6.69) | 5.17 (3.67 to 6.92) | 0.28 (0.00 to 0.53) | 0.41 (-0.05 to 0.73) |
+  | Rubric only, Claude (experiment 6) | +4.05 | 4.72 | 0.36 | 0.64 |
+  | Aligned, Claude (experiment 6) | +0.32 | 3.07 | 0.52 | 0.57 |
+  | Human vs human | n/a* | 4.06 | 0.46 | 0.53 |
+
+  \* Signed error has no meaning between two raters.
+
+- Conclusions:
+  1. Kimi's rubric-only grader is far more lenient on these essays than Claude's: +7.5 points out of 40 against +4.1, and its kappa is near chance. The same reconstructed rubric produces different baseline behavior on different models.
+  2. The frozen notes help Kimi, cutting the bias by 3 points and the error by 2.3 with non-overlapping intervals, but they do not bring it to the human-human level the way they did for Claude. Metadata transfers across models partially: it carries course conventions, but it was written against Claude's particular miscalibration and only partly matches Kimi's.
+  3. The natural fix is to let the pipeline write Kimi's own notes from Kimi's own baseline, which is what the short-answer experiment does. A Kimi-written essay round would need a fresh held-out set, since the test set is spent for this metadata.
+  4. A first attempt at drafts 2 and 3 silently regraded draft 1 because of a draft-precedence bug introduced with the dataset adapter; it was caught by the human-human error coming out identical to the draft-1 value, fixed with a regression test, and the drafts rerun. The Claude draft runs predate the bug.
+
+### 2026-12-02 Experiment 8: short-answer ladder on the ten Mohler homeworks (headline for this dataset)
+
+- Commit: `5e8099f` holds the metadata and replay files. Runs: `data/runs/saq-<k>-train-baseline`, `saq-<k>-final-test`. Model `fireworks:kimi-k3p1-pro` for every call, grading and note writing alike, via `backend/providers.py` (reasoning low for grading, high for notes).
+- Design: one training set per homework (19 to 25 students), rubric-only baseline on it, one pipeline pass per homework writing notes, anchors, and reference-answer edits for the questions the targeting rule picked, freeze, then one test run on the 5 or 6 held-out students with both graders. The ladder script ran all ten unattended in about 45 minutes; one grade in homework 2's training baseline failed and was left out of that homework's note evidence. Every test run is complete.
+- Metadata written: 51 notes, 45 anchors, 40 reference-answer edits across 62 questions, 41 questions targeted. On the test submissions the aligned grader reported applying reference edits 220 times and notes 177 times, so the rewritten references are the form doing most of the work.
+- Numbers, item level: every test answer on its 0 to 5 scale, 340 answers from 55 students, bootstrap resampling students:
+
+  | Grader | Signed (95% CI) | MAE (95% CI) | QWK (95% CI) | Spearman (95% CI) | Exact | Within 1 |
+  |---|---|---|---|---|---|---|
+  | Rubric only | -0.53 (-0.63 to -0.43) | 0.73 (0.63 to 0.82) | 0.68 (0.62 to 0.73) | 0.81 (0.75 to 0.86) | 47% | 74% |
+  | Aligned | -0.06 (-0.13 to +0.01) | 0.41 (0.33 to 0.49) | 0.80 (0.74 to 0.84) | 0.83 (0.78 to 0.87) | 56% | 91% |
+  | Grader vs grader | n/a* | 0.69 | 0.52 | 0.63 | 60% | |
+
+  \* Signed error has no meaning between two graders.
+
+  Per homework, totals (out of 20 to 35), 5 or 6 test students each; noisy, shown for completeness:
+
+  | Homework | Rubric only signed / MAE | Aligned signed / MAE | Grader-vs-grader MAE |
+  |---|---|---|---|
+  | 1 | -4.50 / 4.67 | -1.50 / 1.67 | 3.33 |
+  | 2 | -4.83 / 4.83 | +0.00 / 1.17 | 4.67 |
+  | 3 | -2.75 / 2.75 | +0.58 / 1.75 | 3.50 |
+  | 4 | -3.42 / 3.42 | -0.92 / 1.25 | 3.17 |
+  | 5 | -1.25 / 1.75 | -0.25 / 0.92 | 0.83 |
+  | 6 | -2.60 / 3.00 | +0.60 / 1.60 | 3.20 |
+  | 7 | -4.10 / 4.10 | +0.30 / 1.70 | 3.00 |
+  | 8 | -1.90 / 1.90 | -0.90 / 1.30 | 4.60 |
+  | 9 | -2.70 / 2.70 | -0.10 / 0.70 | 2.20 |
+  | 10 | -4.50 / 4.50 | -1.50 / 1.70 | 7.40 |
+
+- Conclusions:
+  1. Headline: on held-out answers the aligned grader's error against the two graders is 0.41 points out of 5, versus 0.73 rubric-only and 0.69 between the two human graders themselves. Its bias is zero within the interval; the rubric-only grader is half a point too strict. Kappa 0.80 against 0.68, well above the grader-vs-grader 0.52. No interval overlaps between the two AI graders on any metric except Spearman.
+  2. The direction of the baseline error is the opposite of the essay's. On short answers the rubric-only grader docks correct answers that do not echo the reference wording: it gave 33 zeros where the humans gave only 12. The aligned grader gave 13. Rewriting the reference into what the graders accepted is exactly the right fix for this failure, which is why the reference edits dominate the applied metadata.
+  3. The aligned grader is closer to the two human graders than they are to each other on every pooled metric, on this dataset where the two graders disagree a lot (exact agreement 60%).
+  4. The effect holds in every one of the ten homeworks individually, despite 5 or 6 students each. Ordering (Spearman) barely moves, as with the essay: alignment fixes calibration, not ranking.
+  5. Caveats: one model (Kimi K3.1 Pro) wrote the notes and did the grading; one course; the reference edits were written from 19 to 25 students' answers per question and could be overfitted to this class's answer patterns, though the test students are disjoint. A Claude run of the same ladder would show whether the size of the effect is model-specific.
+- Not done: the same ladder on Claude; feedback quality.
 
 ### 2026-12-01 Demo check: live calibration from an upload (not an experiment)
 
@@ -313,4 +365,5 @@ Newest first. One entry per run. Include the commit hash, model, dataset and spl
 5. **Final test.** Done 2026-12-01, see log. Not to be rerun; any further tuning needs a new held-out set (drafts 2 and 3, or another dataset).
 6. **Drafts 2 and 3.** Done 2026-12-01, see log. Whether draft-1 feedback as context helps on them is still open.
 7. **Feedback for both graders.** Built 2026-12-01 as a demo feature, not an experiment: a feedback box under each rubric grade on the live paths. No metric by decision.
-8. **Short answers.** One-round ladder on the ten Mohler homeworks with `backend/ladder.py`, adding reference-answer edits as a metadata form. Pooled item-level result across all test answers is the headline for this dataset. Pending.
+8. **Short answers.** Done 2026-12-02 on Kimi K3.1 Pro, see log. Aligned MAE 0.41 vs 0.73 rubric-only vs 0.69 grader-vs-grader, over 340 held-out answers.
+9. **Cross-model transfer.** Essay test set graded by Kimi K3.1 Pro with the frozen Claude-written metadata. Done 2026-12-02, see log: partial transfer.
