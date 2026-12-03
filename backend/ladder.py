@@ -39,8 +39,9 @@ def results_file(aid, run_dir):
         mx = experiment.compute_metrics(payload, grader)
         (run_dir / f'metrics-{grader}.json').write_text(json.dumps(mx, indent=1))
     mb = json.loads((run_dir / 'metrics-basic.json').read_text()); mp = json.loads((run_dir / 'metrics-aligned.json').read_text())
-    pick = lambda m: {'mae': m['total']['vsMean']['mae'], 'signed': m['total']['vsMean']['signed'], 'qwk': m['total']['vsMean']['qwk'],
-                      'spearman': m['total']['vsMean']['spearman'], 'ci95': m['total']['bootstrap95']}
+    pick = lambda m: {'mae': m['total']['vsEach']['mae'], 'signed': m['total']['vsEach']['signed'], 'qwk': m['total']['vsEach']['qwk'],
+                      'spearman': m['total']['vsEach']['spearman'], 'ci95': m['total']['bootstrap95'],
+                      'vsMean': {'mae': m['total']['vsMean']['mae'], 'qwk': m['total']['vsMean']['qwk'], 'spearman': m['total']['vsMean']['spearman']}}
     out = {'assignment': aid, 'source': f'{run_dir} (ladder, {time.strftime("%Y-%m-%d")})', 'config': payload['config'],
            'summary': {'n': mb['n'], 'basic': pick(mb), 'aligned': pick(mp),
                        'humanHuman': {'mae': mb['total']['humanHuman']['mae'], 'qwk': mb['total']['humanHuman']['qwk'], 'spearman': mb['total']['humanHuman']['spearman']}},

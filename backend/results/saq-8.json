@@ -1,6 +1,6 @@
 {
  "assignment": "saq-8",
- "source": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-8-final-test (ladder, 2026-12-02)",
+ "source": "data/runs/saq-8-final-test (ladder, 2026-12-02)",
  "config": {
   "assignment": "saq-8",
   "draft": 1,
@@ -24,10 +24,10 @@
  "summary": {
   "n": 5,
   "basic": {
-   "mae": 1.9,
-   "signed": -1.9,
-   "qwk": 0.8846153846153847,
-   "spearman": 1.0,
+   "mae": 2.5,
+   "signed": -1.9000000000000001,
+   "qwk": 0.731930191661287,
+   "spearman": 0.9873397172404482,
    "ci95": {
     "qwkVsMean": [
      0.6153846153846154,
@@ -41,14 +41,31 @@
      1.0,
      1.0
     ],
+    "qwkVsEach": [
+     0.5449005875048447,
+     0.8071808678565746
+    ],
+    "maeVsEach": [
+     1.1,
+     4.0
+    ],
+    "spearmanVsEach": [
+     0.8726779962499649,
+     1.0
+    ],
     "resamples": 1000
+   },
+   "vsMean": {
+    "mae": 1.9,
+    "qwk": 0.8846153846153847,
+    "spearman": 1.0
    }
   },
   "aligned": {
-   "mae": 1.3,
-   "signed": -0.9,
-   "qwk": 0.9387755102040817,
-   "spearman": 1.0,
+   "mae": 2.3,
+   "signed": -0.9000000000000001,
+   "qwk": 0.756911631647733,
+   "spearman": 0.9873397172404482,
    "ci95": {
     "qwkVsMean": [
      0.7236180904522613,
@@ -62,7 +79,24 @@
      1.0,
      1.0
     ],
+    "qwkVsEach": [
+     0.5312311223873384,
+     0.844483331089873
+    ],
+    "maeVsEach": [
+     0.8,
+     4.0
+    ],
+    "spearmanVsEach": [
+     0.8726779962499649,
+     1.0
+    ],
     "resamples": 1000
+   },
+   "vsMean": {
+    "mae": 1.3,
+    "qwk": 0.9387755102040817,
+    "spearman": 1.0
    }
   },
   "humanHuman": {

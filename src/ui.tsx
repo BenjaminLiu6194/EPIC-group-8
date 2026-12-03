@@ -57,7 +57,7 @@ export function QuestionList({ rubric, compact = false }: { rubric: RubricItem[]
 
 // Calibration report: agreement with the human raters, each metric with a plain-language caption.
 const metrics = (unit: string, max: number): { key: keyof MetricBlock; label: string; caption: string; fmt: (v: number) => string }[] => [
-  { key: 'signed', label: 'Mean signed error', caption: `How generous the grader is. Positive means it scores above the raters, out of ${max}. Zero is ideal.`, fmt: v => (v > 0 ? '+' : '') + v.toFixed(2) },
+  { key: 'signed', label: 'Mean signed error', caption: `How generous the grader is. Positive means it scores above the raters, out of ${max}. Zero is ideal. Not shown for rater vs rater: the sign has no meaning between two raters.`, fmt: v => (v > 0 ? '+' : '') + v.toFixed(2) },
   { key: 'mae', label: 'Mean absolute error', caption: `Typical distance from the raters' score, out of ${max}, ignoring direction. Lower is better.`, fmt: v => v.toFixed(2) },
   { key: 'qwk', label: 'Weighted kappa', caption: 'Agreement beyond chance, from 0 (chance) to 1 (perfect). A two-point miss counts more than a one-point miss.', fmt: v => v.toFixed(2) },
   { key: 'spearman', label: 'Spearman rho', caption: `Whether the grader orders ${unit}s best to worst the way the raters do, from -1 to 1. Blind to generosity.`, fmt: v => v.toFixed(2) },
@@ -74,7 +74,7 @@ export function CalibrationReportView({ report, unit = 'submission', max = 40 }:
   return (
     <div className="report">
       <p className="eyebrow">CALIBRATION REPORT</p>
-      <p className="small">Measured on {report.source}. The rater-vs-rater column is the two human raters compared with each other.</p>
+      <p className="small">Measured on {report.source}. Each grader is scored against each human rater separately and the two results averaged, which is the same comparison the rater-vs-rater column makes between the two humans. Scoring against the raters' average would flatter the grader, because averaging cancels part of each rater's noise.</p>
       <table className="rubric reporttable">
         <thead>
           <tr>

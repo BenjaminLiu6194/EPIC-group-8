@@ -164,28 +164,39 @@ def compute_metrics(payload, grader, boot=1000, seed=0, rubric=None):
     c_t = [r['human']['totals']['c'] for _, r in rows]
     m_t = [r['human']['totals']['m'] for _, r in rows]
     mean_t = [r['human']['totals']['mean'] for _, r in rows]
+    vs_c = dict(pair_metrics(ai_t, c_t, lo_t, hi_t), spearman=spearman(ai_t, c_t))
+    vs_m = dict(pair_metrics(ai_t, m_t, lo_t, hi_t), spearman=spearman(ai_t, m_t))
     out['total'] = {
-        'vsC': dict(pair_metrics(ai_t, c_t, lo_t, hi_t), spearman=spearman(ai_t, c_t)),
-        'vsM': dict(pair_metrics(ai_t, m_t, lo_t, hi_t), spearman=spearman(ai_t, m_t)),
+        'vsC': vs_c, 'vsM': vs_m,
+        # Fair comparison: the AI against each rater individually, averaged, which is what the rater-vs-rater numbers
+        # measure. Scoring against the raters' mean flatters the AI because averaging cancels part of each rater's noise.
+        'vsEach': {k: (vs_c[k] + vs_m[k]) / 2 for k in ('mae', 'signed', 'qwk', 'spearman', 'exact', 'within1')},
         'vsMean': {'mae': st.mean(abs(x - y) for x, y in zip(ai_t, mean_t)), 'signed': st.mean(x - y for x, y in zip(ai_t, mean_t)),
                    'spearman': spearman(ai_t, mean_t), 'qwk': qwk(ai_t, mean_t, lo_t, hi_t)},
         'humanHuman': dict(pair_metrics(c_t, m_t, lo_t, hi_t), spearman=spearman(c_t, m_t)),
         'aiMean': st.mean(ai_t), 'humanMean': st.mean(mean_t),
     }
+    for cid, c in out['criteria'].items():
+        c['vsEach'] = {k: (c['vsC'][k] + c['vsM'][k]) / 2 for k in ('mae', 'signed', 'qwk', 'exact', 'within1')}
     # bootstrap over writers for total-level QWK and MAE vs mean
     rng = random.Random(seed)
     n = len(rows)
-    bq, bm, bs = [], [], []
+    bq, bm, bs, eq, em, es = [], [], [], [], [], []
     for _ in range(boot):
         idx = [rng.randrange(n) for _ in range(n)]
         sa, sm = [ai_t[i] for i in idx], [mean_t[i] for i in idx]
+        sc, smm = [c_t[i] for i in idx], [m_t[i] for i in idx]
         bq.append(qwk(sa, sm, lo_t, hi_t)); bm.append(st.mean(abs(x - y) for x, y in zip(sa, sm))); bs.append(spearman(sa, sm))
+        eq.append((qwk(sa, sc, lo_t, hi_t) + qwk(sa, smm, lo_t, hi_t)) / 2)
+        em.append((st.mean(abs(x - y) for x, y in zip(sa, sc)) + st.mean(abs(x - y) for x, y in zip(sa, smm))) / 2)
+        es.append((spearman(sa, sc) + spearman(sa, smm)) / 2)
     def ci(xs):
         xs = sorted(x for x in xs if not math.isnan(x))
         if len(xs) < 20:
             return [float('nan'), float('nan')]
         return [xs[int(0.025 * len(xs))], xs[max(0, int(0.975 * len(xs)) - 1)]]
-    out['total']['bootstrap95'] = {'qwkVsMean': ci(bq), 'maeVsMean': ci(bm), 'spearmanVsMean': ci(bs), 'resamples': boot}
+    out['total']['bootstrap95'] = {'qwkVsMean': ci(bq), 'maeVsMean': ci(bm), 'spearmanVsMean': ci(bs),
+                                   'qwkVsEach': ci(eq), 'maeVsEach': ci(em), 'spearmanVsEach': ci(es), 'resamples': boot}
     return out
 
 
@@ -196,10 +207,11 @@ def print_metrics(mx):
     for cid, c in mx['criteria'].items():
         print(f"{cid:13s} {c['aiMean']:5.2f} {c['humanMean']:5.2f} {c['vsMean']['signed']:+6.2f} {c['vsMean']['mae']:6.2f} {c['vsMean']['off1']:6.0%} | {f(c['vsC']['qwk'])} {f(c['vsM']['qwk'])} {f(c['humanHuman']['qwk'])} | {c['vsC']['exact']:7.0%} {c['vsM']['exact']:7.0%} {c['humanHuman']['exact']:8.0%}")
     t = mx['total']
-    print(f"\ntotal /{mx.get('maxTotal', '?')}: AI mean {t['aiMean']:.1f}, human mean {t['humanMean']:.1f}, signed {t['vsMean']['signed']:+.2f}, MAE {t['vsMean']['mae']:.2f}")
-    print(f"  QWK vs mean {t['vsMean']['qwk']:.2f} (95% CI {t['bootstrap95']['qwkVsMean'][0]:.2f} to {t['bootstrap95']['qwkVsMean'][1]:.2f}); vs c {t['vsC']['qwk']:.2f}; vs m {t['vsM']['qwk']:.2f}; human-human {t['humanHuman']['qwk']:.2f}")
-    print(f"  Spearman vs mean {t['vsMean']['spearman']:.2f} (95% CI {t['bootstrap95']['spearmanVsMean'][0]:.2f} to {t['bootstrap95']['spearmanVsMean'][1]:.2f}); vs c {t['vsC']['spearman']:.2f}; vs m {t['vsM']['spearman']:.2f}; human-human {t['humanHuman']['spearman']:.2f}")
-    print(f"  MAE vs mean 95% CI {t['bootstrap95']['maeVsMean'][0]:.2f} to {t['bootstrap95']['maeVsMean'][1]:.2f}; human-human MAE {t['humanHuman']['mae']:.2f}")
+    e, b = t['vsEach'], t['bootstrap95']
+    print(f"\ntotal /{mx.get('maxTotal', '?')}: AI mean {t['aiMean']:.1f}, human mean {t['humanMean']:.1f}, signed {e['signed']:+.2f}")
+    print(f"  FAIR (vs each rater, averaged): MAE {e['mae']:.2f} ({b['maeVsEach'][0]:.2f} to {b['maeVsEach'][1]:.2f}); QWK {e['qwk']:.2f} ({b['qwkVsEach'][0]:.2f} to {b['qwkVsEach'][1]:.2f}); Spearman {e['spearman']:.2f} ({b['spearmanVsEach'][0]:.2f} to {b['spearmanVsEach'][1]:.2f})")
+    print(f"  rater vs rater:                 MAE {t['humanHuman']['mae']:.2f}; QWK {t['humanHuman']['qwk']:.2f}; Spearman {t['humanHuman']['spearman']:.2f}")
+    print(f"  vs C: MAE {t['vsC']['mae']:.2f} QWK {t['vsC']['qwk']:.2f} | vs M: MAE {t['vsM']['mae']:.2f} QWK {t['vsM']['qwk']:.2f} | vs mean (flattering): MAE {t['vsMean']['mae']:.2f} QWK {t['vsMean']['qwk']:.2f} Spearman {t['vsMean']['spearman']:.2f}")
 
 
 def disagreements(payload, grader, top):
@@ -249,8 +261,12 @@ def pooled(run_dirs, boot=1000, seed=0, level='total'):
                     else:
                         for it in r[grader]['items']:
                             ai.append(it['score']); hum.append(r['human']['mean'][it['id']]); c.append(r['human']['c'][it['id']]); m.append(r['human']['m'][it['id']])
-            return {'n': len(ai), 'signed': st.mean(x - y for x, y in zip(ai, hum)), 'mae': st.mean(abs(x - y) for x, y in zip(ai, hum)),
-                    'qwk': qwk(ai, hum, lo_t, hi_t), 'spearman': spearman(ai, hum),
+            pair = lambda a, b: (st.mean(abs(x - y) for x, y in zip(a, b)), qwk(a, b, lo_t, hi_t), spearman(a, b))
+            mc, qc, sc = pair(ai, c); mm, qm, sm = pair(ai, m); mh, qh, sh = pair(ai, hum)
+            return {'n': len(ai), 'signed': st.mean(x - y for x, y in zip(ai, hum)),
+                    'mae': (mc + mm) / 2, 'qwk': (qc + qm) / 2, 'spearman': (sc + sm) / 2,            # fair: vs each rater, averaged
+                    'mae_mean': mh, 'qwk_mean': qh, 'spearman_mean': sh,                                # vs the raters' mean (flattering)
+                    'mae_c': mc, 'qwk_c': qc, 'mae_m': mm, 'qwk_m': qm,
                     'hh_mae': st.mean(abs(x - y) for x, y in zip(c, m)), 'hh_qwk': qwk(c, m, lo_t, hi_t), 'hh_spearman': spearman(c, m)}
         point = stats(writers_)
         if not point['n']:
@@ -261,13 +277,15 @@ def pooled(run_dirs, boot=1000, seed=0, level='total'):
             return (xs[int(0.025 * len(xs))], xs[max(0, int(0.975 * len(xs)) - 1)]) if len(xs) >= 20 else (float('nan'),) * 2
         summary['n'] = point['n']
         summary[grader] = {k: point[k] for k in ('signed', 'mae', 'qwk', 'spearman')}
-        summary[grader]['ci95'] = {k: list(ci(k)) for k in ('signed', 'mae', 'qwk', 'spearman')}
+        summary[grader]['ci95'] = {k: list(ci(k)) for k in ('signed', 'mae', 'qwk', 'spearman', 'mae_mean', 'qwk_mean', 'spearman_mean')}
+        summary[grader].update({k: point[k] for k in ('mae_mean', 'qwk_mean', 'spearman_mean', 'mae_c', 'qwk_c', 'mae_m', 'qwk_m')})
         summary['humanHuman'] = {'mae': point['hh_mae'], 'qwk': point['hh_qwk'], 'spearman': point['hh_spearman']}
         print(f"\n== pooled {grader} grader over {len(run_dirs)} runs, {point['n']} {'submissions' if level == 'total' else 'item scores'} from {len(writers_)} submissions/writers (bootstrap by submission) ==")
-        for key, label in (('signed', 'signed error'), ('mae', 'MAE'), ('qwk', 'QWK vs mean'), ('spearman', 'Spearman vs mean')):
+        for key, label in (('signed', 'signed error'), ('mae', 'MAE vs each rater'), ('qwk', 'QWK vs each rater'), ('spearman', 'Spearman vs each'), ('mae_mean', 'MAE vs mean'), ('qwk_mean', 'QWK vs mean'), ('spearman_mean', 'Spearman vs mean')):
             lo, hi = ci(key)
             print(f"  {label:18s} {point[key]:+.2f} (95% CI {lo:+.2f} to {hi:+.2f})" if key == 'signed' else f"  {label:18s} {point[key]:.2f} (95% CI {lo:.2f} to {hi:.2f})")
-        print(f"  human-human        MAE {point['hh_mae']:.2f}, QWK {point['hh_qwk']:.2f}, Spearman {point['hh_spearman']:.2f}")
+        print(f"  vs C: MAE {point['mae_c']:.2f} QWK {point['qwk_c']:.2f} | vs M: MAE {point['mae_m']:.2f} QWK {point['qwk_m']:.2f}")
+        print(f"  rater vs rater     MAE {point['hh_mae']:.2f}, QWK {point['hh_qwk']:.2f}, Spearman {point['hh_spearman']:.2f}")
     return summary
 
 
