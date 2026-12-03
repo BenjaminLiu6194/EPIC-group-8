@@ -1,0 +1,449 @@
+{
+ "assignment": "saq-5",
+ "source": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-5-final-test (ladder, 2026-12-02)",
+ "config": {
+  "assignment": "saq-5",
+  "draft": 1,
+  "writers": [
+   "5-5",
+   "5-8",
+   "5-12",
+   "5-14",
+   "5-15",
+   "5-25"
+  ],
+  "chunks": [
+   "test"
+  ],
+  "model": "fireworks:kimi-k3p1-pro",
+  "metadata": true,
+  "metadataPath": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/backend/metadata/saq-5.json",
+  "metadataEntries": 4,
+  "both": true,
+  "date": "2026-12-02T20:26"
+ },
+ "summary": {
+  "n": 6,
+  "basic": {
+   "mae": 1.75,
+   "signed": -1.25,
+   "qwk": 0.7959183673469388,
+   "spearman": 0.8853648783083364,
+   "ci95": {
+    "qwkVsMean": [
+     0.5333333333333334,
+     1.0
+    ],
+    "maeVsMean": [
+     0.5,
+     3.5
+    ],
+    "spearmanVsMean": [
+     0.3178208630818641,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "aligned": {
+   "mae": 0.9166666666666666,
+   "signed": -0.25,
+   "qwk": 0.9230769230769231,
+   "spearman": 0.8853648783083364,
+   "ci95": {
+    "qwkVsMean": [
+     0.7586206896551725,
+     1.0
+    ],
+    "maeVsMean": [
+     0.25,
+     2.0
+    ],
+    "spearmanVsMean": [
+     0.3178208630818641,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "humanHuman": {
+   "mae": 0.8333333333333334,
+   "qwk": 0.9397590361445783,
+   "spearman": 0.9486832980505138
+  }
+ },
+ "results": {
+  "5-5": {
+   "basic": {
+    "items": [
+     {
+      "id": "q5.1",
+      "score": 5,
+      "explanation": "Correctly explains that insertion sort builds a sorted portion and inserts each subsequent element into its proper position within it."
+     },
+     {
+      "id": "q5.2",
+      "score": 5,
+      "explanation": "Correctly describes repeatedly finding the minimum of the unsorted portion and placing it in the next sorted position."
+     },
+     {
+      "id": "q5.3",
+      "score": 5,
+      "explanation": "Correctly identifies N operations for an array of N elements and an already sorted array as the best case."
+     },
+     {
+      "id": "q5.4",
+      "score": 5,
+      "explanation": "Correctly identifies an array of length 1 as the base case, matching the reference answer."
+     }
+    ],
+    "feedback": "All four answers are correct and complete.",
+    "usedMetadata": [],
+    "total": 20
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q5.1",
+      "score": 5,
+      "explanation": "Fully matches the Q1 reference: elements are processed in order and inserted into their proper positions within the already sorted portion."
+     },
+     {
+      "id": "q5.2",
+      "score": 5,
+      "explanation": "Fully matches the Q2 reference: the minimum of the unsorted portion is repeatedly found and placed in the next sorted position."
+     },
+     {
+      "id": "q5.3",
+      "score": 5,
+      "explanation": "Correctly gives both required components: linear work of n operations and a best case in which the array is already sorted."
+     },
+     {
+      "id": "q5.4",
+      "score": 5,
+      "explanation": "Correctly identifies an array of length 1 as the recursive base case, matching the Q4 reference."
+     }
+    ],
+    "feedback": "All four answers are correct, concise, and complete.",
+    "usedMetadata": [
+     "q5.3-ref-1"
+    ],
+    "total": 20
+   },
+   "gradedAt": "2026-12-02T20:26",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "5-8": {
+   "basic": {
+    "items": [
+     {
+      "id": "q5.1",
+      "score": 5,
+      "explanation": "Correctly states that insertion sort processes elements in order and inserts each into its proper position among the previously sorted elements."
+     },
+     {
+      "id": "q5.2",
+      "score": 5,
+      "explanation": "Correctly describes finding the minimum unsorted value, placing it at the current position, and advancing through the array."
+     },
+     {
+      "id": "q5.3",
+      "score": 5,
+      "explanation": "Correctly identifies an already sorted array as the best case and N operations, with the inner loop never iterating."
+     },
+     {
+      "id": "q5.4",
+      "score": 5,
+      "explanation": "An array of size 0 or 1 is a valid base case for recursive merge sort because such arrays require no further sorting."
+     }
+    ],
+    "feedback": "All four answers are correct and complete.",
+    "usedMetadata": [],
+    "total": 20
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q5.1",
+      "score": 5,
+      "explanation": "Correctly states that insertion sort processes elements in order and inserts each into its proper position among the previously sorted elements."
+     },
+     {
+      "id": "q5.2",
+      "score": 5,
+      "explanation": "Correctly describes finding the minimum unsorted value, placing it at the current position, and advancing that position."
+     },
+     {
+      "id": "q5.3",
+      "score": 5,
+      "explanation": "Identifies both required components: an already sorted array and linear work, expressed as x operations for x elements."
+     },
+     {
+      "id": "q5.4",
+      "score": 5,
+      "explanation": "An array of size 0 or 1 is already sorted and is a valid base case for recursive merge sort."
+     }
+    ],
+    "feedback": "All four answers are correct and complete. Q3 clearly gives both the sorted-array best case and linear operation count, and Q4's inclusion of empty arrays is valid.",
+    "usedMetadata": [
+     "norms-1",
+     "q5.3-ref-1"
+    ],
+    "total": 20
+   },
+   "gradedAt": "2026-12-02T20:26",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "5-12": {
+   "basic": {
+    "items": [
+     {
+      "id": "q5.1",
+      "score": 4,
+      "explanation": "Correctly describes moving right while maintaining sorted elements to the left, but does not explicitly state that the current element is inserted into its proper position."
+     },
+     {
+      "id": "q5.2",
+      "score": 5,
+      "explanation": "Correctly explains finding the minimum remaining value, swapping it into the current front position, and continuing to the right."
+     },
+     {
+      "id": "q5.3",
+      "score": 5,
+      "explanation": "Correctly gives linear O(n) operations and identifies an already sorted list as the best case."
+     },
+     {
+      "id": "q5.4",
+      "score": 0,
+      "explanation": "Gives merge sort's running time rather than its recursion base case: an array of size 1 (or 2)."
+     }
+    ],
+    "feedback": "Q1\u2013Q3 show a good understanding, with Q1 slightly less precise than the reference. Q4 answers a different question and needs the recursive base case.",
+    "usedMetadata": [],
+    "total": 14
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q5.1",
+      "score": 5,
+      "explanation": "The answer correctly describes processing values from left to right and placing each new value appropriately among the sorted elements to its left."
+     },
+     {
+      "id": "q5.2",
+      "score": 5,
+      "explanation": "The answer correctly identifies finding the minimum remaining value, swapping it into the current front position, and continuing to the right."
+     },
+     {
+      "id": "q5.3",
+      "score": 5,
+      "explanation": "The answer gives both required components: linear O(n) best-case work and an already sorted list, matching the accepted reference."
+     },
+     {
+      "id": "q5.4",
+      "score": 0,
+      "explanation": "O(n log n) is merge sort\u2019s running time, not its recursion base case; the required base case is an array of size 1 (or 2)."
+     }
+    ],
+    "feedback": "Q1\u2013Q3 accurately capture the required ideas. Q4 answers a different question by giving the algorithm\u2019s complexity rather than its recursive base case.",
+    "usedMetadata": [
+     "q5.3-1",
+     "q5.3-ref-1"
+    ],
+    "total": 15
+   },
+   "gradedAt": "2026-12-02T20:26",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "5-14": {
+   "basic": {
+    "items": [
+     {
+      "id": "q5.1",
+      "score": 5,
+      "explanation": "Correctly states that insertion sort processes elements sequentially and inserts each into its proper position within the already sorted portion."
+     },
+     {
+      "id": "q5.2",
+      "score": 5,
+      "explanation": "Correctly describes repeatedly selecting the smallest remaining element and placing it next in the sorted sequence."
+     },
+     {
+      "id": "q5.3",
+      "score": 5,
+      "explanation": "Correctly identifies an already sorted list as the best case and the operation count as linear in the number of elements, O(n)."
+     },
+     {
+      "id": "q5.4",
+      "score": 5,
+      "explanation": "Correctly identifies a one-element list or array as the base case."
+     }
+    ],
+    "feedback": "All four answers are correct and complete.",
+    "usedMetadata": [],
+    "total": 20
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q5.1",
+      "score": 5,
+      "explanation": "Correctly explains that insertion sort processes elements and inserts each into its proper position within an already sorted portion; the extra detail about the first two elements does not undermine the main idea."
+     },
+     {
+      "id": "q5.2",
+      "score": 5,
+      "explanation": "Correctly describes repeatedly selecting the smallest remaining value and placing it next in the sorted portion until the entire list is sorted."
+     },
+     {
+      "id": "q5.3",
+      "score": 5,
+      "explanation": "Identifies both required components: the best case is an already sorted list, and the work is linear, explicitly stated as proportional to the number of elements and O(n)."
+     },
+     {
+      "id": "q5.4",
+      "score": 5,
+      "explanation": "Correctly gives the base case as a list or array containing only one element."
+     }
+    ],
+    "feedback": "All four answers are correct and complete. The response clearly distinguishes insertion and selection sort, gives both parts of insertion sort\u2019s best-case analysis, and states merge sort\u2019s one-element base case.",
+    "usedMetadata": [
+     "norms-1",
+     "q5.3-ref-1"
+    ],
+    "total": 20
+   },
+   "gradedAt": "2026-12-02T20:26",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "5-15": {
+   "basic": {
+    "items": [
+     {
+      "id": "q5.1",
+      "score": 4,
+      "explanation": "Correctly describes processing elements one at a time and placing each in its proper position, but does not explicitly mention insertion among the already sorted elements to its left."
+     },
+     {
+      "id": "q5.2",
+      "score": 4,
+      "explanation": "Captures the central idea of finding the minimum and placing it in position, but omits that the minimum comes from the remaining unsorted elements and is swapped with the current element."
+     },
+     {
+      "id": "q5.3",
+      "score": 0,
+      "explanation": "Incorrect: the best case requires N operations and occurs when the array is already sorted, not one operation on a two-element list."
+     },
+     {
+      "id": "q5.4",
+      "score": 0,
+      "explanation": "Does not identify the base case: an array of size 1 (or 2). Saying merge sort must run only once is not a correct base-case condition."
+     }
+    ],
+    "feedback": "Q1 and Q2 convey the main sorting ideas but omit some important details. Q3 and Q4 need correction: insertion sort\u2019s best case is N operations on an already sorted array, and merge sort\u2019s recursion stops at an array of size 1 (or 2).",
+    "usedMetadata": [],
+    "total": 8
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q5.1",
+      "score": 5,
+      "explanation": "The answer conveys the reference\u2019s main idea: process elements one at a time and place each into its appropriate position among those already processed."
+     },
+     {
+      "id": "q5.2",
+      "score": 4,
+      "explanation": "The answer correctly identifies selecting the lowest value and placing it in position, but omits the reference\u2019s details about selecting from the remaining elements and swapping with the current element."
+     },
+     {
+      "id": "q5.3",
+      "score": 2,
+      "explanation": "Under the Q3 grading guidance, an answer giving only 1 operation receives limited credit. The two-element example does not establish linear best-case work or identify an already sorted array as the general best case."
+     },
+     {
+      "id": "q5.4",
+      "score": 0,
+      "explanation": "The answer does not identify the required base case: an array of size 1 (or 2). Saying merge sort must occur only once is vague and does not specify when recursion stops."
+     }
+    ],
+    "feedback": "Q1 and Q2 capture the central sorting ideas, with Q2 missing some procedural detail. Q3 needs the general best case\u2014an already sorted array\u2014and linear work such as O(n). Q4 needs the recursion-stopping condition based on subarray size.",
+    "usedMetadata": [
+     "norms-1",
+     "q5.3-1",
+     "q5.3-ref-1"
+    ],
+    "total": 11
+   },
+   "gradedAt": "2026-12-02T20:26",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "5-25": {
+   "basic": {
+    "items": [
+     {
+      "id": "q5.1",
+      "score": 5,
+      "explanation": "Correctly states that insertion sort takes items one by one and places each in its correct position within the already-sorted portion."
+     },
+     {
+      "id": "q5.2",
+      "score": 5,
+      "explanation": "Correctly describes selection sort: repeatedly selecting an extremum and placing it in its final position. Selecting the maximum from right to left is equivalent to the reference's minimum-from-left approach."
+     },
+     {
+      "id": "q5.3",
+      "score": 0,
+      "explanation": "Does not give the required N operations or identify an already-sorted array as the best case; discussing arrays of one or two items does not answer either part."
+     },
+     {
+      "id": "q5.4",
+      "score": 2,
+      "explanation": "The phrase 'nothing else to sort' gestures toward a trivially sorted subarray, but the answer never specifies the base-case size of 1 (or 2) and instead focuses on recombining halves."
+     }
+    ],
+    "feedback": "Q1 and Q2 accurately capture the algorithms' main ideas. Q3 misses both required facts, while Q4 is only a vague approximation of the merge-sort base case.",
+    "usedMetadata": [],
+    "total": 12
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q5.1",
+      "score": 5,
+      "explanation": "Correctly states that insertion sort takes items one by one and places each into its correct position within the already sorted portion."
+     },
+     {
+      "id": "q5.2",
+      "score": 5,
+      "explanation": "Correctly describes selection sort using the equivalent variant of repeatedly selecting the largest remaining item and placing it at the end of the unsorted portion."
+     },
+     {
+      "id": "q5.3",
+      "score": 1,
+      "explanation": "Discusses trivial one- and two-item inputs but gives neither the required linear operation count nor the already-sorted-array best case identified in the rubric."
+     },
+     {
+      "id": "q5.4",
+      "score": 3,
+      "explanation": "Conveys that recursion stops when a half has nothing further to sort, but does not explicitly identify the base case as an array of size 1 (or 2)."
+     }
+    ],
+    "feedback": "Q1 and Q2 accurately describe the algorithms. Q3 misses both required components of the best-case answer, while Q4 gives the general stopping idea but needs the explicit subarray size.",
+    "usedMetadata": [
+     "norms-1",
+     "q5.3-ref-1"
+    ],
+    "total": 14
+   },
+   "gradedAt": "2026-12-02T20:26",
+   "mode": "replay",
+   "metadataUsed": true
+  }
+ }
+}

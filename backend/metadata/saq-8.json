@@ -1,0 +1,150 @@
+{
+  "assignment": "saq-8",
+  "generatedFrom": {
+    "split": "backend/split.json",
+    "chunks": [
+      1
+    ],
+    "run": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-8-train-baseline",
+    "grader": "basic",
+    "method": "calibrate.py generate",
+    "model": "fireworks:kimi-k3p1-pro",
+    "date": "2026-12-02T20:34",
+    "targets": [
+      "q8.6",
+      "q8.7",
+      "q8.3",
+      "q8.4"
+    ]
+  },
+  "notes": [
+    {
+      "id": "norms-1",
+      "criterion": null,
+      "round": 1,
+      "note": "Course norms: the raters in this course scored in the middle of the scale. Across 22 past submissions the mean total was 25 out of 30, with a range of 20 to 28.5. The top score of 5 was given in 25% to 100% of ratings depending on the item. Most common score per item: Q1 5, Q2 5, Q3 4, Q4 4, Q6 5, Q7 4. When torn between two levels, the raters chose the higher one.",
+      "evidence": "Computed from the human score distribution of 22 submissions."
+    },
+    {
+      "id": "q8.6-1",
+      "criterion": "q8.6",
+      "round": 1,
+      "note": "Q6: Full credit (5) was given for clearly stating that infix expressions are converted to postfix, even when the answer never explicitly said that the postfix expression was then evaluated; adding evaluation, stack use, an example, or precedence detail also earned 5. A clear description of evaluating a postfix expression with a stack but no conversion step earned 4, while vague or confused references to postfix notation, stacks, or evaluation order generally received 3–4, occasionally 5 from the more lenient rater. Parentheses-only answers received low partial credit, usually 1–3 with an occasional 4 for a plausible example, and an irrelevant pointer/memory answer split 0/3. The reference’s two-step wording was not required verbatim, and omission of the explicit evaluation step alone did not warrant a deduction.",
+      "evidence": "Six conversion-only or conversion-plus-detail responses that omitted explicit evaluation all received 5/5 (12 full-credit ratings), while the postfix-stack-evaluation-only response received 4/4 and the two bare postfix-notation responses each split 5/3."
+    },
+    {
+      "id": "q8.7-1",
+      "criterion": "q8.7",
+      "round": 1,
+      "note": "Q7: Full credit was given for a pop-and-compare search together with saving or restoring the removed elements; explicitly naming a second stack was not necessary. Popping until the target was found without any restoration generally earned 3–4, while incomplete answers that mentioned tracking popped elements or putting them back could still earn 4–5. Raters did not penalize full-credit answers for incorrect restoration order or an erroneous peek claim. Bare operation lists, push/pop definitions, and generic traversal were handled inconsistently (0–4): one rater often awarded 3–4 for relevant stack content, whereas the other gave 0–2 unless a search procedure was described.",
+      "evidence": "Five responses received 5 from both raters despite three not explicitly naming a second stack; the four responses that only described popping or comparing until the target was found all received 4 from one rater and 3 from the other."
+    },
+    {
+      "id": "q8.3-1",
+      "criterion": "q8.3",
+      "round": 1,
+      "note": "Q3: Consensus 5s required a coherent array implementation that tracked the top and explained both push and pop, typically by incrementing and decrementing an index or count. A 4 covered correct implementations with omissions and even sparse but plausible mechanics; explicit use of “right side” or an explicit statement that the top was at the end was not required. A vague answer that stored the stack in an array and mentioned a boundary element earned 3, whereas an answer with no usable array implementation could receive 1–2. The raters were lenient: fixing the stack’s beginning at the array’s beginning, pushing integers until the array end, or updating a counter on push/pop each received 4 from both raters.",
+      "evidence": "Thirty-five of the 44 rater scores were 4 or 5; among the agreed examples, three sparse array-based answers received 4/4 and one vague array-based answer received 3/3."
+    },
+    {
+      "id": "q8.4-1",
+      "criterion": "q8.4",
+      "round": 1,
+      "note": "Q4: The raters treated the head-based design as the model, not the only acceptable implementation: answers that consistently put the top at the tail and pushed/popped there received substantial credit. Clear answers identifying a linked list, the top, and both insertion and removal at one end generally earned 4–5, while incomplete but workable tail/top descriptions earned about 3–4. Bare pointers, array-based answers, or comments only about growth or filling clustered around 1.5–2.5 overall, and brief but correct head-based answers often received 4 rather than 5.",
+      "evidence": "Of 44 human ratings, 31 were 4 or 5, and the four answers explicitly using the list's end/tail received mean scores of 3.0, 3.5, 3.5, and 4.0."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "q8.6-a5",
+      "criterion": "q8.6",
+      "score": 5,
+      "writer": "8-6",
+      "draft": 1,
+      "span": [
+        283,
+        312
+      ],
+      "comment": "This minimal statement earned full credit because it identifies infix-to-postfix conversion; explicitly describing the later evaluation was not required."
+    },
+    {
+      "id": "q8.7-a5",
+      "criterion": "q8.7",
+      "score": 5,
+      "writer": "8-14",
+      "draft": 1,
+      "span": [
+        1205,
+        1478
+      ],
+      "comment": "This earned 5 because it gives the pop-until-found search and says to push removed elements back; the missing second stack, reversed restoration order, and flawed peek claim did not reduce the score."
+    },
+    {
+      "id": "q8.3-a4",
+      "criterion": "q8.3",
+      "score": 4,
+      "writer": "8-18",
+      "draft": 1,
+      "span": [
+        102,
+        192
+      ],
+      "comment": "This earned 4 because the counter changes provide recognizable push/pop mechanics, despite imprecisely calling N the array size and never explicitly locating the top."
+    },
+    {
+      "id": "q8.3-a3-1",
+      "criterion": "q8.3",
+      "score": 3,
+      "writer": "8-22",
+      "draft": 1,
+      "span": [
+        144,
+        223
+      ],
+      "comment": "This earned 3 for array storage plus a hint about the first element; without top tracking or push/pop mechanics, it did not reach 4."
+    },
+    {
+      "id": "q8.4-a4",
+      "criterion": "q8.4",
+      "score": 4,
+      "writer": "8-3",
+      "draft": 1,
+      "span": [
+        359,
+        472
+      ],
+      "comment": "Both raters gave this a 4 because nodes, head tracking, and push/pop conveyed enough of the implementation despite the missing detail about insertion and removal at the head."
+    }
+  ],
+  "referenceEdits": [
+    {
+      "id": "q8.6-ref-1",
+      "criterion": "q8.6",
+      "round": 1,
+      "text": "Computers evaluate infix expressions by converting them to postfix form and then evaluating the postfix expression, usually with a stack. For grading, a clear statement that infix is converted to postfix earns full credit even without an explicit statement of the subsequent evaluation; answers mentioning only postfix evaluation, stacks, or evaluation order receive partial credit.",
+      "original": "First, they are converted into postfix form, followed by an evaluation of the postfix expression."
+    },
+    {
+      "id": "q8.7-ref-1",
+      "criterion": "q8.7",
+      "round": 1,
+      "text": "Pop elements one at a time and compare each with the target until it is found or the stack is empty. Preserve the removed elements and push them back after the search so that the original stack is restored; a second stack may be used for temporary storage, but it need not be named explicitly. Give partial credit for describing the pop-and-compare search without explaining preservation or restoration.",
+      "original": "Pop all the elements and store them on another stack until the element is found, then push back all the elements on the original stack."
+    },
+    {
+      "id": "q8.3-ref-1",
+      "criterion": "q8.3",
+      "round": 1,
+      "text": "Store the elements in an array with the bottom at a fixed position, normally index 0, and track the top with an index or element count. Push inserts at the top and increments that index or count; pop removes the top element and decrements it, so additions and removals occur at the same end of the array. Full credit is supported by this coherent implementation, including push and pop; correct but incomplete array-based descriptions earn partial credit, and the exact phrases “right side” or “end of the array” are not required.",
+      "original": "Keep the top of the stack toward the end of the array, so the push and pop operations will add or remove elements from the right side of the array."
+    },
+    {
+      "id": "q8.4-ref-1",
+      "criterion": "q8.4",
+      "round": 1,
+      "text": "Use a linked list with a top pointer, and implement push and pop by inserting and removing at the same end. The preferred O(1) implementation keeps top at the head, so push adds a new first node and pop removes it; also accept a consistently explained tail-based implementation. Give partial credit for relevant but incomplete descriptions of nodes, top/head tracking, or push/pop.",
+      "original": "Keep the top of the stack pointing to the head of the linked list, so the push and pop operations will add or remove elements at the beginning of the list."
+    }
+  ],
+  "dropped": []
+}

@@ -1,0 +1,512 @@
+{
+ "assignment": "saq-8",
+ "source": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-8-final-test (ladder, 2026-12-02)",
+ "config": {
+  "assignment": "saq-8",
+  "draft": 1,
+  "writers": [
+   "8-1",
+   "8-7",
+   "8-13",
+   "8-17",
+   "8-26"
+  ],
+  "chunks": [
+   "test"
+  ],
+  "model": "fireworks:kimi-k3p1-pro",
+  "metadata": true,
+  "metadataPath": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/backend/metadata/saq-8.json",
+  "metadataEntries": 14,
+  "both": true,
+  "date": "2026-12-02T20:38"
+ },
+ "summary": {
+  "n": 5,
+  "basic": {
+   "mae": 1.9,
+   "signed": -1.9,
+   "qwk": 0.8846153846153847,
+   "spearman": 1.0,
+   "ci95": {
+    "qwkVsMean": [
+     0.6153846153846154,
+     0.9250535331905781
+    ],
+    "maeVsMean": [
+     0.7,
+     3.2
+    ],
+    "spearmanVsMean": [
+     1.0,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "aligned": {
+   "mae": 1.3,
+   "signed": -0.9,
+   "qwk": 0.9387755102040817,
+   "spearman": 1.0,
+   "ci95": {
+    "qwkVsMean": [
+     0.7236180904522613,
+     0.9592894152479645
+    ],
+    "maeVsMean": [
+     0.5,
+     2.2
+    ],
+    "spearmanVsMean": [
+     1.0,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "humanHuman": {
+   "mae": 4.6,
+   "qwk": 0.43951868271057626,
+   "spearman": 0.9746794344808964
+  }
+ },
+ "results": {
+  "8-1": {
+   "basic": {
+    "items": [
+     {
+      "id": "q8.1",
+      "score": 5,
+      "explanation": "Correctly defines a stack as a data type in which the last element inserted is the first removed, matching the last-in-first-out reference."
+     },
+     {
+      "id": "q8.2",
+      "score": 5,
+      "explanation": "Identifies both required operations, push and pop, and accurately describes their behavior."
+     },
+     {
+      "id": "q8.3",
+      "score": 5,
+      "explanation": "Correctly places the bottom at index 0 and the top at the end, with pushes and pops adding or removing elements there."
+     },
+     {
+      "id": "q8.4",
+      "score": 5,
+      "explanation": "Correctly keeps the top at the head of the linked list and describes adding and removing elements at that end."
+     },
+     {
+      "id": "q8.6",
+      "score": 5,
+      "explanation": "Correctly states that infix expressions are converted to postfix form and then evaluated."
+     },
+     {
+      "id": "q8.7",
+      "score": 3,
+      "explanation": "Correctly describes inspecting and popping elements until the target is found, but omits storing removed elements on another stack and pushing them back to restore the original stack."
+     }
+    ],
+    "feedback": "The first five answers are complete and correct. Q7 has the right search approach but is incomplete because it does not preserve and restore the popped elements.",
+    "usedMetadata": [],
+    "total": 28
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q8.1",
+      "score": 5,
+      "explanation": "Correctly defines a stack as a data type in which the last element inserted is the first removed, fully capturing LIFO behavior."
+     },
+     {
+      "id": "q8.2",
+      "score": 5,
+      "explanation": "Identifies both required operations, push and pop, and accurately describes their effects."
+     },
+     {
+      "id": "q8.3",
+      "score": 5,
+      "explanation": "Gives a coherent array implementation: the bottom is fixed at index 0, the top is tracked, and push/pop increment and decrement that top. This satisfies the accepted implementation without requiring the phrase \u201cright side.\u201d"
+     },
+     {
+      "id": "q8.4",
+      "score": 5,
+      "explanation": "Describes a linked-list implementation with the head as the top, including insertion through pushing and removal of the old head with the head pointer advanced to the next element."
+     },
+     {
+      "id": "q8.6",
+      "score": 5,
+      "explanation": "Clearly states both conversion from infix to postfix and subsequent evaluation, earning full credit under the accepted answer."
+     },
+     {
+      "id": "q8.7",
+      "score": 4,
+      "explanation": "Describes repeatedly inspecting and popping elements until the target is found, but omits preserving and restoring the removed elements. This is a correct search procedure with incomplete restoration, warranting high partial credit."
+     }
+    ],
+    "feedback": "Excellent overall: Q1\u2013Q4 and Q6 are complete and correct. Q7 gives the necessary pop-and-compare search but should also explain saving the removed elements and pushing them back to restore the original stack.",
+    "usedMetadata": [
+     "norms-1",
+     "q8.3-ref-1",
+     "q8.4-ref-1",
+     "q8.6-ref-1",
+     "q8.7-1",
+     "q8.7-ref-1"
+    ],
+    "total": 29
+   },
+   "gradedAt": "2026-12-02T20:38",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "8-7": {
+   "basic": {
+    "items": [
+     {
+      "id": "q8.1",
+      "score": 5,
+      "explanation": "Correctly describes a stack as restricting access to the most recently added item and explicitly states last-in, first-out."
+     },
+     {
+      "id": "q8.2",
+      "score": 5,
+      "explanation": "Correctly identifies both main stack operations, push and pop."
+     },
+     {
+      "id": "q8.3",
+      "score": 5,
+      "explanation": "Correctly describes tracking the top at the end of the array, incrementing the index on push and decrementing it on pop."
+     },
+     {
+      "id": "q8.4",
+      "score": 5,
+      "explanation": "Correctly places the top at the linked list\u2019s head and restricts additions and removals to the beginning."
+     },
+     {
+      "id": "q8.6",
+      "score": 4,
+      "explanation": "Correctly states that infix expressions are converted to postfix using stacks, but does not explicitly mention the subsequent evaluation of the postfix expression."
+     },
+     {
+      "id": "q8.7",
+      "score": 5,
+      "explanation": "Correctly describes popping and checking elements, storing them on a second stack, and restoring them to preserve their order."
+     }
+    ],
+    "feedback": "Strong answers overall. Q6 would be complete with an explicit statement that the resulting postfix expression is then evaluated.",
+    "usedMetadata": [],
+    "total": 29
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q8.1",
+      "score": 5,
+      "explanation": "Correctly defines a stack as a data structure with last-in, first-out behavior and no random access."
+     },
+     {
+      "id": "q8.2",
+      "score": 5,
+      "explanation": "Correctly identifies both main stack operations, push and pop, with accurate descriptions."
+     },
+     {
+      "id": "q8.3",
+      "score": 5,
+      "explanation": "Meets the accepted array implementation: a pointer tracks the last item, incrementing on push and decrementing on pop, so both operations occur at the top."
+     },
+     {
+      "id": "q8.4",
+      "score": 5,
+      "explanation": "Correctly describes a linked-list implementation with the top at the head and both insertion and removal at the beginning."
+     },
+     {
+      "id": "q8.6",
+      "score": 5,
+      "explanation": "Clearly states that infix expressions are converted to postfix using stacks; under the accepted reference, explicitly describing the subsequent evaluation is not required."
+     },
+     {
+      "id": "q8.7",
+      "score": 5,
+      "explanation": "Fully describes popping and comparing elements, preserving them on another stack, and restoring them to the original stack afterward."
+     }
+    ],
+    "feedback": "All six answers are correct and complete. The implementations and search procedure are clearly explained, and the postfix-conversion answer satisfies the full-credit standard.",
+    "usedMetadata": [
+     "q8.3-ref-1",
+     "q8.4-ref-1",
+     "q8.6-ref-1",
+     "q8.7-ref-1"
+    ],
+    "total": 30
+   },
+   "gradedAt": "2026-12-02T20:38",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "8-13": {
+   "basic": {
+    "items": [
+     {
+      "id": "q8.1",
+      "score": 5,
+      "explanation": "Correctly describes a stack as a list-like structure where elements are added and removed only at the top, capturing the reference\u2019s last-in-first-out behavior."
+     },
+     {
+      "id": "q8.2",
+      "score": 5,
+      "explanation": "Correctly identifies both main stack operations, pop and push, matching the reference."
+     },
+     {
+      "id": "q8.3",
+      "score": 1,
+      "explanation": "Mentions creating an array, but the proposed pointers and stacking do not explain keeping the top at the array\u2019s end and pushing or popping from the right side as required by the reference."
+     },
+     {
+      "id": "q8.4",
+      "score": 2,
+      "explanation": "Correctly suggests a node-based linked list, but omits the essential reference details: the top must point to the head, with push and pop performed at the beginning."
+     },
+     {
+      "id": "q8.6",
+      "score": 0,
+      "explanation": "The response about a leading term does not describe converting an infix expression to postfix form and then evaluating the postfix expression."
+     },
+     {
+      "id": "q8.7",
+      "score": 1,
+      "explanation": "Mentions traversal and popping, but does not specify storing popped elements on another stack and restoring them afterward; automatic pointers are not a valid stack-only solution under the reference."
+     }
+    ],
+    "feedback": "Q1 and Q2 are fully correct. Q3 and Q4 show limited relevant knowledge but miss the key implementation details. Q6 is incorrect, and Q7 lacks the temporary-stack and restoration steps needed to search while preserving the original stack.",
+    "usedMetadata": [],
+    "total": 14
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q8.1",
+      "score": 4,
+      "explanation": "Identifies a stack as storage accessed only at the top, which implies its essential behavior, but does not explicitly state last-in-first-out ordering."
+     },
+     {
+      "id": "q8.2",
+      "score": 5,
+      "explanation": "Correctly names both required stack operations: push and pop."
+     },
+     {
+      "id": "q8.3",
+      "score": 2,
+      "explanation": "Mentions an array, but the pointers to list items do not provide a usable array implementation with top tracking and push/pop mechanics, warranting low partial credit under the rubric guidance."
+     },
+     {
+      "id": "q8.4",
+      "score": 2,
+      "explanation": "Correctly suggests a node-based linked list, but omits the top/head pointer and insertion and removal through push and pop; this fits partial credit for a bare pointer description."
+     },
+     {
+      "id": "q8.6",
+      "score": 0,
+      "explanation": "The response about a leading term does not mention conversion to postfix or evaluation of a postfix expression."
+     },
+     {
+      "id": "q8.7",
+      "score": 2,
+      "explanation": "Suggests traversal and removing the target, but gives no clear pop-and-compare stack search or preservation and restoration of removed elements; the automatic pointer alternative is not a valid stack search procedure."
+     }
+    ],
+    "feedback": "Q2 is fully correct, and Q1 captures most of the stack concept. The implementation answers need clearer top tracking and push/pop mechanics; Q6 is unrelated, and Q7 needs a sequential pop-and-compare search with restoration of the stack.",
+    "usedMetadata": [
+     "norms-1",
+     "q8.3-1",
+     "q8.3-ref-1",
+     "q8.4-1",
+     "q8.4-ref-1",
+     "q8.6-1",
+     "q8.6-ref-1",
+     "q8.7-1",
+     "q8.7-ref-1"
+    ],
+    "total": 15
+   },
+   "gradedAt": "2026-12-02T20:38",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "8-17": {
+   "basic": {
+    "items": [
+     {
+      "id": "q8.1",
+      "score": 5,
+      "explanation": "Correctly identifies a stack as storing elements with last-in-first-out (LIFO) behavior."
+     },
+     {
+      "id": "q8.2",
+      "score": 5,
+      "explanation": "Correctly names both main stack operations: push and pop."
+     },
+     {
+      "id": "q8.3",
+      "score": 5,
+      "explanation": "Correctly places the bottom at index 0 and the top toward the array's end, with the top index incremented on push; this supports adding and removing elements at the right side."
+     },
+     {
+      "id": "q8.4",
+      "score": 2,
+      "explanation": "Mentions linked-list nodes and pointers but does not explain that the top should point to the head or that push and pop occur at the beginning of the list."
+     },
+     {
+      "id": "q8.6",
+      "score": 5,
+      "explanation": "Correctly states both required steps: convert the infix expression to postfix, then evaluate the postfix expression."
+     },
+     {
+      "id": "q8.7",
+      "score": 2,
+      "explanation": "Correctly identifies repeated popping to search the stack, but omits storing popped elements on another stack and pushing them back to restore the original stack."
+     }
+    ],
+    "feedback": "Strong answers overall. The list implementation and stack-search answer need more detail about where operations occur and how removed elements are preserved and restored.",
+    "usedMetadata": [],
+    "total": 24
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q8.1",
+      "score": 5,
+      "explanation": "Correctly defines a stack as an element-storing ADT with last-in, first-out behavior, matching the reference."
+     },
+     {
+      "id": "q8.2",
+      "score": 5,
+      "explanation": "Identifies both required stack operations: push and pop."
+     },
+     {
+      "id": "q8.3",
+      "score": 4,
+      "explanation": "Gives a workable array implementation with the bottom at index 0, top tracking, and incrementing on push, but omits pop and its decrement/removal mechanics; this is correct but incomplete under the rubric."
+     },
+     {
+      "id": "q8.4",
+      "score": 2,
+      "explanation": "Mentions linked-list nodes and next pointers, but does not identify a top/head pointer or explain insertion and removal at the same end; the rubric assigns low partial credit to bare pointer descriptions."
+     },
+     {
+      "id": "q8.6",
+      "score": 5,
+      "explanation": "Clearly states both infix-to-postfix conversion and subsequent evaluation of the postfix expression, fully matching the accepted answer."
+     },
+     {
+      "id": "q8.7",
+      "score": 4,
+      "explanation": "Describes using pop to search through the stack until finding the element, but omits preserving and restoring removed elements; the rubric awards partial credit for pop-and-compare search without restoration."
+     }
+    ],
+    "feedback": "Strong answers on stack fundamentals and expression evaluation. The array implementation needs pop mechanics, the linked-list answer needs top/head tracking and same-end push/pop, and the stack search should preserve and restore removed elements.",
+    "usedMetadata": [
+     "norms-1",
+     "q8.3-1",
+     "q8.3-ref-1",
+     "q8.4-1",
+     "q8.4-ref-1",
+     "q8.6-ref-1",
+     "q8.7-1",
+     "q8.7-ref-1"
+    ],
+    "total": 25
+   },
+   "gradedAt": "2026-12-02T20:38",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "8-26": {
+   "basic": {
+    "items": [
+     {
+      "id": "q8.1",
+      "score": 5,
+      "explanation": "Correctly defines a stack as a container/data structure with last-in-first-out behavior and insertion/removal at one end."
+     },
+     {
+      "id": "q8.2",
+      "score": 5,
+      "explanation": "Correctly identifies push and pop and accurately describes both operations."
+     },
+     {
+      "id": "q8.3",
+      "score": 4,
+      "explanation": "Correctly describes storing elements in an array and tracking the top with an index, but does not explicitly state that push and pop add/remove elements at the array's right end."
+     },
+     {
+      "id": "q8.4",
+      "score": 2,
+      "explanation": "Identifies a linked list as the implementation structure, but omits the key method: keeping the top at the head and pushing/popping at the beginning."
+     },
+     {
+      "id": "q8.6",
+      "score": 3,
+      "explanation": "Explains infix and postfix notation and notes postfix's role in computer evaluation, but does not clearly state the required sequence of converting infix to postfix and then evaluating it."
+     },
+     {
+      "id": "q8.7",
+      "score": 1,
+      "explanation": "Names relevant stack operations but gives no search procedure, temporary stack, or restoration of the original stack."
+     }
+    ],
+    "feedback": "Q1 and Q2 are complete. Q3 is mostly correct but needs the array-end push/pop detail. Q4, Q6, and Q7 omit central parts of the reference answers, especially the linked-list head operations, the convert-then-evaluate sequence, and the temporary-stack search algorithm.",
+    "usedMetadata": [],
+    "total": 20
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q8.1",
+      "score": 5,
+      "explanation": "Correctly defines a stack as a container that stores elements and operates last-in, first-out, with insertion and removal at one end."
+     },
+     {
+      "id": "q8.2",
+      "score": 5,
+      "explanation": "Identifies both required operations, push and pop, and accurately explains what each does."
+     },
+     {
+      "id": "q8.3",
+      "score": 4,
+      "explanation": "Gives a workable array implementation with an integer tracking the top element\u2019s index, but omits the push/pop mechanics of inserting, removing, and updating that index. This fits the metadata\u2019s partial-credit level for a correct but incomplete implementation."
+     },
+     {
+      "id": "q8.4",
+      "score": 2,
+      "explanation": "Mentions using a linked list and its flexible capacity, but gives no top/head pointer or insertion and removal procedure. Under the Q4 guidance, comments primarily about growth receive low partial credit."
+     },
+     {
+      "id": "q8.6",
+      "score": 4,
+      "explanation": "Clearly explains postfix notation and connects it to computer evaluation, but never states the key step that infix expressions are converted to postfix. The Q6 metadata assigns partial credit around this level for postfix evaluation discussion without conversion."
+     },
+     {
+      "id": "q8.7",
+      "score": 1,
+      "explanation": "Lists potentially relevant stack operations but describes no pop-and-compare search, temporary preservation, or restoration. A bare operation list earns at most minimal credit under the Q7 guidance."
+     }
+    ],
+    "feedback": "Q1 and Q2 are complete. Q3 has useful array and top-index mechanics but needs push/pop details; Q4 needs an actual linked-list implementation. Q6 should explicitly state infix-to-postfix conversion, and Q7 needs a search procedure that preserves and restores removed elements.",
+    "usedMetadata": [
+     "norms-1",
+     "q8.3-1",
+     "q8.3-ref-1",
+     "q8.4-1",
+     "q8.4-ref-1",
+     "q8.6-1",
+     "q8.6-ref-1",
+     "q8.7-1",
+     "q8.7-ref-1"
+    ],
+    "total": 21
+   },
+   "gradedAt": "2026-12-02T20:38",
+   "mode": "replay",
+   "metadataUsed": true
+  }
+ }
+}

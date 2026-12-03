@@ -1,0 +1,528 @@
+{
+ "assignment": "saq-4",
+ "source": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-4-final-test (ladder, 2026-12-02)",
+ "config": {
+  "assignment": "saq-4",
+  "draft": 1,
+  "writers": [
+   "4-2",
+   "4-3",
+   "4-10",
+   "4-20",
+   "4-25",
+   "4-28"
+  ],
+  "chunks": [
+   "test"
+  ],
+  "model": "fireworks:kimi-k3p1-pro",
+  "metadata": true,
+  "metadataPath": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/backend/metadata/saq-4.json",
+  "metadataEntries": 15,
+  "both": true,
+  "date": "2026-12-02T20:24"
+ },
+ "summary": {
+  "n": 6,
+  "basic": {
+   "mae": 3.4166666666666665,
+   "signed": -3.4166666666666665,
+   "qwk": 0.38888888888888895,
+   "spearman": 0.898645105261295,
+   "ci95": {
+    "qwkVsMean": [
+     0.02547770700636931,
+     0.5844155844155844
+    ],
+    "maeVsMean": [
+     1.9166666666666667,
+     5.333333333333333
+    ],
+    "spearmanVsMean": [
+     0.3178208630818641,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "aligned": {
+   "mae": 1.25,
+   "signed": -0.9166666666666666,
+   "qwk": 0.7457627118644068,
+   "spearman": 1.0,
+   "ci95": {
+    "qwkVsMean": [
+     0.3119266055045872,
+     0.9090909090909091
+    ],
+    "maeVsMean": [
+     0.5,
+     2.25
+    ],
+    "spearmanVsMean": [
+     1.0,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "humanHuman": {
+   "mae": 3.1666666666666665,
+   "qwk": 0.08080808080808088,
+   "spearman": 0.24253562503633297
+  }
+ },
+ "results": {
+  "4-2": {
+   "basic": {
+    "items": [
+     {
+      "id": "q4.1",
+      "score": 5,
+      "explanation": "Identifies both methods: specifying the size in the declaration (using a constant) and using an initializer list."
+     },
+     {
+      "id": "q4.2",
+      "score": 4,
+      "explanation": "Correctly identifies the null terminating character as the key distinction, but frames it solely as something the programmer must manually provide rather than noting the null element added at the end."
+     },
+     {
+      "id": "q4.3",
+      "score": 5,
+      "explanation": "Correctly states that arrays are passed to functions by reference."
+     },
+     {
+      "id": "q4.4",
+      "score": 5,
+      "explanation": "Correctly explains that a static array is initialized only once and persists after the function terminates, matching its program lifetime."
+     },
+     {
+      "id": "q4.5",
+      "score": 5,
+      "explanation": "Correctly states that all dimensions except the first must be specified."
+     }
+    ],
+    "feedback": "Strong answers overall. Q2 captures the essential null-terminator distinction but could more precisely describe how the null element is added.",
+    "usedMetadata": [],
+    "total": 24
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q4.1",
+      "score": 5,
+      "explanation": "Identifies both accepted methods: sizing through an initializer list and explicitly specifying the size in the declaration with a constant variable."
+     },
+     {
+      "id": "q4.2",
+      "score": 5,
+      "explanation": "Explicitly explains the character array\u2019s required null terminator and contrasts this with the string type, while also correctly noting the array-capacity requirement."
+     },
+     {
+      "id": "q4.3",
+      "score": 5,
+      "explanation": "Directly states the required mechanism: arrays are passed to functions by reference."
+     },
+     {
+      "id": "q4.4",
+      "score": 5,
+      "explanation": "Clearly conveys one-time creation/initialization and persistence after the function terminates, capturing the essential static-storage distinction."
+     },
+     {
+      "id": "q4.5",
+      "score": 5,
+      "explanation": "States the general rule exactly: all dimensions except the first must be specified."
+     }
+    ],
+    "feedback": "All five answers are correct and complete. The explanations use clear wording and include the key distinctions and mechanisms required for full credit.",
+    "usedMetadata": [
+     "q4.1-ref-1",
+     "q4.2-ref-1",
+     "q4.3-ref-1",
+     "q4.4-ref-1"
+    ],
+    "total": 25
+   },
+   "gradedAt": "2026-12-02T20:24",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "4-3": {
+   "basic": {
+    "items": [
+     {
+      "id": "q4.1",
+      "score": 0,
+      "explanation": "The response discusses passing lengths and using vectors, but omits both accepted methods: specifying length in the array declaration or using an initializer list."
+     },
+     {
+      "id": "q4.2",
+      "score": 5,
+      "explanation": "Correctly states that character-array strings end with a null character, capturing the main distinction in the reference answer."
+     },
+     {
+      "id": "q4.3",
+      "score": 5,
+      "explanation": "Explicitly and correctly states that arrays are passed by reference; the additional notes do not detract from the answer."
+     },
+     {
+      "id": "q4.4",
+      "score": 3,
+      "explanation": "Correctly explains one-time initialization when the declaration is first encountered and zero-initialization, but omits that static arrays persist for the program's lifetime and includes an inaccurate claim about non-static arrays."
+     },
+     {
+      "id": "q4.5",
+      "score": 0,
+      "explanation": "Does not provide the required rule that all dimensions except the first must be specified."
+     }
+    ],
+    "feedback": "Q2 and Q3 are fully correct. Q4 is partially correct but incomplete and contains an inaccurate extra claim. Q1 and Q5 do not answer the asked questions.",
+    "usedMetadata": [],
+    "total": 13
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q4.1",
+      "score": 1,
+      "explanation": "The response discusses passing a length and using a vector, but identifies neither declaration-based sizing nor initializer-list sizing. It receives minimal credit only for related array-size terminology."
+     },
+     {
+      "id": "q4.2",
+      "score": 5,
+      "explanation": "It explicitly states the required distinction that character-array strings end with a null character and contrasts this with declaring a string object."
+     },
+     {
+      "id": "q4.3",
+      "score": 5,
+      "explanation": "It directly states that arrays are passed by reference, which is the required mechanism; the additional notes do not undermine that answer."
+     },
+     {
+      "id": "q4.4",
+      "score": 5,
+      "explanation": "It correctly explains one-time initialization when a static local array's declaration is first encountered and adds accurate zero-initialization details. The final claim about non-static arrays is incorrect, but the central static-array distinction is clearly conveyed."
+     },
+     {
+      "id": "q4.5",
+      "score": 1,
+      "explanation": "It never states that all dimensions except the first must be specified. Saying that it depends and that multidimensional arrays can have more than two dimensions is relevant but does not answer the question."
+     }
+    ],
+    "feedback": "Q2\u2013Q4 contain the key required ideas. Q1 does not give either accepted array-sizing method, and Q5 omits the dimension-specification rule.",
+    "usedMetadata": [
+     "norms-1",
+     "q4.1-ref-1",
+     "q4.2-ref-1",
+     "q4.3-ref-1",
+     "q4.4-ref-1",
+     "q4.5-1"
+    ],
+    "total": 17
+   },
+   "gradedAt": "2026-12-02T20:24",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "4-10": {
+   "basic": {
+    "items": [
+     {
+      "id": "q4.1",
+      "score": 2,
+      "explanation": "The response partially matches the rubric by describing size specification in the declaration, but 'setting array elements with calculations' does not identify an initializer list."
+     },
+     {
+      "id": "q4.2",
+      "score": 5,
+      "explanation": "The response correctly states that character-array strings include a terminating null character, matching the reference distinction."
+     },
+     {
+      "id": "q4.3",
+      "score": 5,
+      "explanation": "The response explicitly states that arrays are passed by reference and adds accurate supporting details."
+     },
+     {
+      "id": "q4.4",
+      "score": 2,
+      "explanation": "Zero-initialization is a valid distinction, but the response omits the reference's main point: static arrays persist for the program's lifetime and are initialized only once."
+     },
+     {
+      "id": "q4.5",
+      "score": 5,
+      "explanation": "Requiring the sizes of subsequent dimensions correctly means all dimensions except the first must be specified; the explanation is also accurate."
+     }
+    ],
+    "feedback": "Q2, Q3, and Q5 are fully correct. Q1 needs the initializer-list method, and Q4 should focus on static storage lifetime and one-time initialization.",
+    "usedMetadata": [],
+    "total": 19
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q4.1",
+      "score": 3,
+      "explanation": "The response identifies declaration-based sizing with a constant variable, but \u201csetting array elements with calculations\u201d does not clearly identify initializer-list sizing. This earns substantial partial credit under the Q1 guidance."
+     },
+     {
+      "id": "q4.2",
+      "score": 5,
+      "explanation": "The response explicitly states that a character-array string contains a terminating null character, satisfying the full-credit requirement."
+     },
+     {
+      "id": "q4.3",
+      "score": 5,
+      "explanation": "The response explicitly states that arrays are passed by reference and accurately adds that the array name is supplied without brackets and its size is normally passed separately."
+     },
+     {
+      "id": "q4.4",
+      "score": 4,
+      "explanation": "The response correctly distinguishes zero-initialization of static arrays from automatic local arrays, but it omits static storage duration, one-time initialization, and persistence across calls. The Q4 guidance awards partial credit of 4 for zero-initialization alone."
+     },
+     {
+      "id": "q4.5",
+      "score": 5,
+      "explanation": "Requiring the sizes of subsequent dimensions correctly states that all dimensions except the first must be specified, and the explanation about skipping elements supports that rule."
+     }
+    ],
+    "feedback": "Strong answers overall. Q2, Q3, and Q5 are complete; Q4 is correct but limited to zero-initialization. Q1 needs the second distinct method: letting an initializer list determine the array\u2019s size.",
+    "usedMetadata": [
+     "q4.1-ref-1",
+     "q4.1-a3",
+     "q4.2-ref-1",
+     "q4.3-ref-1",
+     "q4.4-ref-1",
+     "q4.5-1"
+    ],
+    "total": 22
+   },
+   "gradedAt": "2026-12-02T20:24",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "4-20": {
+   "basic": {
+    "items": [
+     {
+      "id": "q4.1",
+      "score": 5,
+      "explanation": "Correctly identifies both methods: specifying the length within the declaration brackets or using an initializer list."
+     },
+     {
+      "id": "q4.2",
+      "score": 0,
+      "explanation": "Does not identify the reference answer\u2019s main distinction: character-array strings have a null terminator added at the end. Accessing and manipulating individual characters is not the requested difference."
+     },
+     {
+      "id": "q4.3",
+      "score": 3,
+      "explanation": "Correctly describes passing the array name without brackets and commonly passing its size separately, but omits the central point that arrays are passed by reference."
+     },
+     {
+      "id": "q4.4",
+      "score": 5,
+      "explanation": "Correctly explains that a static array persists after the function ends, while a nonstatic local array is created and initialized on each call; this captures the reference answer\u2019s lifetime and initialization distinction."
+     },
+     {
+      "id": "q4.5",
+      "score": 5,
+      "explanation": "Matches the reference answer: all dimensions except the first must be specified."
+     }
+    ],
+    "feedback": "Q1, Q4, and Q5 are complete. Q2 misses the null-terminator distinction, and Q3 gives useful calling syntax but should explicitly state that arrays are passed by reference.",
+    "usedMetadata": [],
+    "total": 18
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q4.1",
+      "score": 5,
+      "explanation": "Gives both accepted methods: specifying the size within the declaration brackets and letting an initializer list determine it."
+     },
+     {
+      "id": "q4.2",
+      "score": 1,
+      "explanation": "The claim about accessing and manipulating individual characters does not identify the main distinction and omits null termination or another concrete difference such as fixed capacity versus resizable length."
+     },
+     {
+      "id": "q4.3",
+      "score": 4,
+      "explanation": "Accurately describes passing the array name and its size as arguments, but does not state the reference/starting-address mechanism required for full credit."
+     },
+     {
+      "id": "q4.4",
+      "score": 5,
+      "explanation": "Clearly explains that a static array persists after the function ends, while an ordinary local array is created and initialized again on each call."
+     },
+     {
+      "id": "q4.5",
+      "score": 5,
+      "explanation": "States the general rule exactly: all dimensions except the first must be specified."
+     }
+    ],
+    "feedback": "Strong answers overall. Q1, Q4, and Q5 are complete, and Q3 accurately describes the call mechanics but should mention that arrays are passed by reference via their starting address. Q2 needs a meaningful distinction, ideally the character array\u2019s terminating null element.",
+    "usedMetadata": [
+     "q4.1-ref-1",
+     "q4.2-ref-1",
+     "q4.3-ref-1",
+     "q4.4-ref-1",
+     "q4.5-1"
+    ],
+    "total": 20
+   },
+   "gradedAt": "2026-12-02T20:24",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "4-25": {
+   "basic": {
+    "items": [
+     {
+      "id": "q4.1",
+      "score": 5,
+      "explanation": "Correctly identifies both methods: specifying the size in the declaration (using a constant) and using an initializer list."
+     },
+     {
+      "id": "q4.2",
+      "score": 5,
+      "explanation": "Correctly states that a character-array string has an additional null termination element."
+     },
+     {
+      "id": "q4.3",
+      "score": 5,
+      "explanation": "Correctly answers that arrays are passed by reference; the spelling error does not affect correctness."
+     },
+     {
+      "id": "q4.4",
+      "score": 5,
+      "explanation": "Correctly explains that static arrays exist for the program\u2019s duration and are initialized when first encountered, and adds the valid detail about default zero initialization. The extra statement about constants does not undermine the answer."
+     },
+     {
+      "id": "q4.5",
+      "score": 0,
+      "explanation": "Incorrect: all dimensions except the first must be specified, not just one dimension."
+     }
+    ],
+    "feedback": "Q1\u2013Q4 are correct and complete. Q5 needs correction: when passing a multidimensional array, specify every dimension except the first.",
+    "usedMetadata": [],
+    "total": 20
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q4.1",
+      "score": 5,
+      "explanation": "The response identifies both required methods: initializer-list sizing and explicit declaration sizing with a constant variable."
+     },
+     {
+      "id": "q4.2",
+      "score": 5,
+      "explanation": "It correctly states that a character-array string has an extra terminating null element, unlike a string-type string requiring no explicit terminator."
+     },
+     {
+      "id": "q4.3",
+      "score": 5,
+      "explanation": "It explicitly gives the required mechanism: arrays are passed by reference."
+     },
+     {
+      "id": "q4.4",
+      "score": 5,
+      "explanation": "It correctly explains that a static array exists for the program\u2019s duration and is initialized when its declaration is first encountered; the zero-initialization detail is also correct."
+     },
+     {
+      "id": "q4.5",
+      "score": 1,
+      "explanation": "\u201cOne\u201d is an incorrect but minimally relevant attempt; the rule is that all dimensions except the first must be specified."
+     }
+    ],
+    "feedback": "Q1\u2013Q4 are correct and complete. Q5 needs the general rule: specify every dimension except the first when passing a multidimensional array.",
+    "usedMetadata": [
+     "q4.1-ref-1",
+     "q4.2-ref-1",
+     "q4.3-ref-1",
+     "q4.4-ref-1",
+     "q4.5-1"
+    ],
+    "total": 21
+   },
+   "gradedAt": "2026-12-02T20:24",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "4-28": {
+   "basic": {
+    "items": [
+     {
+      "id": "q4.1",
+      "score": 5,
+      "explanation": "Correctly identifies both methods: specifying the size in the declaration and determining it from an initializer list."
+     },
+     {
+      "id": "q4.2",
+      "score": 1,
+      "explanation": "The statements about `string` being a class and the other being a character array are generally correct, but the answer omits the reference\u2019s main distinction: the null terminator added to a character-array string."
+     },
+     {
+      "id": "q4.3",
+      "score": 5,
+      "explanation": "Correctly states that arrays are passed by reference."
+     },
+     {
+      "id": "q4.4",
+      "score": 4,
+      "explanation": "Correctly explains that a static array persists for the program\u2019s lifetime while a nonstatic local array exists only within its scope. It does not explicitly mention the reference\u2019s point that static initialization occurs only once, and 'allocated when the program starts' is less precise."
+     },
+     {
+      "id": "q4.5",
+      "score": 5,
+      "explanation": "Correctly states that one fewer than the total number of dimensions must be specified, equivalent to specifying all dimensions except the first."
+     }
+    ],
+    "feedback": "Q1, Q3, and Q5 are fully correct. Q4 captures the essential lifetime distinction but could mention one-time initialization more precisely. Q2 needs the key point that character-array strings include a terminating null element.",
+    "usedMetadata": [],
+    "total": 20
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q4.1",
+      "score": 5,
+      "explanation": "Correctly identifies both methods: explicitly specifying the size in the declaration and letting an initializer list determine the size."
+     },
+     {
+      "id": "q4.2",
+      "score": 4,
+      "explanation": "Gives a concrete, relevant class-versus-character-array distinction, but omits the null-termination difference required for full credit."
+     },
+     {
+      "id": "q4.3",
+      "score": 5,
+      "explanation": "Explicitly and correctly states that arrays are passed by reference."
+     },
+     {
+      "id": "q4.4",
+      "score": 5,
+      "explanation": "Clearly explains that a static array persists for the program\u2019s lifetime, while a nonstatic local array is created and destroyed with its scope."
+     },
+     {
+      "id": "q4.5",
+      "score": 5,
+      "explanation": "\u201cOne less than the total number of dimensions\u201d is equivalent to specifying all dimensions except the first."
+     }
+    ],
+    "feedback": "Excellent responses overall. Q1, Q3, Q4, and Q5 are fully correct. Q2 provides a valid distinction but would be complete with an explanation that character-array strings require a terminating null element, whereas the string type manages this without explicit programmer action.",
+    "usedMetadata": [
+     "q4.1-ref-1",
+     "q4.2-ref-1",
+     "q4.3-ref-1",
+     "q4.4-ref-1",
+     "q4.5-1"
+    ],
+    "total": 24
+   },
+   "gradedAt": "2026-12-02T20:24",
+   "mode": "replay",
+   "metadataUsed": true
+  }
+ }
+}

@@ -1,0 +1,135 @@
+{
+  "assignment": "saq-9",
+  "generatedFrom": {
+    "split": "backend/split.json",
+    "chunks": [
+      1
+    ],
+    "run": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-9-train-baseline",
+    "grader": "basic",
+    "method": "calibrate.py generate",
+    "model": "fireworks:kimi-k3p1-pro",
+    "date": "2026-12-02T20:39",
+    "targets": [
+      "q9.3",
+      "q9.4",
+      "q9.2"
+    ]
+  },
+  "notes": [
+    {
+      "id": "norms-1",
+      "criterion": null,
+      "round": 1,
+      "note": "Course norms: the raters in this course scored generously. Across 22 past submissions the mean total was 22 out of 25, with a range of 16 to 25. The top score of 5 was given in 25% to 95% of ratings depending on the item. Most common score per item: Q1 5, Q2 5, Q3 4, Q4 4, Q6 5. When torn between two levels, the raters chose the higher one.",
+      "evidence": "Computed from the human score distribution of 22 submissions."
+    },
+    {
+      "id": "q9.3-1",
+      "criterion": "q9.3",
+      "round": 1,
+      "note": "Q3: Circular wraparound was the ideal 5-level solution, but it was not required for high credit: answers using an array and tracking front/rear or head/tail generally earned 4, and some terse head/tail or boundary-condition answers earned 5. Partial array/FIFO mechanics—enqueue at the end, dequeue at the beginning, advance the front, or shift elements—earned about 2–4 rather than being rejected for omitting circularity. Fixed capacity alone, a linked-list implementation, or no workable array method could receive 0–1, but one rater was much more lenient and often gave such incomplete responses 3–4. Minor inaccuracies did not preclude a high score when the core array-based queue idea was present.",
+      "evidence": "Across 44 human ratings, 21 were 4 and 11 were 5; four front/rear answers without wraparound received 4/4, and one response containing only a rear-based fullness condition received 5/5."
+    },
+    {
+      "id": "q9.4-1",
+      "criterion": "q9.4",
+      "round": 1,
+      "note": "Q4: Raters typically awarded 4 to a relevant but incomplete list-based attempt, including an answer that only proposed adding a back pointer, while clear statements of both enqueue and dequeue locations clustered at 4–5. They were sometimes lenient with 5, giving it to front/back-pointer descriptions without explicit operations and to an enqueue-only description. They also accepted the reversed design—enqueue at the head and dequeue at the tail—at 5/4, so the reference's exact orientation was not required. Extremely minimal and array-only answers had no automatic partial-credit floor: the empty-check/add-only answer received 4/1, and the array-based discussion received 4/0.",
+      "evidence": "Eighteen of 44 human ratings were 4 and 18 were 5, only 8 were 3 or below, and all five answers scored 5/5 explicitly stated where both enqueue and dequeue occurred."
+    },
+    {
+      "id": "q9.2-1",
+      "criterion": "q9.2",
+      "round": 1,
+      "note": "Q2: Raters awarded full credit when a response named enqueue and dequeue or accurately described both operations—adding an item and removing the earliest-added/front item—even without using the required terminology. Naming both functions alone was sufficient, and minor spelling errors or imprecise endpoint wording did not reduce the score when both operations were identifiable. A response such as “rear and front” identified queue positions rather than functions and received partial credit (2–3), not zero or full credit.",
+      "evidence": "Both raters gave 5 to 21 of 22 responses (42 of 44 ratings), including the description-only answer, and split 3/2 only on the response that answered “rear and front.”"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "q9.3-a4",
+      "criterion": "q9.3",
+      "score": 4,
+      "writer": "9-4",
+      "draft": 1,
+      "span": [
+        180,
+        289
+      ],
+      "comment": "Tracking both ends of the array earned 4 despite omitting circularity, wraparound, and detailed enqueue/dequeue mechanics."
+    },
+    {
+      "id": "q9.3-a5-1",
+      "criterion": "q9.3",
+      "score": 5,
+      "writer": "9-26",
+      "draft": 1,
+      "span": [
+        270,
+        321
+      ],
+      "comment": "Both raters gave this minimal rear-boundary condition 5, showing that full credit did not always require restating the complete circular-array implementation."
+    },
+    {
+      "id": "q9.4-a4",
+      "criterion": "q9.4",
+      "score": 4,
+      "writer": "9-24",
+      "draft": 1,
+      "span": [
+        160,
+        251
+      ],
+      "comment": "Both raters awarded 4 for identifying the list and a way to locate its end, despite the omission of explicit enqueue and dequeue operations; this was substantial partial credit rather than a low-score answer."
+    },
+    {
+      "id": "q9.2-a5",
+      "criterion": "q9.2",
+      "score": 5,
+      "writer": "9-7",
+      "draft": 1,
+      "span": [
+        86,
+        137
+      ],
+      "comment": "This earned full credit because it accurately described dequeue and enqueue without using either function name."
+    },
+    {
+      "id": "q9.2-a5-1",
+      "criterion": "q9.2",
+      "score": 5,
+      "writer": "9-1",
+      "draft": 1,
+      "span": [
+        143,
+        288
+      ],
+      "comment": "Both required functions were named, so the imprecise description of enqueue’s location did not reduce the score."
+    }
+  ],
+  "referenceEdits": [
+    {
+      "id": "q9.3-ref-1",
+      "criterion": "q9.3",
+      "round": 1,
+      "text": "Use an array and maintain front and rear (head/tail) positions: enqueue at the rear and dequeue at the front. The standard efficient solution is a circular array, wrapping an index to 0 or using modulo the array capacity so freed slots are reused. Accept clear front/rear array management for high credit even when wraparound is omitted; shifting and other partial array/FIFO mechanics also deserve partial credit. Fixed capacity or FIFO alone is incomplete, but the exact words “circular” and “wrap around” are not mandatory.",
+      "original": "Use a circular array. Keep the rear of the queue toward the end of the array, and the front toward the beginning, and allow the rear pointer to wrap around."
+    },
+    {
+      "id": "q9.4-ref-1",
+      "criterion": "q9.4",
+      "round": 1,
+      "text": "Use a linked list and keep track of its ends. The standard implementation keeps rear at the tail for enqueue and front at the head for dequeue; also accept the reverse orientation, enqueueing at the head and dequeueing at the tail, when stated coherently. Full-credit answers generally identify both operation locations, but exact terminology is unnecessary. A relevant list or pointer answer that identifies only one end or omits the operations earns substantial partial credit, commonly 4; array-only discussion or merely checking emptiness and adding elements does not constitute a complete implementation.",
+      "original": "Keep the rear of the queue pointing to the tail of the linked list, so the enqueue operation is done at the end of the list, and keep the front of the queue pointing to the head of the linked list, so the dequeue operation is done at the beginning of the list."
+    },
+    {
+      "id": "q9.2-ref-1",
+      "criterion": "q9.2",
+      "round": 1,
+      "text": "Full credit requires both queue operations: enqueue (add/insert an item) and dequeue (remove an item, normally the front or earliest-added item). Students may name both functions or accurately describe both operations without using those terms; naming both functions is sufficient without further explanation. Minor spelling errors and imprecise endpoint wording are acceptable when both operations are clear. “Rear and front” alone names positions rather than functions and earns partial credit (2–3 out of 5), not full credit.",
+      "original": "enqueue and dequeue"
+    }
+  ],
+  "dropped": []
+}

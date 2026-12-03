@@ -1,0 +1,665 @@
+{
+ "assignment": "saq-1",
+ "source": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-1-final-test (ladder, 2026-12-02)",
+ "config": {
+  "assignment": "saq-1",
+  "draft": 1,
+  "writers": [
+   "1-3",
+   "1-10",
+   "1-12",
+   "1-13",
+   "1-25",
+   "1-26"
+  ],
+  "chunks": [
+   "test"
+  ],
+  "model": "fireworks:kimi-k3p1-pro",
+  "metadata": true,
+  "metadataPath": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/backend/metadata/saq-1.json",
+  "metadataEntries": 14,
+  "both": true,
+  "date": "2026-12-02T17:56"
+ },
+ "summary": {
+  "n": 6,
+  "basic": {
+   "mae": 4.666666666666667,
+   "signed": -4.5,
+   "qwk": 0.644320297951583,
+   "spearman": 0.9428571428571428,
+   "ci95": {
+    "qwkVsMean": [
+     0.11661807580174932,
+     0.7613019891500904
+    ],
+    "maeVsMean": [
+     2.3333333333333335,
+     7.25
+    ],
+    "spearmanVsMean": [
+     0.5,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "aligned": {
+   "mae": 1.6666666666666667,
+   "signed": -1.5,
+   "qwk": 0.9219330855018588,
+   "spearman": 0.9710083124552245,
+   "ci95": {
+    "qwkVsMean": [
+     0.28205128205128205,
+     0.958139534883721
+    ],
+    "maeVsMean": [
+     0.9166666666666666,
+     2.5
+    ],
+    "spearmanVsMean": [
+     0.7745966692414834,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "humanHuman": {
+   "mae": 3.3333333333333335,
+   "qwk": 0.7366167023554604,
+   "spearman": 0.9856107606091623
+  }
+ },
+ "results": {
+  "1-3": {
+   "basic": {
+    "items": [
+     {
+      "id": "q1.1",
+      "score": 5,
+      "explanation": "Correctly states that a prototype simulates the behavior of portions of the desired software product; the additional refinement comment does not undermine the answer."
+     },
+     {
+      "id": "q1.2",
+      "score": 0,
+      "explanation": "Lists RUP phases rather than identifying the coding stage (phase 5) and solution refinement stage (phase 7) as the stages influenced by testing."
+     },
+     {
+      "id": "q1.3",
+      "score": 1,
+      "explanation": "Describes valid OOP principles, but does not identify the reference\u2019s main advantages: abstraction and reusability. Encapsulation and inheritance provide only indirect partial relevance."
+     },
+     {
+      "id": "q1.4",
+      "score": 5,
+      "explanation": "Correctly states that execution begins at the main() function."
+     },
+     {
+      "id": "q1.5",
+      "score": 5,
+      "explanation": "Correctly defines a variable as a memory location where a value can be stored and later retrieved."
+     },
+     {
+      "id": "q1.6",
+      "score": 5,
+      "explanation": "Conveys that variables can be declared in different places, including locally inside a block/function and globally outside it."
+     },
+     {
+      "id": "q1.7",
+      "score": 5,
+      "explanation": "Correctly explains that while tests before execution and do...while tests afterward, so the do...while body executes at least once."
+     }
+    ],
+    "feedback": "Most answers are correct and complete. Q2 does not answer the asked life-cycle stages, and Q3 lists OOP principles instead of the main advantages of abstraction and reusability.",
+    "usedMetadata": [],
+    "total": 26
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q1.1",
+      "score": 5,
+      "explanation": "The answer explicitly states that a prototype simulates the behavior of portions of the desired software product, satisfying the full-credit reference despite the typo 'stimulates.'"
+     },
+     {
+      "id": "q1.2",
+      "score": 2,
+      "explanation": "The answer names elaboration, construction, and transition but identifies neither coding/implementation nor solution refinement. Construction and transition are nearby life-cycle terminology, so limited partial credit is appropriate."
+     },
+     {
+      "id": "q1.3",
+      "score": 2,
+      "explanation": "The answer accurately describes classes and the principles of encapsulation, inheritance, and polymorphism, but it does not explain how these provide advantages such as abstraction, reusability, maintainability, or easier debugging. It therefore earns limited partial credit rather than credit for a developed set of benefits."
+     },
+     {
+      "id": "q1.4",
+      "score": 5,
+      "explanation": "Correctly states that execution begins at the main() function."
+     },
+     {
+      "id": "q1.5",
+      "score": 5,
+      "explanation": "Correctly defines a variable as a memory location where a value can be stored and later retrieved."
+     },
+     {
+      "id": "q1.6",
+      "score": 5,
+      "explanation": "Clearly distinguishes local declaration inside a block from global declaration outside a block, which is sufficient for full credit without explicitly saying 'anywhere.'"
+     },
+     {
+      "id": "q1.7",
+      "score": 5,
+      "explanation": "Correctly explains that while tests before execution and do...while tests afterward, so the do...while body executes at least once."
+     }
+    ],
+    "feedback": "Strong answers overall. Q1 and Q4\u2013Q7 fully address the references. Q2 omits both core stages influenced by testing, and Q3 describes object-oriented concepts without clearly stating their practical advantages.",
+    "usedMetadata": [
+     "q1.1-ref-1",
+     "q1.2-ref-1",
+     "q1.2-1",
+     "q1.3-ref-1",
+     "q1.3-1",
+     "q1.6-ref-1"
+    ],
+    "total": 29
+   },
+   "gradedAt": "2026-12-02T17:56",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "1-10": {
+   "basic": {
+    "items": [
+     {
+      "id": "q1.1",
+      "score": 5,
+      "explanation": "Correctly states that a prototype simulates the behavior of portions of the desired software product; 'stimulates' is an evident typo."
+     },
+     {
+      "id": "q1.2",
+      "score": 4,
+      "explanation": "Construction and Transition correspond reasonably to coding and solution refinement, but the answer adds the second half of Elaboration rather than identifying only the two stages in the reference."
+     },
+     {
+      "id": "q1.3",
+      "score": 5,
+      "explanation": "Covers abstraction through encapsulation and reusability through inheritance; the additional discussion of polymorphism is relevant and does not detract."
+     },
+     {
+      "id": "q1.4",
+      "score": 5,
+      "explanation": "Correctly identifies main() as the function where C++ programs begin execution."
+     },
+     {
+      "id": "q1.5",
+      "score": 5,
+      "explanation": "Correctly describes a variable as a location in computer memory used to store something for a program, matching the essential idea of storing a value."
+     },
+     {
+      "id": "q1.6",
+      "score": 2,
+      "explanation": "Correctly notes that variables are declared before use and have names and types, but omits that they may be declared anywhere and does not distinguish local declarations inside functions from global declarations outside functions."
+     },
+     {
+      "id": "q1.7",
+      "score": 5,
+      "explanation": "Correctly explains that a do...while body executes at least once, whereas a while body executes only if its condition is true."
+     }
+    ],
+    "feedback": "Most answers are correct and complete. Q2 includes an extra life-cycle stage, and Q6 needs the local/global distinction and the fact that C++ variables can be declared anywhere before use.",
+    "usedMetadata": [],
+    "total": 31
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q1.1",
+      "score": 5,
+      "explanation": "Despite the typo \u201cstimulates,\u201d the answer clearly conveys that a prototype simulates the behavior of portions of the desired software product, satisfying the full-credit reference."
+     },
+     {
+      "id": "q1.2",
+      "score": 2,
+      "explanation": "Elaboration, Construction, and Transition are nearby life-cycle terminology, but the answer identifies neither coding/implementation nor solution refinement, so it earns only limited partial credit."
+     },
+     {
+      "id": "q1.3",
+      "score": 5,
+      "explanation": "The response explains several valid advantages: encapsulation and hiding details, reuse through inheritance, and polymorphism. This substantive set merits full credit even without the exact reference wording."
+     },
+     {
+      "id": "q1.4",
+      "score": 5,
+      "explanation": "Correctly states that C++ programs begin execution at main()."
+     },
+     {
+      "id": "q1.5",
+      "score": 5,
+      "explanation": "Correctly describes a variable as a location in computer memory used to store something for a program; omitting the explicit word \u201cvalue\u201d does not materially weaken the answer."
+     },
+     {
+      "id": "q1.6",
+      "score": 2,
+      "explanation": "Declaration before use and the need for a name and data type are relevant, but the answer gives only an imprecise single placement and omits the required local-versus-global distinction."
+     },
+     {
+      "id": "q1.7",
+      "score": 5,
+      "explanation": "Correctly explains that a do...while body executes at least once, whereas a while statement executes only when its condition is true."
+     }
+    ],
+    "feedback": "Strong answers overall. The main gaps are Q2, which misses both coding and solution refinement, and Q6, which needs the distinction between local declarations inside functions or blocks and global declarations outside functions.",
+    "usedMetadata": [
+     "norms-1",
+     "q1.1-ref-1",
+     "q1.2-1",
+     "q1.2-ref-1",
+     "q1.3-1",
+     "q1.3-ref-1",
+     "q1.6-1",
+     "q1.6-ref-1"
+    ],
+    "total": 29
+   },
+   "gradedAt": "2026-12-02T17:56",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "1-12": {
+   "basic": {
+    "items": [
+     {
+      "id": "q1.1",
+      "score": 1,
+      "explanation": "The answer vaguely describes a prototype as a starting point, but omits the rubric\u2019s key idea: simulating the behavior of portions of the desired software product."
+     },
+     {
+      "id": "q1.2",
+      "score": 0,
+      "explanation": "The listed stages do not match the rubric\u2019s coding stage (phase 5) and solution refinement stage (phase 7)."
+     },
+     {
+      "id": "q1.3",
+      "score": 0,
+      "explanation": "Easier debugging through modules does not identify the rubric\u2019s main advantages: abstraction and reusability."
+     },
+     {
+      "id": "q1.4",
+      "score": 0,
+      "explanation": "\u201cAt the root\u201d is incorrect; the rubric requires the main function."
+     },
+     {
+      "id": "q1.5",
+      "score": 2,
+      "explanation": "The answer captures that a variable can take on values, but incorrectly describes it as a value/word and omits the rubric\u2019s essential idea of a memory location that stores a value."
+     },
+     {
+      "id": "q1.6",
+      "score": 0,
+      "explanation": "\u201cAt the top\u201d is incorrect; the rubric states that variables may be declared anywhere, including inside functions as locals or outside functions as globals."
+     },
+     {
+      "id": "q1.7",
+      "score": 5,
+      "explanation": "The answer correctly explains that a do...while body always executes once before its condition controls further execution, matching the rubric."
+     }
+    ],
+    "feedback": "Q7 is fully correct, and Q5 shows partial understanding. The other answers need substantial revision, especially Q1\u2019s simulation role, Q2\u2019s affected life-cycle stages, Q3\u2019s abstraction and reusability, and Q4\u2019s main function.",
+    "usedMetadata": [],
+    "total": 8
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q1.1",
+      "score": 2,
+      "explanation": "The answer gives only a vague, generic benefit\u2014providing a starting point\u2014and does not explain that a prototype simulates or demonstrates behavior of portions of the desired software product."
+     },
+     {
+      "id": "q1.2",
+      "score": 2,
+      "explanation": "Construction and transition are nearby life-cycle terminology, earning limited partial credit, but the answer identifies neither coding/implementation nor solution refinement."
+     },
+     {
+      "id": "q1.3",
+      "score": 3,
+      "explanation": "Easier debugging through modules is a valid object-oriented programming advantage, but only one benefit is given, with no explanation of abstraction, reusability, or other advantages."
+     },
+     {
+      "id": "q1.4",
+      "score": 0,
+      "explanation": "C++ programs begin execution at the main function, not 'at the root.'"
+     },
+     {
+      "id": "q1.5",
+      "score": 2,
+      "explanation": "The answer conveys that a variable can take different values, but it omits the central idea that a variable is a memory location used to store a value."
+     },
+     {
+      "id": "q1.6",
+      "score": 1,
+      "explanation": "'At the top' is an overly restrictive single-location answer and does not distinguish local declarations inside functions or blocks from global declarations outside functions."
+     },
+     {
+      "id": "q1.7",
+      "score": 5,
+      "explanation": "The answer correctly explains that a while loop tests its condition before processing, whereas a do...while loop processes once before testing and continues only while the condition holds."
+     }
+    ],
+    "feedback": "Q7 is fully correct, and Q3 identifies a valid advantage. Q1, Q2, Q5, and Q6 show partial understanding but omit key details; Q4 is incorrect.",
+    "usedMetadata": [
+     "q1.1-1",
+     "q1.1-ref-1",
+     "q1.2-1",
+     "q1.2-ref-1",
+     "q1.3-1",
+     "q1.3-ref-1",
+     "q1.6-1",
+     "q1.6-ref-1"
+    ],
+    "total": 15
+   },
+   "gradedAt": "2026-12-02T17:56",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "1-13": {
+   "basic": {
+    "items": [
+     {
+      "id": "q1.1",
+      "score": 3,
+      "explanation": "Captures simulation of portions of a problem, but does not specify simulating the behavior of portions of the desired software product."
+     },
+     {
+      "id": "q1.2",
+      "score": 2,
+      "explanation": "Identifies solution refinement, but omits the coding stage."
+     },
+     {
+      "id": "q1.3",
+      "score": 2,
+      "explanation": "Encapsulation and methods are related to abstraction, but reusability is omitted and abstraction is not stated directly."
+     },
+     {
+      "id": "q1.4",
+      "score": 5,
+      "explanation": "Correctly states that execution begins in the main() function."
+     },
+     {
+      "id": "q1.5",
+      "score": 2,
+      "explanation": "Mentions a memory location, but incorrectly defines a variable as a pointer and omits that it stores a value."
+     },
+     {
+      "id": "q1.6",
+      "score": 4,
+      "explanation": "Correctly distinguishes local and global declarations and notes declaration before use, though 'body of the code' is imprecise and declaration anywhere in the program is not made clear."
+     },
+     {
+      "id": "q1.7",
+      "score": 4,
+      "explanation": "Correctly states the key distinction that do...while executes at least once; the final clause appears to contain a typo, calling the comparison command 'do' rather than 'while'."
+     }
+    ],
+    "feedback": "Q4 is fully correct, and Q6 and Q7 are mostly correct. Q1, Q2, Q3, and Q5 need more precise terminology and additional required details.",
+    "usedMetadata": [],
+    "total": 22
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q1.1",
+      "score": 4,
+      "explanation": "The answer captures simulation of parts of the problem, closely matching the reference, but does not clearly specify simulating the behavior of portions of the desired software product."
+     },
+     {
+      "id": "q1.2",
+      "score": 3,
+      "explanation": "Identifying refining (solution refinement) earns substantial partial credit, but coding/implementation is omitted."
+     },
+     {
+      "id": "q1.3",
+      "score": 3,
+      "explanation": "Data encapsulation is a valid object-oriented advantage. Using methods to manipulate data describes a mechanism rather than clearly adding another advantage, so the answer is incomplete."
+     },
+     {
+      "id": "q1.4",
+      "score": 5,
+      "explanation": "Correctly states that execution begins in the main() function."
+     },
+     {
+      "id": "q1.5",
+      "score": 2,
+      "explanation": "The answer connects a variable with a memory location, but incorrectly defines it as a pointer and omits that the location stores a value."
+     },
+     {
+      "id": "q1.6",
+      "score": 4,
+      "explanation": "The local/global distinction and declaration-before-use rule provide substantial correct detail. However, saying globals are declared 'in the body of the code' is vague and does not clearly state that they are outside functions."
+     },
+     {
+      "id": "q1.7",
+      "score": 5,
+      "explanation": "Correctly identifies the main difference: the embedded code in a do...while statement executes at least once. The trailing wording appears to be a typo and does not obscure that distinction."
+     }
+    ],
+    "feedback": "Most answers show good understanding. Q2 needs both coding and solution refinement; Q3 should focus more explicitly on benefits; Q5 should define a variable as a memory location that stores a value, not as a pointer; and Q6 should place global variables outside functions.",
+    "usedMetadata": [
+     "q1.1-ref-1",
+     "q1.2-ref-1",
+     "q1.2-a3",
+     "q1.3-ref-1",
+     "q1.6-ref-1"
+    ],
+    "total": 26
+   },
+   "gradedAt": "2026-12-02T17:56",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "1-25": {
+   "basic": {
+    "items": [
+     {
+      "id": "q1.1",
+      "score": 2,
+      "explanation": "Identifies a general problem-finding benefit, but omits the reference\u2019s central point: simulating the behavior of portions of the desired software product."
+     },
+     {
+      "id": "q1.2",
+      "score": 2,
+      "explanation": "Correctly includes the solution refinement stage, but omits the coding stage and incorrectly adds production and maintenance."
+     },
+     {
+      "id": "q1.3",
+      "score": 2,
+      "explanation": "Information hiding is related to abstraction, but reusability is omitted; easier debugging and manageability do not replace the two reference advantages."
+     },
+     {
+      "id": "q1.4",
+      "score": 5,
+      "explanation": "Correctly states that execution begins at the main function."
+     },
+     {
+      "id": "q1.5",
+      "score": 5,
+      "explanation": "Fully matches the reference: a variable is a memory location where a program can store a value."
+     },
+     {
+      "id": "q1.6",
+      "score": 3,
+      "explanation": "Correctly notes that variables can be declared anywhere before use, but gives a misleading emphasis on declaration at the beginning and omits local versus global declarations."
+     },
+     {
+      "id": "q1.7",
+      "score": 0,
+      "explanation": "No answer is provided; the reference requires stating that a do...while body executes at least once."
+     }
+    ],
+    "feedback": "Q4 and Q5 are fully correct. Q6 is substantially correct but incomplete. Q1\u2013Q3 contain partial credit-worthy ideas while missing key reference points, and Q7 is unanswered.",
+    "usedMetadata": [],
+    "total": 19
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q1.1",
+      "score": 2,
+      "explanation": "Identifying key problems before actual programming is a plausible prototyping benefit, but the answer omits simulating or modeling portions of the desired software product."
+     },
+     {
+      "id": "q1.2",
+      "score": 3,
+      "explanation": "Naming refining earns substantial partial credit, but coding/implementation is omitted and production and maintenance are extra downstream stages."
+     },
+     {
+      "id": "q1.3",
+      "score": 4,
+      "explanation": "The concise list gives several valid advantages: information hiding/encapsulation, easier debugging, and more manageable programming, though without fuller explanation."
+     },
+     {
+      "id": "q1.4",
+      "score": 5,
+      "explanation": "Correctly states that execution begins at the main function and illustrates it with int main()."
+     },
+     {
+      "id": "q1.5",
+      "score": 5,
+      "explanation": "Correctly defines a variable as a memory location where a program can store a value."
+     },
+     {
+      "id": "q1.6",
+      "score": 3,
+      "explanation": "The answer gives broad placement and declaration-before-use information but does not distinguish local variables inside functions or blocks from global variables outside functions."
+     },
+     {
+      "id": "q1.7",
+      "score": 0,
+      "explanation": "No answer was provided, so it does not state that a do...while body executes at least once."
+     }
+    ],
+    "feedback": "You answered Q4 and Q5 fully and gave several valid object-oriented programming benefits. To improve, explain prototyping as simulating parts of the desired product, identify both coding and solution refinement as influenced by testing, distinguish local from global variable declarations, and answer Q7 by noting that a do...while loop always executes at least once.",
+    "usedMetadata": [
+     "norms-1",
+     "q1.1-1",
+     "q1.1-a2",
+     "q1.1-ref-1",
+     "q1.2-1",
+     "q1.2-a3",
+     "q1.2-ref-1",
+     "q1.3-1",
+     "q1.3-a4-1",
+     "q1.3-ref-1",
+     "q1.6-1",
+     "q1.6-ref-1"
+    ],
+    "total": 22
+   },
+   "gradedAt": "2026-12-02T17:56",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "1-26": {
+   "basic": {
+    "items": [
+     {
+      "id": "q1.1",
+      "score": 5,
+      "explanation": "The answer correctly conveys that a prototype demonstrates the intended product\u2019s behavior without implementing the entire program, matching the reference\u2019s simulation role."
+     },
+     {
+      "id": "q1.2",
+      "score": 0,
+      "explanation": "The reference identifies the coding and solution refinement stages; the student instead claims all stages may be affected and names specification, so neither required stage is given."
+     },
+     {
+      "id": "q1.3",
+      "score": 3,
+      "explanation": "Reusability is correctly identified through reuse of existing classes, but abstraction is omitted; easier maintenance and verification do not replace that missing advantage."
+     },
+     {
+      "id": "q1.4",
+      "score": 5,
+      "explanation": "Correctly states that execution begins at the main function."
+     },
+     {
+      "id": "q1.5",
+      "score": 5,
+      "explanation": "Correctly defines a variable as a memory location where a program can store a value."
+     },
+     {
+      "id": "q1.6",
+      "score": 0,
+      "explanation": "The answer incorrectly restricts declarations to the main function and omits that variables may be declared anywhere, including inside functions as locals or outside them as globals."
+     },
+     {
+      "id": "q1.7",
+      "score": 5,
+      "explanation": "Correctly explains that a do...while loop executes at least once, whereas a while loop may not execute at all."
+     }
+    ],
+    "feedback": "Strong answers on Q1, Q4, Q5, and Q7. Q3 needs abstraction in addition to reusability. Q2 should name coding and solution refinement, and Q6 should explain local and global declarations rather than limiting declarations to main.",
+    "usedMetadata": [],
+    "total": 23
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q1.1",
+      "score": 4,
+      "explanation": "The answer explains that a prototype demonstrates what the final product will do without building the entire program. This is a developed demonstration/early-evaluation role, though it does not explicitly mention simulating portions of the product's behavior."
+     },
+     {
+      "id": "q1.2",
+      "score": 1,
+      "explanation": "The response gives an overbroad claim that testing affects all lifecycle parts and names only specification. It identifies neither coding/implementation nor solution refinement, so it earns only limited partial credit."
+     },
+     {
+      "id": "q1.3",
+      "score": 4,
+      "explanation": "Reusing existing classes directly identifies reusability, and easier maintenance and verification are additional valid benefits. The concise answer covers several advantages but provides little explanation."
+     },
+     {
+      "id": "q1.4",
+      "score": 5,
+      "explanation": "Correctly states that C++ programs begin execution at the main function."
+     },
+     {
+      "id": "q1.5",
+      "score": 5,
+      "explanation": "Correctly defines a variable as a memory location where a program can store a value."
+     },
+     {
+      "id": "q1.6",
+      "score": 2,
+      "explanation": "Declaration before use is useful detail, but restricting declarations to the main function is incorrect and omits the required local/global distinction."
+     },
+     {
+      "id": "q1.7",
+      "score": 5,
+      "explanation": "Correctly explains that a do...while loop executes at least once, whereas a while loop may not execute at all depending on its condition."
+     }
+    ],
+    "feedback": "Strong answers on execution, variables, and loop behavior. The main areas for improvement are identifying the two lifecycle stages influenced by testing and distinguishing local from global variable declarations.",
+    "usedMetadata": [
+     "norms-1",
+     "q1.1-1",
+     "q1.2-1",
+     "q1.3-1",
+     "q1.6-1",
+     "q1.1-ref-1",
+     "q1.2-ref-1",
+     "q1.3-ref-1",
+     "q1.6-ref-1"
+    ],
+    "total": 26
+   },
+   "gradedAt": "2026-12-02T17:56",
+   "mode": "replay",
+   "metadataUsed": true
+  }
+ }
+}

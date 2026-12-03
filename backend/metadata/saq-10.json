@@ -1,0 +1,161 @@
+{
+  "assignment": "saq-10",
+  "generatedFrom": {
+    "split": "backend/split.json",
+    "chunks": [
+      1
+    ],
+    "run": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-10-train-baseline",
+    "grader": "basic",
+    "method": "calibrate.py generate",
+    "model": "fireworks:kimi-k3p1-pro",
+    "date": "2026-12-02T20:43",
+    "targets": [
+      "q10.2",
+      "q10.5",
+      "q10.4",
+      "q10.7",
+      "q10.6",
+      "q10.1"
+    ]
+  },
+  "notes": [
+    {
+      "id": "norms-1",
+      "criterion": null,
+      "round": 1,
+      "note": "Course norms: the raters in this course scored generously. Across 19 past submissions the mean total was 30 out of 35, with a range of 20.5 to 34. The top score of 5 was given in 53% to 87% of ratings depending on the item. Most common score per item: Q1 5, Q2 5, Q3 5, Q4 5, Q5 5, Q6 5, Q7 5. When torn between two levels, the raters chose the higher one.",
+      "evidence": "Computed from the human score distribution of 19 submissions."
+    },
+    {
+      "id": "q10.2-1",
+      "criterion": "q10.2",
+      "round": 1,
+      "note": "Q2: Raters accepted any statement that height is the tree’s overall depth—the longest root-to-leaf path, the depth of the farthest leaf, or the number of levels or generations—and did not require the phrase “longest path” when the depth meaning was clear. Counting nodes rather than edges was not penalized: all three such longest-path answers received 5 from both raters. Incomplete or vague root-to-leaf or level-based statements received 3–4, occasionally 5, even with incorrect extra examples; only wholly irrelevant answers were candidates for 0.",
+      "evidence": "Of 38 ratings, 33 were 4 or 5; the eight ratings on the four visible level/generation answers ranged from 3 to 5, and all six ratings on node-counting longest-path answers were 5."
+    },
+    {
+      "id": "q10.5-1",
+      "criterion": "q10.5",
+      "round": 1,
+      "note": "Q5: A correct left-smaller/right-larger rule, stated for either children or subtrees, generally earned 5; the answer did not have to repeat “binary tree,” and ≤/≥ duplicate conventions or unique-key wording were accepted. A vague but correct statement that data were ordered left to right earned 4, while a binary tree with an unspecified “specific arrangement” earned 2–3 and adding that the organization supported later searching earned 3–4. Listing only BST applications earned 2–3 rather than 0, and minor imprecision in an otherwise correct definition sometimes lowered 5 to 4.",
+      "evidence": "The applications-only, unspecified-arrangement, organized-for-searching, and generally ordered answers averaged 2.5, 2.5, 3.5, and 4.0, respectively, while 11 of 19 essays earned 5 from both raters."
+    },
+    {
+      "id": "q10.4-1",
+      "criterion": "q10.4",
+      "round": 1,
+      "note": "Q4: The raters awarded 5 for a clear statement that each node had at most two children, including equivalent wording about left and right children or pointers. Wording that implied exactly two children, such as “only two” or “every parent has only two children,” still received 4 or 5 and was treated as minor imprecision rather than a missing core definition. Extraneous misconceptions about value ordering or search trees also did not lower an answer below 4 when the two-child idea was present; no answer omitted that core idea, so lower-score thresholds were not established.",
+      "evidence": "Fourteen of 19 answers earned 5 from both raters, and the remaining five earned 5 and 4 despite exactly-two wording or extraneous misconceptions; no answer earned below 4."
+    },
+    {
+      "id": "q10.7-1",
+      "criterion": "q10.7",
+      "round": 1,
+      "note": "Q7: Full credit (5) went to answers tying the comparison count to tree height or levels (one comparison per level, approximately h) or giving log n/O(log n); neither a balanced-tree qualification nor a separate linear worst-case statement was required. A minor off-by-one claim did not reduce the score when the height relationship was otherwise correct. O(n), n−1, n log n, unrelated formulas, and vague references to halves or levels did not earn full credit, but scoring was often lenient: one rater awarded 2–4 for these relevant attempts, while the other gave 0 to unexplained formulas and 2–3 to linear or vague answers. A bare phrase with no usable search-cost idea could receive 0, so partial credit was not automatic.",
+      "evidence": "Twelve height/level or logarithmic responses earned 5/5 and one earned 5/4, while the six incorrect or vague responses earned scores from 0 to 4, with nine of those twelve ratings at 2 or higher."
+    },
+    {
+      "id": "q10.6-1",
+      "criterion": "q10.6",
+      "round": 1,
+      "note": "Q6: Full credit (5) was routinely given for any clear left subtree/child → root/parent/current node → right subtree/child sequence; recursion, formal terminology, and detail were not required, so shorthand such as “Left middle right” sufficed. A subtree–node–subtree description without left/right earned 4, while sorted-value order or the bare phrase “left to right” earned partial credit, roughly 2–4. Wrong or garbled traversals were handled leniently by one rater: postorder and level-order answers received 3–4 from that rater but 0 from the other, and even a repeated-right sequence received 3 and 5. The reference wording was not required verbatim, and an imperfect attempt was not automatically a zero.",
+      "evidence": "Both raters awarded 5 to all 11 fully correct answers, while the six answers scored 0–3 by the prior grader all received higher human averages; the postorder and level-order answers each earned 3 or 4 from one rater and 0 from the other."
+    },
+    {
+      "id": "q10.1-1",
+      "criterion": "q10.1",
+      "round": 1,
+      "note": "Q1: The reference’s recursive wording was a sufficient route to 5, not a required checklist: root/subtree answers and the equivalent connected-acyclic-graph definition could receive 5, and the more lenient reading gave 5 to most plausible hierarchical descriptions even when they omitted disjointness or recursion. On the stricter reading, 5 required a root with child subtrees or recursive partitioning, 4 covered sound but incomplete definitions, 3 covered partial hierarchies, 2 covered minimal root/node descriptions or serious inaccuracies, and 0–1 covered answers with little usable tree structure. Vague answers were not consistently assigned a middle score: the “two-dimensional” characterization received 0 and 4, while the elements-attached-beneath-one-another description received 3 and 5. Claims that a tree must be infinite, sorted, binary, or value-ordered were sometimes overlooked and sometimes penalized, so they did not impose a consistent automatic cap.",
+      "evidence": "Across 19 essays, one rater gave 16 scores of 5 and the other gave 4; the pair agreed only on four 5s and gave split scores on the other 15 essays."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "q10.2-a4",
+      "criterion": "q10.2",
+      "score": 4,
+      "writer": "10-0",
+      "draft": 1,
+      "span": [
+        155,
+        244
+      ],
+      "comment": "Both raters gave this imprecise wording 4 because it still connected height to levels or depth; an explicit longest-root-to-leaf-path definition was not required."
+    },
+    {
+      "id": "q10.5-a4",
+      "criterion": "q10.5",
+      "score": 4,
+      "writer": "10-11",
+      "draft": 1,
+      "span": [
+        204,
+        267
+      ],
+      "comment": "This identifies a binary tree and a genuine left-to-right ordering, but it does not explicitly state the smaller-than-parent and larger-than-parent comparisons required for full credit."
+    },
+    {
+      "id": "q10.7-a5",
+      "criterion": "q10.7",
+      "score": 5,
+      "writer": "10-20",
+      "draft": 1,
+      "span": [
+        469,
+        486
+      ],
+      "comment": "This concise logarithmic answer earned full credit; no height formula, balance qualification, or worst-case discussion was required."
+    }
+  ],
+  "referenceEdits": [
+    {
+      "id": "q10.2-ref-1",
+      "criterion": "q10.2",
+      "round": 1,
+      "text": "The height of a tree is its overall depth: the length of the longest path from the root to a leaf. Accept equivalent formulations such as the depth of the farthest or deepest leaf, or the number of levels or generations from the root. Counting nodes rather than edges is acceptable under the corresponding convention, and an explicit off-by-one distinction is not required. Answers that connect height to levels or to a root-to-leaf path but omit the farthest/longest requirement may receive partial credit; incorrect extra examples may lower the score but do not automatically make the answer zero.",
+      "original": "The length of the longest path from the root to any of its leaves."
+    },
+    {
+      "id": "q10.5-ref-1",
+      "criterion": "q10.5",
+      "round": 1,
+      "text": "A binary search tree is a binary tree whose keys are ordered so that, at every node, values in the left child or subtree are smaller and values in the right child or subtree are larger; allowing equality on either side is an acceptable duplicate-key convention, and requiring unique keys is also acceptable. For full credit, the left-smaller/right-larger rule is sufficient even if the phrase “binary tree” is omitted. A statement that the data are ordered from left to right earns substantial partial credit, weaker descriptions of a binary tree specially organized or organized for searching earn partial credit, and applications alone earn limited credit but do not constitute a definition.",
+      "original": "A binary tree that has the property that for any node the left child is smaller than the parent which in turn is smaller than the right child."
+    },
+    {
+      "id": "q10.4-ref-1",
+      "criterion": "q10.4",
+      "round": 1,
+      "text": "A binary tree is a tree in which each node has at most two children, often called the left and right children. Accept equivalent wording about two children, branches, or pointers for high credit; treat “only two” or “every parent has two” as imprecise but substantially correct, and do not heavily penalize an added ordering or search-tree misconception when the two-child idea is clear.",
+      "original": "A tree for which the maximum number of children per node is two."
+    },
+    {
+      "id": "q10.7-ref-1",
+      "criterion": "q10.7",
+      "round": 1,
+      "text": "For full credit, state that searching requires about one comparison per level, so the number of comparisons is proportional to the tree's height h; log n or O(log n) is also sufficient. A balanced-tree qualification and a separate O(n) worst-case statement are not required, and a minor off-by-one in the height count is acceptable when the height relationship is clear. O(n), n−1, n log n, or vague references to halves or levels alone do not earn full credit, although a relevant attempt may receive partial credit.",
+      "original": "The height of the tree (or log of the number of elements in the tree)."
+    },
+    {
+      "id": "q10.6-ref-1",
+      "criterion": "q10.6",
+      "round": 1,
+      "text": "Inorder traversal recursively visits the left subtree, then the root, then the right subtree. Equivalent wording such as left child–parent–right child or “left, middle, right” is fully acceptable. Descriptions limited to sorted values, left-to-right movement, or an unspecified subtree–node–subtree order show partial understanding and are not complete definitions.",
+      "original": "Traverse the left subtree, then the root, then the right subtree."
+    },
+    {
+      "id": "q10.1-ref-1",
+      "criterion": "q10.1",
+      "round": 1,
+      "text": "A tree is a collection of nodes or elements organized hierarchically, normally with a distinguished root and parent/child or descendant relationships; recursively, the non-root nodes are partitioned into disjoint subtrees, each itself a tree. Accept equivalent correct definitions, including a connected, acyclic graph, and do not require the exact words “disjoint sets” for full credit. Award substantial partial credit for meaningful partial descriptions involving nodes, a root, ancestors/children, descendants, or leaves; sorting, binary branching, and value ordering are properties only of particular tree types, not requirements for a general tree.",
+      "original": "A collection of nodes, which has a special node called root, and the rest of the nodes are partitioned into one or more disjoint sets, each set being a tree."
+    }
+  ],
+  "dropped": [
+    {
+      "writer": "10-19",
+      "reason": "quote not found verbatim in the essay"
+    }
+  ]
+}

@@ -1,0 +1,548 @@
+{
+ "assignment": "saq-6",
+ "source": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-6-final-test (ladder, 2026-12-02)",
+ "config": {
+  "assignment": "saq-6",
+  "draft": 1,
+  "writers": [
+   "6-1",
+   "6-6",
+   "6-9",
+   "6-11",
+   "6-16"
+  ],
+  "chunks": [
+   "test"
+  ],
+  "model": "fireworks:kimi-k3p1-pro",
+  "metadata": true,
+  "metadataPath": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/backend/metadata/saq-6.json",
+  "metadataEntries": 7,
+  "both": true,
+  "date": "2026-12-02T20:28"
+ },
+ "summary": {
+  "n": 5,
+  "basic": {
+   "mae": 3.0,
+   "signed": -2.6,
+   "qwk": 0.6515679442508711,
+   "spearman": 0.6668859288553503,
+   "ci95": {
+    "qwkVsMean": [
+     -0.06504065040650397,
+     0.9411764705882353
+    ],
+    "maeVsMean": [
+     1.0,
+     4.9
+    ],
+    "spearmanVsMean": [
+     -0.9682458365518541,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "aligned": {
+   "mae": 1.6,
+   "signed": 0.6,
+   "qwk": 0.8015873015873016,
+   "spearman": 0.6668859288553503,
+   "ci95": {
+    "qwkVsMean": [
+     -0.7441860465116277,
+     0.9532710280373832
+    ],
+    "maeVsMean": [
+     0.9,
+     2.3
+    ],
+    "spearmanVsMean": [
+     -0.9682458365518541,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "humanHuman": {
+   "mae": 3.2,
+   "qwk": 0.5360824742268042,
+   "spearman": 0.7905694150420948
+  }
+ },
+ "results": {
+  "6-1": {
+   "basic": {
+    "items": [
+     {
+      "id": "q6.1",
+      "score": 5,
+      "explanation": "Correctly defines a pointer as a variable whose value is a memory address."
+     },
+     {
+      "id": "q6.2",
+      "score": 5,
+      "explanation": "Exactly states that the address operator returns its operand\u2019s memory address."
+     },
+     {
+      "id": "q6.3",
+      "score": 5,
+      "explanation": "Correctly describes dereferencing as producing a synonym, or alias, for the pointed-to object."
+     },
+     {
+      "id": "q6.4",
+      "score": 5,
+      "explanation": "Correctly explains initializing a pointer to the array and accessing elements by adding an offset."
+     },
+     {
+      "id": "q6.5",
+      "score": 3,
+      "explanation": "Correctly says sizeof returns the operand\u2019s size, but omits the reference\u2019s essential detail that the size is measured in bytes."
+     },
+     {
+      "id": "q6.6",
+      "score": 5,
+      "explanation": "Lists all four combinations of constant/nonconstant pointers and constant/nonconstant data."
+     },
+     {
+      "id": "q6.7",
+      "score": 5,
+      "explanation": "Correctly states that a function pointer contains the address of the function in memory."
+     }
+    ],
+    "feedback": "Strong answers overall. Q5 should specify that sizeof returns the size in bytes.",
+    "usedMetadata": [],
+    "total": 33
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q6.1",
+      "score": 5,
+      "explanation": "Correctly defines a pointer as a variable whose value is a memory address, matching the reference."
+     },
+     {
+      "id": "q6.2",
+      "score": 5,
+      "explanation": "Exactly states that the address operator returns its operand\u2019s memory address."
+     },
+     {
+      "id": "q6.3",
+      "score": 5,
+      "explanation": "Correctly describes dereferencing as producing a synonym, or alias, for the object pointed to by the operand."
+     },
+     {
+      "id": "q6.4",
+      "score": 5,
+      "explanation": "Correctly explains initializing a pointer to the array\u2019s first element and adding an offset to access elements."
+     },
+     {
+      "id": "q6.5",
+      "score": 4,
+      "explanation": "Correctly states that sizeof returns the operand\u2019s size, but omits the reference\u2019s important detail that the size is measured in bytes."
+     },
+     {
+      "id": "q6.6",
+      "score": 5,
+      "explanation": "Names all four required constant/nonconstant pointer-and-data combinations, satisfying the accepted answer."
+     },
+     {
+      "id": "q6.7",
+      "score": 5,
+      "explanation": "Correctly defines a function pointer as containing a function\u2019s address in memory; the accepted answer does not require explicitly mentioning that its code resides there."
+     }
+    ],
+    "feedback": "Excellent responses overall. The only omission is that sizeof returns the size specifically in bytes.",
+    "usedMetadata": [
+     "norms-1",
+     "q6.6-ref-1",
+     "q6.7-ref-1",
+     "q6.7-a5"
+    ],
+    "total": 34
+   },
+   "gradedAt": "2026-12-02T20:28",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "6-6": {
+   "basic": {
+    "items": [
+     {
+      "id": "q6.1",
+      "score": 3,
+      "explanation": "The response connects a pointer with a location and gives a valid pointer declaration, but does not clearly state that a pointer is a variable containing another variable\u2019s memory address."
+     },
+     {
+      "id": "q6.2",
+      "score": 5,
+      "explanation": "Correctly states that & returns the address where its operand is stored, with a valid example."
+     },
+     {
+      "id": "q6.3",
+      "score": 3,
+      "explanation": "Returning the pointed-to value captures the basic dereferencing idea, but the response omits that * yields an alias for the object pointed to."
+     },
+     {
+      "id": "q6.4",
+      "score": 5,
+      "explanation": "The expression *(array + offset) correctly demonstrates addressing an array element using pointer/offset notation."
+     },
+     {
+      "id": "q6.5",
+      "score": 5,
+      "explanation": "Correctly identifies sizeof as returning the size in bytes of the data stored in a variable."
+     },
+     {
+      "id": "q6.6",
+      "score": 1,
+      "explanation": "The response discusses passing an address or pointer directly but omits all four required combinations of constant/nonconstant pointers and data."
+     },
+     {
+      "id": "q6.7",
+      "score": 1,
+      "explanation": "The response is essentially a restatement of the term and does not explain that a function pointer holds the address where the function\u2019s code resides."
+     }
+    ],
+    "feedback": "You answered Q2, Q4, and Q5 well. Review the precise definition of a pointer, dereferencing as access to the pointed-to object, the four const/nonconst pointer-passing combinations, and the definition of a function pointer.",
+    "usedMetadata": [],
+    "total": 23
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q6.1",
+      "score": 3,
+      "explanation": "The answer connects a pointer with a location and gives a valid pointer declaration, but 'location or value of a data type' is imprecise and does not clearly state that it stores another variable\u2019s memory address."
+     },
+     {
+      "id": "q6.2",
+      "score": 5,
+      "explanation": "Correctly states that & returns the address where data is stored and supports this with the valid example &b."
+     },
+     {
+      "id": "q6.3",
+      "score": 4,
+      "explanation": "'Returns the value' captures the usual result of dereferencing, though it omits the reference\u2019s more precise description of * as producing an alias for the pointed-to object."
+     },
+     {
+      "id": "q6.4",
+      "score": 5,
+      "explanation": "The expression *(array + offset) correctly addresses an array element using pointer/offset notation."
+     },
+     {
+      "id": "q6.5",
+      "score": 5,
+      "explanation": "Correctly states that sizeof returns the size in bytes of the data stored in a variable; the typographical errors do not affect correctness."
+     },
+     {
+      "id": "q6.6",
+      "score": 2,
+      "explanation": "Discussing passing &bPtr or bPtr directly is a relevant pointer-passing attempt, but it does not name any of the four constant/nonconstant pointer-and-data combinations; the rubric guidance assigns normally 2\u20133 for this kind of response."
+     },
+     {
+      "id": "q6.7",
+      "score": 5,
+      "explanation": "'A pointer to a function' gives the essential definition of a function pointer; the accepted answer does not require explicitly adding that the function\u2019s code resides at its address."
+     }
+    ],
+    "feedback": "Most answers are correct and concise. Q1 needs a clearer address-based definition, Q3 should identify dereferencing more precisely, and Q6 should list all four constant/nonconstant pointer-and-data combinations.",
+    "usedMetadata": [
+     "norms-1",
+     "q6.6-1",
+     "q6.6-ref-1",
+     "q6.7-ref-1"
+    ],
+    "total": 29
+   },
+   "gradedAt": "2026-12-02T20:28",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "6-9": {
+   "basic": {
+    "items": [
+     {
+      "id": "q6.1",
+      "score": 5,
+      "explanation": "Correctly explains that a pointer refers to another value in memory through its address, matching the reference definition."
+     },
+     {
+      "id": "q6.2",
+      "score": 5,
+      "explanation": "Exactly states that & returns the memory address of its operand."
+     },
+     {
+      "id": "q6.3",
+      "score": 5,
+      "explanation": "Correctly identifies * as producing a synonym, or alias, for the object pointed to by its operand."
+     },
+     {
+      "id": "q6.4",
+      "score": 5,
+      "explanation": "The expression *(array + element) correctly uses pointer/offset notation to access an array element."
+     },
+     {
+      "id": "q6.5",
+      "score": 5,
+      "explanation": "Correctly states that sizeof returns its operand's size in bytes."
+     },
+     {
+      "id": "q6.6",
+      "score": 5,
+      "explanation": "Lists all four combinations of constant/nonconstant pointers and constant/nonconstant data required by the reference."
+     },
+     {
+      "id": "q6.7",
+      "score": 5,
+      "explanation": "Correctly conveys that a function pointer holds the address of a function, consistent with the reference answer."
+     }
+    ],
+    "feedback": "All seven answers are correct and complete. The array answer is concise but valid pointer/offset notation, and the function-pointer answer adequately captures the required concept.",
+    "usedMetadata": [],
+    "total": 35
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q6.1",
+      "score": 5,
+      "explanation": "Correctly defines a pointer as referring to another value in memory through its address, matching the reference."
+     },
+     {
+      "id": "q6.2",
+      "score": 5,
+      "explanation": "Exactly states that & returns the memory address of its operand."
+     },
+     {
+      "id": "q6.3",
+      "score": 5,
+      "explanation": "Correctly states that * returns a synonym, or alias, for the object its operand points to."
+     },
+     {
+      "id": "q6.4",
+      "score": 5,
+      "explanation": "The expression *(array + element) correctly demonstrates pointer/offset notation for accessing an array element."
+     },
+     {
+      "id": "q6.5",
+      "score": 5,
+      "explanation": "Correctly states that sizeof returns its operand's size in bytes."
+     },
+     {
+      "id": "q6.6",
+      "score": 5,
+      "explanation": "Names all four required constant/nonconstant pointer-and-data combinations, satisfying the accepted answer."
+     },
+     {
+      "id": "q6.7",
+      "score": 5,
+      "explanation": "Defines a function pointer as a pointer to a function containing its address, which meets the address-based full-credit standard."
+     }
+    ],
+    "feedback": "All seven answers are correct and complete. Q4's concise expression is valid pointer/offset notation, and Q7 adequately conveys that a function pointer holds a function's address.",
+    "usedMetadata": [
+     "q6.6-ref-1",
+     "q6.7-ref-1",
+     "q6.7-a5"
+    ],
+    "total": 35
+   },
+   "gradedAt": "2026-12-02T20:28",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "6-11": {
+   "basic": {
+    "items": [
+     {
+      "id": "q6.1",
+      "score": 4,
+      "explanation": "Correctly describes a pointer as referring to a memory location, but does not explicitly state that it is a variable containing another variable\u2019s address."
+     },
+     {
+      "id": "q6.2",
+      "score": 5,
+      "explanation": "Correctly states that the address operator returns its operand\u2019s memory address."
+     },
+     {
+      "id": "q6.3",
+      "score": 5,
+      "explanation": "Correctly describes dereferencing: accessing the value/object at the address referenced by the pointer."
+     },
+     {
+      "id": "q6.4",
+      "score": 5,
+      "explanation": "Correctly explains pointing to the array\u2019s first element and adding an offset to address other elements."
+     },
+     {
+      "id": "q6.5",
+      "score": 0,
+      "explanation": "Incorrect: sizeof returns the size in bytes of its operand, not specifically the size of a string."
+     },
+     {
+      "id": "q6.6",
+      "score": 0,
+      "explanation": "Does not identify the four constant/nonconstant pointer-and-data combinations; * and & are operators, not the requested four passing modes."
+     },
+     {
+      "id": "q6.7",
+      "score": 4,
+      "explanation": "Correctly identifies a function pointer as pointing to a function, though it does not explicitly describe the address where the function\u2019s code resides."
+     }
+    ],
+    "feedback": "Most answers are correct. Review sizeof and the four pointer-to-function parameter combinations involving const and non-const pointers/data.",
+    "usedMetadata": [],
+    "total": 23
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q6.1",
+      "score": 5,
+      "explanation": "Correctly defines a pointer as referring to a memory location, capturing the reference\u2019s address-based definition."
+     },
+     {
+      "id": "q6.2",
+      "score": 5,
+      "explanation": "Correctly states that & returns its operand\u2019s memory address."
+     },
+     {
+      "id": "q6.3",
+      "score": 5,
+      "explanation": "Correctly describes dereferencing: * yields the value/object at the address referenced by the pointer."
+     },
+     {
+      "id": "q6.4",
+      "score": 5,
+      "explanation": "Correctly explains pointing to the array\u2019s first element and adding an offset to address other elements."
+     },
+     {
+      "id": "q6.5",
+      "score": 0,
+      "explanation": "Incorrect: sizeof returns the size in bytes of its operand, not specifically the size of a string."
+     },
+     {
+      "id": "q6.6",
+      "score": 2,
+      "explanation": "The response gives a relevant pointer/address argument mechanism but omits all four constant/nonconstant pointer-and-data combinations; per the Q6 guidance, this earns partial credit rather than zero."
+     },
+     {
+      "id": "q6.7",
+      "score": 5,
+      "explanation": "Correctly defines a function pointer as a pointer to a function and accurately notes its use in calling a function; the exact phrase about where code resides is not required."
+     }
+    ],
+    "feedback": "Strong answers overall. Q5 needs the general definition of sizeof as the operand\u2019s size in bytes. Q6 should list all four combinations of constant/nonconstant pointers and constant/nonconstant data.",
+    "usedMetadata": [
+     "norms-1",
+     "q6.6-1",
+     "q6.6-ref-1",
+     "q6.7-1",
+     "q6.7-ref-1"
+    ],
+    "total": 27
+   },
+   "gradedAt": "2026-12-02T20:28",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "6-16": {
+   "basic": {
+    "items": [
+     {
+      "id": "q6.1",
+      "score": 5,
+      "explanation": "Correctly defines a pointer as a variable that identifies the memory address of another variable; the added type-specific detail is accurate."
+     },
+     {
+      "id": "q6.2",
+      "score": 3,
+      "explanation": "\u201cReference to a variable\u201d is related to the address-of operator but does not explicitly state that it returns the operand\u2019s memory address."
+     },
+     {
+      "id": "q6.3",
+      "score": 4,
+      "explanation": "Correctly conveys dereferencing by describing access to the pointed-to variable\u2019s value, though the reference more precisely describes the result as an alias for the object."
+     },
+     {
+      "id": "q6.4",
+      "score": 5,
+      "explanation": "The expression *(pointer + element-index) correctly uses pointer/offset notation to access an array element."
+     },
+     {
+      "id": "q6.5",
+      "score": 2,
+      "explanation": "Mentions size, but incorrectly limits the operand to a list object and omits the essential detail that sizeof returns the size in bytes."
+     },
+     {
+      "id": "q6.6",
+      "score": 0,
+      "explanation": "Passing a reference or dereference does not identify the four required combinations of constant/nonconstant pointers and constant/nonconstant data."
+     },
+     {
+      "id": "q6.7",
+      "score": 5,
+      "explanation": "Correctly explains that a function pointer points to a function and notes its common use in passing functions to other functions."
+     }
+    ],
+    "feedback": "Strong answers on pointers, pointer/offset array access, and function pointers. Review the precise meanings of & and sizeof, and memorize the four pointer/data constness combinations for passing pointers to functions.",
+    "usedMetadata": [],
+    "total": 24
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q6.1",
+      "score": 5,
+      "explanation": "Correctly defines a pointer as a variable that points to the memory address of another variable; the note about type specificity is accurate."
+     },
+     {
+      "id": "q6.2",
+      "score": 4,
+      "explanation": "\u201cThe reference to a variable\u201d conveys the general idea but is less precise than the rubric\u2019s required memory address of the operand."
+     },
+     {
+      "id": "q6.3",
+      "score": 5,
+      "explanation": "Correctly explains dereferencing: the star operator yields the value/object that the pointer points to."
+     },
+     {
+      "id": "q6.4",
+      "score": 5,
+      "explanation": "The expression *(pointer + element-index) correctly uses pointer/offset notation to access an array element."
+     },
+     {
+      "id": "q6.5",
+      "score": 3,
+      "explanation": "Correctly states that sizeof returns an object\u2019s size, but omits that the result is in bytes and unnecessarily restricts the operand to a list object."
+     },
+     {
+      "id": "q6.6",
+      "score": 2,
+      "explanation": "Passing a reference or dereference is a relevant pointer-passing attempt, but it does not name any of the four constant/nonconstant pointer-and-data combinations required by the rubric."
+     },
+     {
+      "id": "q6.7",
+      "score": 5,
+      "explanation": "Correctly defines a function pointer as pointing to a function and accurately adds that it enables passing a function to another function; the exact phrase about where code resides is unnecessary."
+     }
+    ],
+    "feedback": "Strong understanding of pointers, dereferencing, array pointer notation, and function pointers. To improve, state that & returns a memory address, sizeof returns a size in bytes for its operand, and Q6 requires all four const/nonconst pointer-data combinations.",
+    "usedMetadata": [
+     "norms-1",
+     "q6.6-1",
+     "q6.6-ref-1",
+     "q6.7-1",
+     "q6.7-a5",
+     "q6.7-ref-1"
+    ],
+    "total": 29
+   },
+   "gradedAt": "2026-12-02T20:28",
+   "mode": "replay",
+   "metadataUsed": true
+  }
+ }
+}

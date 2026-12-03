@@ -1,0 +1,689 @@
+{
+ "assignment": "saq-2",
+ "source": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-2-final-test (ladder, 2026-12-02)",
+ "config": {
+  "assignment": "saq-2",
+  "draft": 1,
+  "writers": [
+   "2-1",
+   "2-3",
+   "2-9",
+   "2-11",
+   "2-15",
+   "2-26"
+  ],
+  "chunks": [
+   "test"
+  ],
+  "model": "fireworks:kimi-k3p1-pro",
+  "metadata": true,
+  "metadataPath": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/backend/metadata/saq-2.json",
+  "metadataEntries": 19,
+  "both": true,
+  "date": "2026-12-02T18:04"
+ },
+ "summary": {
+  "n": 6,
+  "basic": {
+   "mae": 4.833333333333333,
+   "signed": -4.833333333333333,
+   "qwk": 0.4050901378579004,
+   "spearman": 0.8827348295047495,
+   "ci95": {
+    "qwkVsMean": [
+     0.029585798816567976,
+     0.532319391634981
+    ],
+    "maeVsMean": [
+     3.3333333333333335,
+     6.333333333333333
+    ],
+    "spearmanVsMean": [
+     0.3178208630818641,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "aligned": {
+   "mae": 1.1666666666666667,
+   "signed": 0.0,
+   "qwk": 0.888,
+   "spearman": 0.8116794499134278,
+   "ci95": {
+    "qwkVsMean": [
+     -0.17391304347826098,
+     0.9323308270676691
+    ],
+    "maeVsMean": [
+     0.75,
+     1.5833333333333333
+    ],
+    "spearmanVsMean": [
+     0.0,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "humanHuman": {
+   "mae": 4.666666666666667,
+   "qwk": 0.24179829890643978,
+   "spearman": 0.20291986247835694
+  }
+ },
+ "results": {
+  "2-1": {
+   "basic": {
+    "items": [
+     {
+      "id": "q2.1",
+      "score": 2,
+      "explanation": "Correctly identifies attributes (data members), but omits member functions and adds subclass/access-specifier details not required by the reference."
+     },
+     {
+      "id": "q2.2",
+      "score": 4,
+      "explanation": "Correctly distinguishes class member variables from variables local to a method, though it does not explicitly state that data members are accessible from any member function."
+     },
+     {
+      "id": "q2.3",
+      "score": 2,
+      "explanation": "Correctly notes that constructors create class instances, but omits both key reference distinctions: automatic invocation on object creation and the absence of a return type."
+     },
+     {
+      "id": "q2.4",
+      "score": 1,
+      "explanation": "\u201cDuring compilation\u201d is too vague; it does not explain that a default constructor is provided only when no constructor is defined."
+     },
+     {
+      "id": "q2.5",
+      "score": 5,
+      "explanation": "Correctly states that a class can have as many constructors as desired, with the valid overloading requirement of different parameters."
+     },
+     {
+      "id": "q2.6",
+      "score": 4,
+      "explanation": "Correctly explains the prototype as a declaration and the definition as containing the function\u2019s implementation, but does not explicitly identify the return and parameter types as parts of the signature."
+     },
+     {
+      "id": "q2.7",
+      "score": 2,
+      "explanation": "Sharing information among files is broadly correct, but the answer omits the specific role of storing a class interface, including data members and member-function prototypes."
+     }
+    ],
+    "feedback": "The strongest answers are Q2, Q5, and Q6. Several others give broadly relevant ideas but omit essential details from the reference answers, especially Q3, Q4, and Q7.",
+    "usedMetadata": [],
+    "total": 20
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q2.1",
+      "score": 3,
+      "explanation": "Identifies attributes (data members) and adds inheritance/access-specifier details, but omits member functions; under the Q1 guidance, this one-component answer earns partial credit."
+     },
+     {
+      "id": "q2.2",
+      "score": 4,
+      "explanation": "Correctly contrasts declaration as a class member with declaration local to a method. This supplies the accepted declaration-location distinction, though it does not explicitly explain access scope or lifetime."
+     },
+     {
+      "id": "q2.3",
+      "score": 4,
+      "explanation": "Gives a substantive contrast: constructors create class instances, whereas other functions have varied purposes. Consistent with the Q3 guidance, one clear distinction earns high partial credit despite omitting automatic invocation and return types."
+     },
+     {
+      "id": "q2.4",
+      "score": 1,
+      "explanation": "\u201cDuring compilation\u201d gives only timing and does not state the required condition that no constructor was explicitly provided, which the Q4 guidance says earns only 0\u20132."
+     },
+     {
+      "id": "q2.5",
+      "score": 5,
+      "explanation": "Correctly states that as many constructors as desired can be created, with the valid overloading requirement that their parameters differ."
+     },
+     {
+      "id": "q2.6",
+      "score": 4,
+      "explanation": "Clearly distinguishes a prototype as a declaration from a definition as the function\u2019s implementation (\u201cguts\u201d). The prototype\u2019s signature is not fully specified, but the Q6 guidance does not require that for substantial credit."
+     },
+     {
+      "id": "q2.7",
+      "score": 3,
+      "explanation": "Correctly identifies sharing information across files, conveying reuse, but gives no further detail about declarations, interfaces, or implementation separation; this fits the minimal-correct baseline of 3."
+     }
+    ],
+    "feedback": "The strongest answers are Q5 and Q6. Q2 and Q3 provide correct but incomplete contrasts, while Q1 omits member functions and Q4 misses the condition for default-constructor creation. Q7 is correct but very brief.",
+    "usedMetadata": [
+     "q2.1-1",
+     "q2.1-ref-1",
+     "q2.2-1",
+     "q2.2-ref-1",
+     "q2.3-1",
+     "q2.3-ref-1",
+     "q2.4-1",
+     "q2.4-ref-1",
+     "q2.6-1",
+     "q2.6-ref-1",
+     "q2.7-1",
+     "q2.7-ref-1"
+    ],
+    "total": 24
+   },
+   "gradedAt": "2026-12-02T18:04",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "2-3": {
+   "basic": {
+    "items": [
+     {
+      "id": "q2.1",
+      "score": 5,
+      "explanation": "Correctly states that a class definition can contain data members and member function declarations, with additional accurate details about access specifiers and syntax."
+     },
+     {
+      "id": "q2.2",
+      "score": 4,
+      "explanation": "Correctly explains the scope and lifetime of local variables, but does not explicitly state that data members can be accessed by any member function of the class."
+     },
+     {
+      "id": "q2.3",
+      "score": 3,
+      "explanation": "Correctly describes typical constructor purposes and notes that constructors do not return values, but omits the key distinction that constructors run automatically when objects are created while ordinary functions must be called explicitly."
+     },
+     {
+      "id": "q2.4",
+      "score": 0,
+      "explanation": "Incorrectly ties creation of a default constructor to having no parameters; the compiler provides one when the class defines no constructor."
+     },
+     {
+      "id": "q2.5",
+      "score": 0,
+      "explanation": "Does not state that a class can have an unlimited number of constructors and instead gives an incorrect answer about constructor calls per object."
+     },
+     {
+      "id": "q2.6",
+      "score": 2,
+      "explanation": "Correctly identifies a prototype as a declaration, but omits its signature components and does not explain that a definition contains the function's actual body."
+     },
+     {
+      "id": "q2.7",
+      "score": 0,
+      "explanation": "Provides no explanation that a header file stores a class interface, including data members and member-function prototypes."
+     }
+    ],
+    "feedback": "Q1 is complete, and Q2 is mostly correct. Q3 and Q6 need the missing central distinctions, while Q4, Q5, and Q7 do not provide the required answers.",
+    "usedMetadata": [],
+    "total": 14
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q2.1",
+      "score": 5,
+      "explanation": "Identifies both data members and function declarations, with additional correct access-specifier and syntax details; this fully matches the accepted components of a class definition."
+     },
+     {
+      "id": "q2.2",
+      "score": 5,
+      "explanation": "Correctly associates data members with class attributes and clearly states both the function-local scope and call-limited lifetime of local variables, satisfying the accepted scope and lifetime contrasts."
+     },
+     {
+      "id": "q2.3",
+      "score": 5,
+      "explanation": "Gives two substantive constructor-versus-function distinctions: constructors initialize data members/resources and cannot return values. Under the accepted reference, initialization combined with the return-type distinction earns full credit."
+     },
+     {
+      "id": "q2.4",
+      "score": 1,
+      "explanation": "Confuses the condition with having no parameters. The question asks when the compiler creates a default constructor, which occurs when the class explicitly provides no constructor, not merely when no arguments are supplied."
+     },
+     {
+      "id": "q2.5",
+      "score": 0,
+      "explanation": "Does not state that a class can have an unlimited number of constructors; saying it depends on the class type and discussing constructor calls per object does not answer the question."
+     },
+     {
+      "id": "q2.6",
+      "score": 4,
+      "explanation": "Correctly identifies a prototype as a declaration, but the statement about definitions does not explain that a definition supplies the implementation or body. This is an accurate but incomplete contrast."
+     },
+     {
+      "id": "q2.7",
+      "score": 0,
+      "explanation": "The answer 'No' provides no explanation of a header file's role in storing declarations or interfaces, supporting reuse, or separating implementation."
+     }
+    ],
+    "feedback": "Strong answers on class contents, variable scope and lifetime, and constructors. The main gaps are the conditions for compiler-generated default constructors, the number of constructors permitted, and the role of header files; the function-definition explanation also needs to mention the implementation body.",
+    "usedMetadata": [
+     "q2.1-ref-1",
+     "q2.2-ref-1",
+     "q2.3-ref-1",
+     "q2.3-1",
+     "q2.4-ref-1",
+     "q2.4-1",
+     "q2.6-ref-1",
+     "q2.6-1",
+     "q2.7-ref-1"
+    ],
+    "total": 20
+   },
+   "gradedAt": "2026-12-02T18:04",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "2-9": {
+   "basic": {
+    "items": [
+     {
+      "id": "q2.1",
+      "score": 2,
+      "explanation": "The answer correctly includes member functions but omits data members (attributes), one of the two components in the reference."
+     },
+     {
+      "id": "q2.2",
+      "score": 4,
+      "explanation": "The declaration locations are correctly distinguished, but the answer does not explicitly state that data members are accessible to all member functions while local variables are accessible only within their defining function."
+     },
+     {
+      "id": "q2.3",
+      "score": 2,
+      "explanation": "The answer correctly explains that constructors have no return type, unlike functions, but omits that constructors run automatically when objects are created whereas functions must be called explicitly."
+     },
+     {
+      "id": "q2.4",
+      "score": 5,
+      "explanation": "This correctly states that C++ creates a default constructor when the class does not explicitly provide a constructor."
+     },
+     {
+      "id": "q2.5",
+      "score": 5,
+      "explanation": "\u201cAs many as you want\u201d correctly conveys that a class can have an unlimited number of constructors."
+     },
+     {
+      "id": "q2.6",
+      "score": 2,
+      "explanation": "The answer captures that prototypes omit implementation details, but it does not identify the function signature or explain that a definition includes the function body."
+     },
+     {
+      "id": "q2.7",
+      "score": 0,
+      "explanation": "The answer describes library access rather than the header file\u2019s role in storing a class interface, including data members and member-function prototypes."
+     }
+    ],
+    "feedback": "You answered Q4 and Q5 fully and showed partial understanding of class scope, constructors, and prototypes. Review the two parts of a class definition, automatic constructor invocation, function signatures and bodies, and the purpose of header files.",
+    "usedMetadata": [],
+    "total": 20
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q2.1",
+      "score": 3,
+      "explanation": "Identifies member functions but omits data members, so it supplies only one of the two components required by the rubric."
+     },
+     {
+      "id": "q2.2",
+      "score": 5,
+      "explanation": "Correctly contrasts declaration location and scope: data members belong to the class outside member-function bodies, while local variables are declared within a function body."
+     },
+     {
+      "id": "q2.3",
+      "score": 4,
+      "explanation": "Clearly states the return-type distinction between constructors and functions, but does not mention automatic invocation at object creation or explicit function calls."
+     },
+     {
+      "id": "q2.4",
+      "score": 5,
+      "explanation": "Correctly states the full-credit condition: the compiler creates a default constructor when the class explicitly includes no constructor."
+     },
+     {
+      "id": "q2.5",
+      "score": 5,
+      "explanation": "\u201cAs many as you want\u201d correctly conveys that a class can have an unlimited number of constructors."
+     },
+     {
+      "id": "q2.6",
+      "score": 4,
+      "explanation": "Accurately describes the prototype as a public interface that hides implementations, but does not clearly explain the signature or explicitly contrast declaration with definition."
+     },
+     {
+      "id": "q2.7",
+      "score": 1,
+      "explanation": "The answer focuses on access to the Standard Library and making string work, giving only a vague, largely off-target account rather than explaining reusable class declarations or interfaces."
+     }
+    ],
+    "feedback": "Strong answers on scope, default constructors, and constructor count. Q1 needs data members as well as member functions; Q3 and Q6 would benefit from fuller contrasts, and Q7 should explain that headers store reusable declarations or class interfaces.",
+    "usedMetadata": [
+     "norms-1",
+     "q2.1-1",
+     "q2.1-ref-1",
+     "q2.2-1",
+     "q2.2-ref-1",
+     "q2.3-1",
+     "q2.3-ref-1",
+     "q2.4-1",
+     "q2.4-ref-1",
+     "q2.4-a5",
+     "q2.6-1",
+     "q2.6-ref-1",
+     "q2.7-1",
+     "q2.7-ref-1"
+    ],
+    "total": 27
+   },
+   "gradedAt": "2026-12-02T18:04",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "2-11": {
+   "basic": {
+    "items": [
+     {
+      "id": "q2.1",
+      "score": 5,
+      "explanation": "Correctly identifies variables (data members) and functions (member functions) as typical class contents; the public/private detail is additional accurate context."
+     },
+     {
+      "id": "q2.2",
+      "score": 3,
+      "explanation": "Correctly states that a local variable is accessible only within its member function, but incorrectly says a data member is accessible throughout the program rather than by member functions of the class."
+     },
+     {
+      "id": "q2.3",
+      "score": 2,
+      "explanation": "Gives a partially correct description of constructor initialization, but omits both key distinctions: automatic invocation at object creation and the absence of a constructor return type. Functions do not necessarily modify variables."
+     },
+     {
+      "id": "q2.4",
+      "score": 4,
+      "explanation": "Correctly states that a default constructor is created when the programmer does not provide one, but does not explicitly state that defining any constructor suppresses compiler creation of the default."
+     },
+     {
+      "id": "q2.5",
+      "score": 5,
+      "explanation": "\u201cInfinite\u201d correctly conveys the reference answer\u2019s unlimited number of constructors."
+     },
+     {
+      "id": "q2.6",
+      "score": 4,
+      "explanation": "Correctly distinguishes the absence of implementation code in a prototype from the executable body in a definition, but omits the prototype\u2019s signature details: name, return type, and parameter types."
+     },
+     {
+      "id": "q2.7",
+      "score": 2,
+      "explanation": "Recognizes reuse and shared declarations, but does not identify the header\u2019s specific role in storing a class interface, including data members and member-function prototypes."
+     }
+    ],
+    "feedback": "You answered every question and were strongest on class contents, constructor count, and the basic prototype/definition distinction. Review data-member scope, constructor invocation and return types, and the role of header files in declaring class interfaces.",
+    "usedMetadata": [],
+    "total": 25
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q2.1",
+      "score": 5,
+      "explanation": "Identifies both variables (data members) and functions (member functions); the additional public/private wording is not penalized."
+     },
+     {
+      "id": "q2.2",
+      "score": 5,
+      "explanation": "Correctly restricts the local variable to its member function and conveys broader data-member access; the imprecise phrase \u201cthroughout the program\u201d is tolerated under the rubric."
+     },
+     {
+      "id": "q2.3",
+      "score": 3,
+      "explanation": "Gives a useful initialization-versus-modification contrast, but omits the clearer distinctions of automatic invocation, explicit calls, and return type."
+     },
+     {
+      "id": "q2.4",
+      "score": 5,
+      "explanation": "Correctly states the sufficient condition: the compiler provides a default constructor when the programmer does not specify one."
+     },
+     {
+      "id": "q2.5",
+      "score": 5,
+      "explanation": "\u201cInfinite\u201d correctly conveys that an unlimited number of constructors can be created."
+     },
+     {
+      "id": "q2.6",
+      "score": 4,
+      "explanation": "Clearly contrasts the absence of implementation code in a prototype with executable code in the definition, but does not describe the prototype\u2019s signature or interface."
+     },
+     {
+      "id": "q2.7",
+      "score": 3,
+      "explanation": "The common, reusable location for functions is a minimal but correct reusability explanation, without further detail about declarations, interfaces, or implementation separation."
+     }
+    ],
+    "feedback": "Strong overall. The main improvements are to give more precise constructor-versus-function distinctions, describe a prototype as a declaration/signature, and explain header files in terms of reusable declarations or interfaces.",
+    "usedMetadata": [
+     "norms-1",
+     "q2.1-ref-1",
+     "q2.2-1",
+     "q2.2-ref-1",
+     "q2.3-1",
+     "q2.3-ref-1",
+     "q2.4-ref-1",
+     "q2.6-1",
+     "q2.6-ref-1",
+     "q2.7-1",
+     "q2.7-ref-1"
+    ],
+    "total": 30
+   },
+   "gradedAt": "2026-12-02T18:04",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "2-15": {
+   "basic": {
+    "items": [
+     {
+      "id": "q2.1",
+      "score": 5,
+      "explanation": "\u201cData and methods\u201d correctly identifies data members and member functions."
+     },
+     {
+      "id": "q2.2",
+      "score": 4,
+      "explanation": "Correctly contrasts function-local scope with broader data-member access, but public access is not required for data members to be accessible by all member functions."
+     },
+     {
+      "id": "q2.3",
+      "score": 3,
+      "explanation": "Correctly notes initialization and the lack of a return value/type, but omits the key distinction that constructors run automatically upon object creation while other functions are explicitly called."
+     },
+     {
+      "id": "q2.4",
+      "score": 4,
+      "explanation": "Correctly states that a parameterless default constructor is provided when no constructor exists, but does not explicitly clarify that defining any constructor suppresses compiler creation of the default."
+     },
+     {
+      "id": "q2.5",
+      "score": 0,
+      "explanation": "Incorrectly ties the number of constructors to the number of objects; a class can have an unlimited number of constructors."
+     },
+     {
+      "id": "q2.6",
+      "score": 4,
+      "explanation": "Correctly distinguishes a declaration from a definition containing the function\u2019s implementation, though it does not specify the prototype\u2019s signature components."
+     },
+     {
+      "id": "q2.7",
+      "score": 5,
+      "explanation": "Correctly states that a header file stores member-function prototypes and data members, matching the class-interface role."
+     }
+    ],
+    "feedback": "Strong overall understanding. Review automatic constructor invocation, when compiler-generated default constructors are suppressed, and that constructor count is not determined by object count.",
+    "usedMetadata": [],
+    "total": 25
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q2.1",
+      "score": 5,
+      "explanation": "Identifies both required components: data members (\u201cdata\u201d) and member functions (\u201cmethods\u201d)."
+     },
+     {
+      "id": "q2.2",
+      "score": 5,
+      "explanation": "Correctly states that local variables are restricted to their function and contrasts this with the broader accessibility of data members; the imprecise public-access wording does not undermine the core scope distinction."
+     },
+     {
+      "id": "q2.3",
+      "score": 5,
+      "explanation": "Gives two valid distinctions: constructors initialize objects/data members, while ordinary functions perform tasks, and constructors cannot return values. Initialization combined with the return-type distinction earns full credit."
+     },
+     {
+      "id": "q2.4",
+      "score": 5,
+      "explanation": "Correctly states that a default constructor is declared when no constructor exists; the converse consequence is not required."
+     },
+     {
+      "id": "q2.5",
+      "score": 0,
+      "explanation": "Incorrectly ties the number of constructors to the number of objects. A class may have an unlimited number of constructors, independent of its objects."
+     },
+     {
+      "id": "q2.6",
+      "score": 4,
+      "explanation": "Clearly contrasts a prototype as a declaration with a definition that specifies what the function does, but does not precisely describe the prototype\u2019s signature or interface."
+     },
+     {
+      "id": "q2.7",
+      "score": 4,
+      "explanation": "Correctly identifies both member-function prototypes and data members as header-file contents, though it does not explain the class interface, reuse, or separation of implementation."
+     }
+    ],
+    "feedback": "Strong answers overall. The main error is Q5: constructor overloading is not determined by the number of objects, and a class can have an unlimited number of constructors. Q6 and Q7 are correct but could be more precise about signatures, interfaces, and reuse.",
+    "usedMetadata": [
+     "norms-1",
+     "q2.1-1",
+     "q2.1-ref-1",
+     "q2.2-1",
+     "q2.2-ref-1",
+     "q2.3-1",
+     "q2.3-ref-1",
+     "q2.4-1",
+     "q2.4-ref-1",
+     "q2.6-1",
+     "q2.6-ref-1",
+     "q2.7-1",
+     "q2.7-ref-1"
+    ],
+    "total": 28
+   },
+   "gradedAt": "2026-12-02T18:04",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "2-26": {
+   "basic": {
+    "items": [
+     {
+      "id": "q2.1",
+      "score": 5,
+      "explanation": "\u201cData and functions\u201d correctly captures data members and member functions."
+     },
+     {
+      "id": "q2.2",
+      "score": 3,
+      "explanation": "Correctly states that a local variable is available only within its function, but omits that data members are accessible from any member function in the class."
+     },
+     {
+      "id": "q2.3",
+      "score": 2,
+      "explanation": "Correctly notes that a constructor initializes an object, but does not explain automatic invocation on object creation or the lack of a return type; saying a function is \u201cpart of an object\u201d is not the requested distinction."
+     },
+     {
+      "id": "q2.4",
+      "score": 5,
+      "explanation": "Correctly states that a default constructor is created when one is not explicitly provided."
+     },
+     {
+      "id": "q2.5",
+      "score": 5,
+      "explanation": "\u201cAs many as the programmer wants\u201d correctly conveys that there is no fixed limit."
+     },
+     {
+      "id": "q2.6",
+      "score": 5,
+      "explanation": "Correctly explains that the definition contains the function\u2019s code, while the prototype gives its name, return type (\u201coutput\u201d), and parameters (\u201cinput\u201d)."
+     },
+     {
+      "id": "q2.7",
+      "score": 1,
+      "explanation": "Reusability is a tangential benefit, but the answer omits the header file\u2019s primary role of storing the class interface, including data members and member-function prototypes."
+     }
+    ],
+    "feedback": "Most answers are correct and concise. Q2 needs the data-member scope, Q3 needs the constructor/function invocation and return-type distinctions, and Q7 should describe the class interface stored in a header file.",
+    "usedMetadata": [],
+    "total": 26
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q2.1",
+      "score": 5,
+      "explanation": "\u201cData and functions\u201d concisely identifies both required components: data members and member functions."
+     },
+     {
+      "id": "q2.2",
+      "score": 4,
+      "explanation": "Correctly states the function-local scope of a local variable, but does not explain the contrasting class-wide availability of data members."
+     },
+     {
+      "id": "q2.3",
+      "score": 3,
+      "explanation": "Correctly says a constructor initializes an object, but \u201ca function is part of an object\u201d provides little meaningful contrast and omits distinctions such as automatic invocation or return type."
+     },
+     {
+      "id": "q2.4",
+      "score": 5,
+      "explanation": "Correctly identifies the required condition: a default constructor is created when one is not explicitly provided."
+     },
+     {
+      "id": "q2.5",
+      "score": 5,
+      "explanation": "\u201cAs many as the programmer wants\u201d correctly conveys that there is no fixed limit on the number of constructors."
+     },
+     {
+      "id": "q2.6",
+      "score": 5,
+      "explanation": "Accurately contrasts the definition\u2019s working code with the prototype\u2019s name, input parameters, and output/return type."
+     },
+     {
+      "id": "q2.7",
+      "score": 3,
+      "explanation": "Function reusability is a minimal but acceptable purpose of header files, though the answer lacks specifics about declarations, interfaces, or implementation separation."
+     }
+    ],
+    "feedback": "Strong, concise answers overall. Q2 would be improved by contrasting local scope with data-member accessibility, Q3 needs a clearer constructor-versus-function distinction, and Q7 could specifically mention reusable declarations or class interfaces.",
+    "usedMetadata": [
+     "norms-1",
+     "q2.1-ref-1",
+     "q2.1-1",
+     "q2.2-ref-1",
+     "q2.2-1",
+     "q2.3-ref-1",
+     "q2.3-1",
+     "q2.4-ref-1",
+     "q2.4-1",
+     "q2.6-ref-1",
+     "q2.6-1",
+     "q2.7-ref-1",
+     "q2.7-1"
+    ],
+    "total": 30
+   },
+   "gradedAt": "2026-12-02T18:04",
+   "mode": "replay",
+   "metadataUsed": true
+  }
+ }
+}

@@ -1,0 +1,150 @@
+{
+  "assignment": "saq-1",
+  "generatedFrom": {
+    "split": "backend/split.json",
+    "chunks": [
+      1
+    ],
+    "run": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-1-train-baseline",
+    "grader": "basic",
+    "method": "calibrate.py generate",
+    "model": "fireworks:kimi-k3p1-pro",
+    "date": "2026-12-02T17:52",
+    "targets": [
+      "q1.2",
+      "q1.1",
+      "q1.3",
+      "q1.6"
+    ]
+  },
+  "notes": [
+    {
+      "id": "norms-1",
+      "criterion": null,
+      "round": 1,
+      "note": "Course norms: the raters in this course scored in the middle of the scale. Across 23 past submissions the mean total was 28 out of 35, with a range of 21 to 33.5. The top score of 5 was given in 22% to 96% of ratings depending on the item. Most common score per item: Q1 5, Q2 3, Q3 3, Q4 5, Q5 5, Q6 5, Q7 5. When torn between two levels, the raters chose the higher one.",
+      "evidence": "Computed from the human score distribution of 23 submissions."
+    },
+    {
+      "id": "q1.2-1",
+      "criterion": "q1.2",
+      "round": 1,
+      "note": "Q2: A 5 normally required both coding (phase 5) and solution refinement (phase 7), with ordinary synonyms such as implementation and refining accepted and phase numbers unnecessary. Naming only one target generally earned 3–4 (occasionally 5), while nearby stages such as construction/transition or discussion of debugging/finalization usually earned 1–3 rather than an automatic zero. Extra stages did not prevent a 4–5 when both targets were present, but overbroad or indiscriminate stage lists were not reliably rewarded. The raters were thus lenient about wording and partial knowledge, not about treating every life-cycle list as correct.",
+      "evidence": "Four answers naming both target stages earned 5/4 or 5/5, two agreed one-target answers earned 3/3, and four responses limited to testing activities or verification/debugging still received scores ranging from 0 to 3 rather than uniform zeros."
+    },
+    {
+      "id": "q1.1-1",
+      "criterion": "q1.1",
+      "round": 1,
+      "note": "Q1: The raters reserved 5 for answers explicitly conveying that a prototype simulates the behavior of portions of the desired software product, or an equivalently specific account of modeling its behavior, without requiring verbatim wording. They gave partial credit rather than zero for plausible alternative purposes: a vague or generic benefit generally earned 2, while developed explanations involving feasibility, high-risk issues, early evaluation or feedback, or demonstrating intended behavior could earn 3–4. Even finding errors before finalization earned 2 from both raters, and merely collecting data earned 1–2; no response received 0. The raters were therefore lenient about omitted reference terminology, although their scores varied at the upper boundary when an answer was specific but did not explicitly mention simulation.",
+      "evidence": "Fifteen of the 46 human scores were 2, including both scores for the error-finding answer, while all eight responses with agreed 5/5 scores explicitly conveyed simulation of portions of the desired product."
+    },
+    {
+      "id": "q1.3-1",
+      "criterion": "q1.3",
+      "round": 1,
+      "note": "Q3: The raters credited accurate object-oriented programming benefits broadly, not just the words “abstraction” and “reusability”: modularity, encapsulation/inheritance, extensibility, maintainability, easier debugging, reduced redundant code, flexibility, and breaking large problems into smaller ones all counted. Clear explanations of both reference advantages or of several other valid benefits could earn 5; a concise list of several valid benefits could earn 4, while one or two valid benefits generally earned 3–4, with occasional 5s. Describing objects, classes, or attributes without identifying a benefit earned 1, and extra accurate advantages did not lower the score. Omission of abstraction by itself was not a reason to cap an otherwise substantive answer at 3.",
+      "evidence": "Eleven responses that named reusability without explicitly naming abstraction still received a 4 or 5 from at least one rater, and 28 of the 46 human scores were 4 or 5."
+    },
+    {
+      "id": "q1.6-1",
+      "criterion": "q1.6",
+      "round": 1,
+      "note": "Q6: Raters treated a clear local/global distinction—inside functions or blocks versus outside functions—as sufficient for 5, without requiring the word “anywhere,” and they overlooked added restrictions such as “before main” or “at the beginning” when that distinction remained clear. An answer saying only “anywhere” or “almost anywhere” was incomplete and typically earned about 3, rising to 3–4 with useful scope or before-use detail; a single-location or bare before-use answer generally earned 1–3. Raters were lenient about imprecise placement wording, but a substantive error such as putting globals outside the source code prevented a consensus 5.",
+      "evidence": "All four responses both raters scored 5 used the local/global distinction without saying “anywhere,” whereas the four “anywhere”-only responses received scores of 2–4 and none received 5."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "q1.2-a3",
+      "criterion": "q1.2",
+      "score": 3,
+      "writer": "1-20",
+      "draft": 1,
+      "span": [
+        79,
+        116
+      ],
+      "comment": "Naming refining earned substantial partial credit despite the omission of coding and the inclusion of extra downstream stages; both raters awarded 3."
+    },
+    {
+      "id": "q1.1-a2",
+      "criterion": "q1.1",
+      "score": 2,
+      "writer": "1-5",
+      "draft": 1,
+      "span": [
+        4,
+        66
+      ],
+      "comment": "Both raters treated this as a plausible but incomplete prototyping benefit, earning partial credit despite omitting simulation of the desired product."
+    },
+    {
+      "id": "q1.3-a5",
+      "criterion": "q1.3",
+      "score": 5,
+      "writer": "1-1",
+      "draft": 1,
+      "span": [
+        281,
+        673
+      ],
+      "comment": "Several accurate, explained benefits—flexibility, modularity, less redundant code, readability, and easier debugging—earned full credit without using the reference wording."
+    },
+    {
+      "id": "q1.3-a4-1",
+      "criterion": "q1.3",
+      "score": 4,
+      "writer": "1-6",
+      "draft": 1,
+      "span": [
+        222,
+        339
+      ],
+      "comment": "A concise list of several valid advantages earned 4; explicit mention of abstraction was not required."
+    },
+    {
+      "id": "q1.6-a5",
+      "criterion": "q1.6",
+      "score": 5,
+      "writer": "1-6",
+      "draft": 1,
+      "span": [
+        537,
+        772
+      ],
+      "comment": "Both raters gave full credit because the global/local distinction was clear; the extra “just before” and “at the beginning” restrictions were treated leniently."
+    }
+  ],
+  "referenceEdits": [
+    {
+      "id": "q1.2-ref-1",
+      "criterion": "q1.2",
+      "round": 1,
+      "text": "Testing can influence coding (phase 5; implementation), because errors may require code to be rewritten, and solution refinement (phase 7; refining). Award full credit when both are identified, substantial partial credit when only one is identified, and limited partial credit for nearby life-cycle terminology such as construction/transition or relevant testing discussion; phase numbers are not required, and additional stages do not by themselves invalidate an answer that clearly includes both core stages.",
+      "original": "The testing stage can influence both the coding stage (phase 5) and the solution refinement stage (phase 7)"
+    },
+    {
+      "id": "q1.1-ref-1",
+      "criterion": "q1.1",
+      "round": 1,
+      "text": "Full credit: A prototype simulates the behavior of portions of the desired software product, or provides an equivalently specific explanation of how it models or demonstrates that behavior. Award partial credit for other plausible prototyping roles, such as finding errors before finalization, clarifying the problem, demonstrating feasibility, addressing major or high-risk issues, serving as a proof of concept, or supporting early evaluation and feedback; do not require the exact phrase “simulating the behavior” for partial credit.",
+      "original": "To simulate the behaviour of portions of the desired software product."
+    },
+    {
+      "id": "q1.3-ref-1",
+      "criterion": "q1.3",
+      "round": 1,
+      "text": "The main advantages are abstraction and reusability. Also accept other accurate benefits, including modularity, encapsulation, inheritance, extensibility, maintainability, easier debugging, reduced redundant code, flexibility, and decomposing large problems into manageable parts. A well-explained set of valid benefits can earn full credit even without using the words “abstraction” or “reusability”; merely describing objects, classes, or attributes does not state an advantage.",
+      "original": "Abstraction and reusability."
+    },
+    {
+      "id": "q1.6-ref-1",
+      "criterion": "q1.6",
+      "round": 1,
+      "text": "Variables can be declared in many places in a C++ program, subject to scope and declaration-before-use rules. For full credit, distinguish local variables, declared inside a function or block, from global variables, declared outside functions; an answer need not use the word “anywhere” if this distinction is clear. “Anywhere” or “before use” alone is only a partial answer. Do not penalize imprecise additions such as “before main” or “at the beginning of the function” when the local/global distinction is otherwise clear, but do not accept substantive errors such as claiming that global variables are declared outside the source code.",
+      "original": "Variables can be declared anywhere in a program. They can be declared inside a function (local variables) or outside the functions (global variables)"
+    }
+  ],
+  "dropped": []
+}

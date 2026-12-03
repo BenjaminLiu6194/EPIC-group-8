@@ -1,0 +1,201 @@
+{
+  "assignment": "saq-7",
+  "generatedFrom": {
+    "split": "backend/split.json",
+    "chunks": [
+      1
+    ],
+    "run": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-7-train-baseline",
+    "grader": "basic",
+    "method": "calibrate.py generate",
+    "model": "fireworks:kimi-k3p1-pro",
+    "date": "2026-12-02T20:29",
+    "targets": [
+      "q7.6",
+      "q7.7",
+      "q7.3",
+      "q7.2",
+      "q7.1"
+    ]
+  },
+  "notes": [
+    {
+      "id": "norms-1",
+      "criterion": null,
+      "round": 1,
+      "note": "Course norms: the raters in this course scored in the middle of the scale. Across 21 past submissions the mean total was 29 out of 35, with a range of 21.5 to 33. The top score of 5 was given in 12% to 88% of ratings depending on the item. Most common score per item: Q1 4, Q2 5, Q3 5, Q4 5, Q5 5, Q6 4, Q7 5. When torn between two levels, the raters chose the higher one.",
+      "evidence": "Computed from the human score distribution of 21 submissions."
+    },
+    {
+      "id": "q7.6-1",
+      "criterion": "q7.6",
+      "round": 1,
+      "note": "Q6: Raters accepted either bidirectional/backward traversal (including easier navigation or manipulation) or faster insertion/deletion as a correct main advantage; they did not require the reference’s constant-time wording or its before-a-given-location/at-the-end cases for high credit. A brief, correct traversal answer generally earned 3–4, while an answer identifying constant-time deletion or faster insertion/deletion earned 4–5, and even a very concise operation-based answer could earn 5. Merely describing predecessor and successor pointers still received 3–4, but the only answer listing disadvantages alone split the raters (0 and 4), so it established no stable convention for credit.",
+      "evidence": "The 16 traversal/navigation answers drew 15 ratings of 3, 16 of 4, and one of 5, whereas the three answers citing deletion or insertion/deletion speed drew two 4s and four 5s."
+    },
+    {
+      "id": "q7.7-1",
+      "criterion": "q7.7",
+      "round": 1,
+      "note": "Q7: A blank answer earned 0. An answer identifying extra memory or storage for the additional previous/back pointer earned 5; general claims of greater memory use were sufficient, and quantitative overstatements or other imprecision were not penalized when the storage disadvantage was clear. A complexity-only disadvantage—more pointer updates, harder insertion/deletion or node creation, or trickier end cases—earned partial credit, usually 3, with 4 given for a fuller explanation connecting the extra pointers to more involved insertion and deletion. The exact phrase “back pointers” was not required for full credit, but complexity alone did not earn 5.",
+      "evidence": "Both raters gave 5 to all 12 responses citing added memory or storage, while the eight complexity-only responses received 3 or 4 and the one blank response received 0."
+    },
+    {
+      "id": "q7.3-1",
+      "criterion": "q7.3",
+      "round": 1,
+      "note": "Q3: Clear direct/random-access answers earned 4–5, with 5 typical when they also explained that linked lists require traversal; material technical confusion could reduce an otherwise relevant answer to 2. Raters did not require the reference wording: accurate alternative advantages such as lower memory use, contiguous storage, and easier implementation earned 3–4. Head-tracking, implementation-complexity, or otherwise list-focused answers without a usable array advantage generally earned 1–3, not an automatic 0. No response received 0, and the raters sometimes differed sharply on weak or nonstandard answers.",
+      "evidence": "Nine essays received 5/5, four additional clear direct-access essays received 4/5 or 5/4, and the three answers citing only memory, contiguity, or implementation benefits received 4/3, 4/3, and 4/4; across 42 ratings there were twenty-three 5s and no 0s."
+    },
+    {
+      "id": "q7.2-1",
+      "criterion": "q7.2",
+      "round": 1,
+      "note": "Q2: Full credit (5) required a clear statement that a linked list's size is variable or dynamic—that it can grow or shrink, allocate more memory as items are added, or avoid an array's fixed declared capacity. Raters were lenient about wording and extraneous errors: once that core idea was present, additional insertion/deletion comments or even an incorrect claim about arrays did not reduce the score. A vague overstatement such as \"no limit as to how many you create\" earned only 3, while \"constant time insertion and deletion\" alone was treated as a correct alternative advantage worth substantial partial credit (3–4), not as a missing-reference failure. On-the-fly allocation for more items was accepted at near-full to full credit (4–5).",
+      "evidence": "Of 21 essays, 18 received 5/5; the exceptions were 3/3 for the vague \"no limit\" response, 3/4 for constant-time insertion/deletion alone, and 5/4 for on-the-fly allocation, while the response with an additional false claim about array insertion still received 5/5."
+    },
+    {
+      "id": "q7.1-1",
+      "criterion": "q7.1",
+      "round": 1,
+      "note": "Q1: Raters generally awarded 4 or 5 when the answer conveyed a list or sequence of items or nodes connected by links or pointers, including concise successor-link wording; explicit dynamic allocation was not required. They were lenient about imprecise wording, giving 4 and 5 even to an answer that described a data type containing a next-element pointer without clearly defining the whole collection. The same basic node-and-pointer definitions could receive either 4 or 5, while the agreed 5 added accurate noncontiguous-storage and doubly linked-list detail. An array-based definition produced sharp disagreement and did not establish a dependable high-credit convention.",
+      "evidence": "Fifteen answers explicitly lacking dynamic allocation received 5/4, two received 4/4, and the sole 5/5 answer also lacked it; overall, 40 of 42 human scores were 4 or 5."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "q7.6-a4",
+      "criterion": "q7.6",
+      "score": 4,
+      "writer": "7-20",
+      "draft": 1,
+      "span": [
+        563,
+        680
+      ],
+      "comment": "Both raters awarded 4 for this concise statement of easier manipulation and two-way sequential access, without requiring insertion/deletion details."
+    },
+    {
+      "id": "q7.6-a5-1",
+      "criterion": "q7.6",
+      "score": 5,
+      "writer": "7-24",
+      "draft": 1,
+      "span": [
+        463,
+        532
+      ],
+      "comment": "Both raters awarded 5 for this concise operation-based advantage, showing that explicit constant-time complexity and special locations were not required."
+    },
+    {
+      "id": "q7.7-a5",
+      "criterion": "q7.7",
+      "score": 5,
+      "writer": "7-0",
+      "draft": 1,
+      "span": [
+        629,
+        676
+      ],
+      "comment": "The response clearly identifies increased memory use, so its quantitative overstatement did not reduce the score."
+    },
+    {
+      "id": "q7.7-a3-1",
+      "criterion": "q7.7",
+      "score": 3,
+      "writer": "7-13",
+      "draft": 1,
+      "span": [
+        911,
+        1011
+      ],
+      "comment": "This gives a plausible complexity disadvantage but omits the additional storage cost, earning the usual partial-credit score."
+    },
+    {
+      "id": "q7.3-a4",
+      "criterion": "q7.3",
+      "score": 4,
+      "writer": "7-11",
+      "draft": 1,
+      "span": [
+        304,
+        351
+      ],
+      "comment": "Both raters awarded 4: the answer omitted direct access but gave accurate alternative array benefits, so it received substantial credit rather than being treated as a miss."
+    },
+    {
+      "id": "q7.2-a5",
+      "criterion": "q7.2",
+      "score": 5,
+      "writer": "7-0",
+      "draft": 1,
+      "span": [
+        160,
+        275
+      ],
+      "comment": "This clearly contrasts the linked list's ability to accommodate insertions without resizing with an array's fixed capacity, earning full credit."
+    },
+    {
+      "id": "q7.2-a3-1",
+      "criterion": "q7.2",
+      "score": 3,
+      "writer": "7-10",
+      "draft": 1,
+      "span": [
+        122,
+        225
+      ],
+      "comment": "This gestures toward the capacity contrast, but its vague, absolute \"no limit\" wording does not clearly explain dynamic list sizing, so it earned partial credit."
+    },
+    {
+      "id": "q7.1-a5",
+      "criterion": "q7.1",
+      "score": 5,
+      "writer": "7-11",
+      "draft": 1,
+      "span": [
+        4,
+        238
+      ],
+      "comment": "This gives the linked-node structure and adds accurate noncontiguous-storage and doubly linked-list detail; both raters awarded 5 despite no explicit mention of dynamic allocation."
+    }
+  ],
+  "referenceEdits": [
+    {
+      "id": "q7.6-ref-1",
+      "criterion": "q7.6",
+      "round": 1,
+      "text": "Credit either of these advantages: a doubly linked list can be traversed in both directions, including backward, making navigation or manipulation easier; or it supports faster insertion and deletion, including constant-time insertion or deletion before a known location or at the end when the needed node or pointer is available. A correct statement of either advantage earns substantial credit, and full credit does not require enumerating every constant-time case. A bare statement that each node points to its predecessor and successor may receive partial credit, but listing only disadvantages does not answer the question.",
+      "original": "All the deletion and insertion operations can be performed in constant time, including those operations performed before a given location in the list or at the end of the list."
+    },
+    {
+      "id": "q7.7-ref-1",
+      "criterion": "q7.7",
+      "round": 1,
+      "text": "The main disadvantage is extra memory or storage in each node for the additional previous (back) pointer; accept any clear statement that the list uses more memory, without requiring an exact amount. If the response instead gives only added implementation complexity, such as extra pointer updates or more difficult insertion, deletion, or end cases, treat it as a valid but incomplete disadvantage for partial credit rather than full credit.",
+      "original": "Extra space required to store the back pointers."
+    },
+    {
+      "id": "q7.3-ref-1",
+      "criterion": "q7.3",
+      "round": 1,
+      "text": "The main advantage is that array elements can be accessed directly or randomly by index, whereas linked-list elements generally require iterative traversal. A clear statement of this contrast earns top credit; also award substantial credit for other accurate array advantages, such as lower memory overhead, contiguous storage, or simpler implementation, even when direct access is not mentioned.",
+      "original": "The elements in an array can be accessed directly (as opposed to linked lists, which require iterative traversal)."
+    },
+    {
+      "id": "q7.2-ref-1",
+      "criterion": "q7.2",
+      "round": 1,
+      "text": "Full credit requires the main advantage that a linked list has a variable, dynamically allocated length: it can grow or shrink as nodes are added or removed, or have more memory allocated on the fly, rather than being restricted to an array's fixed declared capacity. Clear statements of this idea earn 5, even when accompanied by extra comments or unrelated inaccuracies. A response giving only the different correct advantage of constant-time insertion and deletion earns substantial partial credit (3–4); a vague claim that there is \"no limit\" to how many can be created earns about 3 rather than full credit.",
+      "original": "The linked lists can be of variable length."
+    },
+    {
+      "id": "q7.1-ref-1",
+      "criterion": "q7.1",
+      "round": 1,
+      "text": "A linked list is a collection or sequence of elements (nodes) connected by pointers or links, commonly with each node containing data and a link to the next node. A concise successor-link definition is acceptable, and students do not need to state explicitly that elements can be allocated dynamically; accurate details about noncontiguous storage or previous-node links in a doubly linked list may make the answer more complete.",
+      "original": "A collection of elements that can be allocated dynamically."
+    }
+  ],
+  "dropped": []
+}

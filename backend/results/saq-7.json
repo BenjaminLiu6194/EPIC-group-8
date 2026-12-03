@@ -1,0 +1,565 @@
+{
+ "assignment": "saq-7",
+ "source": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-7-final-test (ladder, 2026-12-02)",
+ "config": {
+  "assignment": "saq-7",
+  "draft": 1,
+  "writers": [
+   "7-3",
+   "7-5",
+   "7-16",
+   "7-21",
+   "7-23"
+  ],
+  "chunks": [
+   "test"
+  ],
+  "model": "fireworks:kimi-k3p1-pro",
+  "metadata": true,
+  "metadataPath": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/backend/metadata/saq-7.json",
+  "metadataEntries": 19,
+  "both": true,
+  "date": "2026-12-02T20:33"
+ },
+ "summary": {
+  "n": 5,
+  "basic": {
+   "mae": 4.1,
+   "signed": -4.1,
+   "qwk": 0.16901408450704247,
+   "spearman": 0.6155870112510925,
+   "ci95": {
+    "qwkVsMean": [
+     -0.059701492537313605,
+     0.47300771208226233
+    ],
+    "maeVsMean": [
+     2.2,
+     5.9
+    ],
+    "spearmanVsMean": [
+     -0.875,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "aligned": {
+   "mae": 1.7,
+   "signed": 0.3,
+   "qwk": 0.6564885496183206,
+   "spearman": 0.5526315789473685,
+   "ci95": {
+    "qwkVsMean": [
+     -0.17021276595744683,
+     0.8710601719197708
+    ],
+    "maeVsMean": [
+     0.7,
+     2.8
+    ],
+    "spearmanVsMean": [
+     -0.9682458365518541,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "humanHuman": {
+   "mae": 3,
+   "qwk": 0.19618528610354224,
+   "spearman": 0.6454972243679028
+  }
+ },
+ "results": {
+  "7-3": {
+   "basic": {
+    "items": [
+     {
+      "id": "q7.1",
+      "score": 4,
+      "explanation": "Correctly describes nodes linked through pointers to the next element, but omits the reference answer\u2019s point that elements can be allocated dynamically."
+     },
+     {
+      "id": "q7.2",
+      "score": 3,
+      "explanation": "Avoiding data shifts during insertion and deletion is a valid advantage, but the answer does not identify the reference answer\u2019s main advantage: variable length."
+     },
+     {
+      "id": "q7.3",
+      "score": 5,
+      "explanation": "Correctly explains that arrays support direct, constant-time random access, whereas linked lists require linear traversal."
+     },
+     {
+      "id": "q7.4",
+      "score": 0,
+      "explanation": "\u201cBy using a node\u201d does not answer how linked lists are passed; the reference answer specifies that they are passed by reference."
+     },
+     {
+      "id": "q7.5",
+      "score": 5,
+      "explanation": "Correctly states that the last node in a circular linked list points back to the first node, or head."
+     },
+     {
+      "id": "q7.6",
+      "score": 3,
+      "explanation": "Bidirectional traversal is a valid advantage, but the answer omits the reference answer\u2019s focus on constant-time insertion and deletion before a given location or at the end."
+     },
+     {
+      "id": "q7.7",
+      "score": 3,
+      "explanation": "More complicated insertion and deletion is a plausible disadvantage, but the answer misses the reference answer\u2019s main disadvantage: extra space for back pointers."
+     }
+    ],
+    "feedback": "The response shows a good general understanding of linked lists, especially array access and circular lists. Several answers give valid secondary advantages or disadvantages but miss the specific main points in the reference, and Q4 does not address passing by reference.",
+    "usedMetadata": [],
+    "total": 23
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q7.1",
+      "score": 5,
+      "explanation": "Clearly defines a linked list as nodes connected by links, with each element pointing to the next; explicit dynamic allocation is not required."
+     },
+     {
+      "id": "q7.2",
+      "score": 4,
+      "explanation": "Gives the correct alternative advantage of insertion and deletion without shifting data, but omits the reference's main point that linked lists can dynamically grow and shrink."
+     },
+     {
+      "id": "q7.3",
+      "score": 5,
+      "explanation": "Correctly identifies constant-time random access in arrays and contrasts it with linear-time access in linked lists."
+     },
+     {
+      "id": "q7.4",
+      "score": 0,
+      "explanation": "\u201cBy using a node\u201d does not state that linked lists are passed by reference and does not provide a meaningful partial explanation."
+     },
+     {
+      "id": "q7.5",
+      "score": 5,
+      "explanation": "Correctly states that the last node in a circular linked list points to the first node, or head."
+     },
+     {
+      "id": "q7.6",
+      "score": 4,
+      "explanation": "Correctly identifies bidirectional traversal as the main advantage and explains the successor and predecessor pointers, matching substantial credit for a concise traversal-based answer."
+     },
+     {
+      "id": "q7.7",
+      "score": 3,
+      "explanation": "Gives a valid implementation-complexity disadvantage\u2014more involved and error-prone insertion and deletion\u2014but omits the main disadvantage of extra storage for the back pointer."
+     }
+    ],
+    "feedback": "Strong answers on linked-list structure, array access, circular lists, and doubly linked traversal. Review dynamic resizing as the key advantage over arrays, passing linked lists by reference, and the extra memory required by doubly linked lists.",
+    "usedMetadata": [
+     "norms-1",
+     "q7.1-ref-1",
+     "q7.2-ref-1",
+     "q7.3-ref-1",
+     "q7.6-ref-1",
+     "q7.7-ref-1"
+    ],
+    "total": 26
+   },
+   "gradedAt": "2026-12-02T20:33",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "7-5": {
+   "basic": {
+    "items": [
+     {
+      "id": "q7.1",
+      "score": 4,
+      "explanation": "Correctly describes a linked list as nodes containing data and a pointer to the next node, but omits the reference\u2019s point that elements can be allocated dynamically."
+     },
+     {
+      "id": "q7.2",
+      "score": 2,
+      "explanation": "Mentions valid linked-list properties, including constant-time insertion and removal, but does not identify the reference\u2019s main advantage: variable length."
+     },
+     {
+      "id": "q7.3",
+      "score": 5,
+      "explanation": "Correctly states that arrays allow random/direct access while linked lists require sequential access, matching the reference."
+     },
+     {
+      "id": "q7.4",
+      "score": 5,
+      "explanation": "Passing a pointer to the linked-list object correctly conveys passing the list by reference."
+     },
+     {
+      "id": "q7.5",
+      "score": 5,
+      "explanation": "Correctly explains that the last node points to the beginning in a circular list, unlike a standard list\u2019s null termination."
+     },
+     {
+      "id": "q7.6",
+      "score": 2,
+      "explanation": "Bidirectional traversal is a valid benefit, but the answer omits the reference\u2019s main advantage: constant-time insertion and deletion before a given location or at the end."
+     },
+     {
+      "id": "q7.7",
+      "score": 5,
+      "explanation": "Correctly identifies the additional memory required by doubly linked-list nodes, which corresponds to storing the extra back pointers."
+     }
+    ],
+    "feedback": "Strong answers on direct array access, argument passing, circular lists, and doubly linked-list memory overhead. Review dynamic allocation, variable length as the key advantage over arrays, and the constant-time insertion/deletion benefits of doubly linked lists.",
+    "usedMetadata": [],
+    "total": 28
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q7.1",
+      "score": 5,
+      "explanation": "Correctly defines a linked list as nodes containing data and pointers to the next node, satisfying the accepted linked-node definition."
+     },
+     {
+      "id": "q7.2",
+      "score": 4,
+      "explanation": "Omits the main variable-length/dynamic-sizing advantage, but clearly gives the accepted alternative advantage of constant-time insertion and removal, earning substantial partial credit."
+     },
+     {
+      "id": "q7.3",
+      "score": 5,
+      "explanation": "Clearly contrasts arrays\u2019 random access with linked lists\u2019 sequential access, fully capturing the reference advantage."
+     },
+     {
+      "id": "q7.4",
+      "score": 5,
+      "explanation": "Passing a pointer to the linked-list object correctly conveys that the list is passed by reference."
+     },
+     {
+      "id": "q7.5",
+      "score": 5,
+      "explanation": "Correctly states that the last node points back to the beginning in a circular list, unlike a standard list\u2019s null termination."
+     },
+     {
+      "id": "q7.6",
+      "score": 4,
+      "explanation": "Correctly identifies bidirectional traversal, an accepted main advantage, but gives only a concise traversal explanation without insertion/deletion benefits."
+     },
+     {
+      "id": "q7.7",
+      "score": 5,
+      "explanation": "Clearly identifies the additional memory required by each doubly linked-list node, which is the reference disadvantage."
+     }
+    ],
+    "feedback": "Strong responses overall. Q2 would earn full credit by explaining that linked lists can dynamically grow and shrink rather than having an array\u2019s fixed capacity; Q6 is correct but brief.",
+    "usedMetadata": [
+     "q7.1-ref-1",
+     "q7.2-ref-1",
+     "q7.2-1",
+     "q7.3-ref-1",
+     "q7.6-ref-1",
+     "q7.6-1",
+     "q7.6-a4",
+     "q7.7-ref-1"
+    ],
+    "total": 33
+   },
+   "gradedAt": "2026-12-02T20:33",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "7-16": {
+   "basic": {
+    "items": [
+     {
+      "id": "q7.1",
+      "score": 4,
+      "explanation": "Correctly describes a linked list as nodes connected by next pointers, but omits the reference\u2019s point that its elements can be allocated dynamically."
+     },
+     {
+      "id": "q7.2",
+      "score": 5,
+      "explanation": "States that a linked list has no fixed size and can grow as needed, matching the reference\u2019s variable-length advantage."
+     },
+     {
+      "id": "q7.3",
+      "score": 2,
+      "explanation": "Lower memory use is a valid advantage of arrays, but the response misses the reference\u2019s main advantage: direct element access rather than iterative traversal."
+     },
+     {
+      "id": "q7.4",
+      "score": 5,
+      "explanation": "Correctly says to pass the head pointer as a reference argument, consistent with passing linked lists by reference."
+     },
+     {
+      "id": "q7.5",
+      "score": 5,
+      "explanation": "Correctly explains that the last node points back to the first node, matching the reference."
+     },
+     {
+      "id": "q7.6",
+      "score": 3,
+      "explanation": "Correctly mentions predecessor and successor pointers and simpler insertion/deletion, but omits the reference\u2019s key point that these operations can be performed in constant time, including before a given node or at the end."
+     },
+     {
+      "id": "q7.7",
+      "score": 0,
+      "explanation": "Difficulty removing all items is not the reference disadvantage; the response misses the extra space required for back pointers."
+     }
+    ],
+    "feedback": "You answered Q2, Q4, and Q5 fully and gave mostly correct definitions for Q1 and Q6. Review direct array access for Q3 and the memory overhead of back pointers for Q7.",
+    "usedMetadata": [],
+    "total": 24
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q7.1",
+      "score": 4,
+      "explanation": "The answer correctly defines a linked list as a chain of nodes with each node pointing to the next, satisfying the accepted successor-link definition; it is correct but basic."
+     },
+     {
+      "id": "q7.2",
+      "score": 5,
+      "explanation": "It clearly states that a linked list has no fixed size and can grow as needed, which fully captures the required dynamic-length advantage."
+     },
+     {
+      "id": "q7.3",
+      "score": 4,
+      "explanation": "Lower memory use is an accurate alternative array advantage and earns substantial credit under the rubric, though direct indexed access is not mentioned."
+     },
+     {
+      "id": "q7.4",
+      "score": 5,
+      "explanation": "Passing the head pointer as a reference argument correctly explains how a function receives access to the entire linked list."
+     },
+     {
+      "id": "q7.5",
+      "score": 5,
+      "explanation": "The answer correctly states that the last node references the first node and accurately adds that no node contains a null successor."
+     },
+     {
+      "id": "q7.6",
+      "score": 4,
+      "explanation": "Predecessor and successor pointers alone would earn partial credit, but the added statement about simpler insertion and deletion supplies a relevant manipulation advantage, supporting a 4."
+     },
+     {
+      "id": "q7.7",
+      "score": 1,
+      "explanation": "The response omits the required extra storage for back pointers and instead gives a vague, generally inaccurate claim that removing all items is difficult, earning minimal credit."
+     }
+    ],
+    "feedback": "Strong answers overall, especially on dynamic sizing, argument passing, and circular lists. Q6 could more explicitly identify bidirectional traversal or faster insertion/deletion, and Q7 should state that doubly linked nodes require extra memory for the previous-pointer.",
+    "usedMetadata": [
+     "norms-1",
+     "q7.1-1",
+     "q7.1-ref-1",
+     "q7.2-ref-1",
+     "q7.3-1",
+     "q7.3-ref-1",
+     "q7.3-a4",
+     "q7.6-1",
+     "q7.6-ref-1",
+     "q7.7-1",
+     "q7.7-ref-1"
+    ],
+    "total": 28
+   },
+   "gradedAt": "2026-12-02T20:33",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "7-21": {
+   "basic": {
+    "items": [
+     {
+      "id": "q7.1",
+      "score": 3,
+      "explanation": "The answer correctly describes elements connected through pointers, but omits the reference\u2019s key point that the collection can be allocated dynamically."
+     },
+     {
+      "id": "q7.2",
+      "score": 5,
+      "explanation": "\u201cResizeable\u201d correctly conveys the reference answer that linked lists can have variable length."
+     },
+     {
+      "id": "q7.3",
+      "score": 0,
+      "explanation": "The answer discusses memory use rather than the reference\u2019s main advantage: direct element access without iterative traversal."
+     },
+     {
+      "id": "q7.4",
+      "score": 5,
+      "explanation": "Despite the spelling error, \u201cby reference\u201d exactly matches the reference answer."
+     },
+     {
+      "id": "q7.5",
+      "score": 5,
+      "explanation": "The answer correctly states that the last element points to the first, equivalent to pointing to the head."
+     },
+     {
+      "id": "q7.6",
+      "score": 2,
+      "explanation": "Bidirectional navigation is a valid advantage, but the answer omits the reference\u2019s main point about constant-time insertion and deletion before a given location or at the end."
+     },
+     {
+      "id": "q7.7",
+      "score": 5,
+      "explanation": "The answer identifies the required extra space for back pointers and adds another valid disadvantage involving additional pointer operations."
+     }
+    ],
+    "feedback": "Most answers are correct. Q1 needs dynamic allocation, Q3 should emphasize direct access, and Q6 should focus on constant-time insertion and deletion operations.",
+    "usedMetadata": [],
+    "total": 25
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q7.1",
+      "score": 4,
+      "explanation": "The response conveys a sequence connected by links, with each link leading to the next element. Its pointer-focused wording is imprecise, but it captures the essential linked-node structure."
+     },
+     {
+      "id": "q7.2",
+      "score": 5,
+      "explanation": "\u201cIts resizeable\u201d clearly states the core advantage that a linked list has variable size rather than an array\u2019s fixed capacity."
+     },
+     {
+      "id": "q7.3",
+      "score": 4,
+      "explanation": "The response gives the accurate alternative advantage of lower memory overhead for array-based implementations, earning substantial credit despite omitting direct access by index."
+     },
+     {
+      "id": "q7.4",
+      "score": 5,
+      "explanation": "\u201cBy reference\u201d directly matches the reference answer."
+     },
+     {
+      "id": "q7.5",
+      "score": 5,
+      "explanation": "The response correctly states that the last element of a circular linked list points to the first element, or head."
+     },
+     {
+      "id": "q7.6",
+      "score": 4,
+      "explanation": "The response correctly identifies easy navigation in either direction from a node. This concise bidirectional-traversal advantage earns high credit without requiring insertion/deletion details."
+     },
+     {
+      "id": "q7.7",
+      "score": 5,
+      "explanation": "The response clearly identifies the extra pointer and resulting additional storage in each node. The added comment about pointer operations does not detract from this complete answer."
+     }
+    ],
+    "feedback": "Strong responses overall. Q1 would be clearer by describing nodes containing data and pointers rather than calling the entire structure a list of pointers. Q3 gives a valid memory advantage but could earn full conceptual completeness by mentioning direct indexed access. Q6 correctly identifies bidirectional navigation.",
+    "usedMetadata": [
+     "q7.1-ref-1",
+     "q7.1-1",
+     "q7.2-ref-1",
+     "q7.3-ref-1",
+     "q7.3-a4",
+     "q7.6-ref-1",
+     "q7.6-a4",
+     "q7.7-ref-1"
+    ],
+    "total": 32
+   },
+   "gradedAt": "2026-12-02T20:33",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "7-23": {
+   "basic": {
+    "items": [
+     {
+      "id": "q7.1",
+      "score": 3,
+      "explanation": "Correctly describes linked elements connected by pointers, but omits the reference\u2019s key point that the collection can be allocated dynamically."
+     },
+     {
+      "id": "q7.2",
+      "score": 5,
+      "explanation": "Correctly states that linked lists can grow as needed, matching the reference\u2019s variable-length advantage."
+     },
+     {
+      "id": "q7.3",
+      "score": 5,
+      "explanation": "Correctly contrasts direct/random array access with iterative traversal of linked lists."
+     },
+     {
+      "id": "q7.4",
+      "score": 5,
+      "explanation": "Passing linked lists using pointers is consistent with the reference answer that they are passed by reference."
+     },
+     {
+      "id": "q7.5",
+      "score": 5,
+      "explanation": "Fully explains that the last node points back to the first in a circular list, rather than containing a null pointer."
+     },
+     {
+      "id": "q7.6",
+      "score": 2,
+      "explanation": "Identifies backward traversal as a benefit, but misses the reference\u2019s main advantage: constant-time insertion and deletion, including before a given location or at the end."
+     },
+     {
+      "id": "q7.7",
+      "score": 5,
+      "explanation": "Correctly identifies the extra memory required for back pointers and additionally notes the added update work."
+     }
+    ],
+    "feedback": "Strong overall. The main gaps are omitting dynamic allocation from the linked-list definition and giving backward traversal rather than constant-time insertion/deletion as the main advantage of doubly linked lists.",
+    "usedMetadata": [],
+    "total": 30
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q7.1",
+      "score": 4,
+      "explanation": "Correctly defines the items as connected by pointers, satisfying the accepted concise linked-node definition, though it is less complete than a fuller sequence/node description."
+     },
+     {
+      "id": "q7.2",
+      "score": 5,
+      "explanation": "Clearly states the key advantage: a linked list can grow as needed rather than having a fixed size."
+     },
+     {
+      "id": "q7.3",
+      "score": 5,
+      "explanation": "Correctly identifies random access in arrays and contrasts it with traversing a linked list to reach an item."
+     },
+     {
+      "id": "q7.4",
+      "score": 5,
+      "explanation": "Passing linked lists using pointers correctly conveys that they are passed by reference."
+     },
+     {
+      "id": "q7.5",
+      "score": 5,
+      "explanation": "Accurately explains both that the circular list\u2019s last node points to the first node and that a basic list\u2019s last node points to null."
+     },
+     {
+      "id": "q7.6",
+      "score": 4,
+      "explanation": "Correctly gives backward traversal without restarting the list as the advantage; this concise traversal answer merits substantial credit under the Q6 guidance."
+     },
+     {
+      "id": "q7.7",
+      "score": 5,
+      "explanation": "Clearly identifies the main disadvantage\u2014extra memory for the additional pointers\u2014and also correctly notes the added work for insertion and deletion."
+     }
+    ],
+    "feedback": "Strong, accurate answers throughout. Q1 is correct but brief; Q6 gives a valid backward-traversal advantage without discussing insertion or deletion. All other answers fully address their questions.",
+    "usedMetadata": [
+     "q7.1-ref-1",
+     "q7.2-ref-1",
+     "q7.3-ref-1",
+     "q7.6-ref-1",
+     "q7.6-a4",
+     "q7.7-ref-1"
+    ],
+    "total": 33
+   },
+   "gradedAt": "2026-12-02T20:33",
+   "mode": "replay",
+   "metadataUsed": true
+  }
+ }
+}

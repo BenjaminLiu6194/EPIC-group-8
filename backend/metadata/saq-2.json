@@ -1,0 +1,192 @@
+{
+  "assignment": "saq-2",
+  "generatedFrom": {
+    "split": "backend/split.json",
+    "chunks": [
+      1
+    ],
+    "run": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-2-train-baseline",
+    "grader": "basic",
+    "method": "calibrate.py generate",
+    "model": "fireworks:kimi-k3p1-pro",
+    "date": "2026-12-02T17:59",
+    "targets": [
+      "q2.4",
+      "q2.6",
+      "q2.3",
+      "q2.2",
+      "q2.7",
+      "q2.1"
+    ]
+  },
+  "notes": [
+    {
+      "id": "norms-1",
+      "criterion": null,
+      "round": 1,
+      "note": "Course norms: the raters in this course scored in the middle of the scale. Across 23 past submissions the mean total was 28 out of 35, with a range of 21 to 33. The top score of 5 was given in 15% to 89% of ratings depending on the item. Most common score per item: Q1 5, Q2 5, Q3 4, Q4 5, Q5 5, Q6 5, Q7 3. When torn between two levels, the raters chose the higher one.",
+      "evidence": "Computed from the human score distribution of 23 submissions."
+    },
+    {
+      "id": "q2.4-1",
+      "criterion": "q2.4",
+      "round": 1,
+      "note": "Q4: A response earned 5 for stating that the compiler creates a default constructor when the class or programmer provides no constructor; raters did not require the additional statement that defining any constructor prevents automatic creation. Brief or informal answers received full credit, so correct answers were not reduced to 3 or 4 merely for omitting that consequence. Responses that only gave a timing statement such as compilation, discussed execution timing, or treated passing no arguments as the condition generally received 0–2 rather than full credit, although one compilation-only response was scored inconsistently.",
+      "evidence": "Across 46 ratings, 41 were 5; 20 of 23 responses earned 5 from both raters, including 13 one-sided correct answers, while the other three split 2/0, 2/1, and 5/2."
+    },
+    {
+      "id": "q2.6-1",
+      "criterion": "q2.6",
+      "round": 1,
+      "note": "Q6: The raters treated the core contrast as prototype = declaration/signature/interface and definition = implementation/body, and they did not require enumeration of the name, return type, and parameter types for a 4. A clear but incomplete contrast generally earned 4, while a complete, precise prototype description could earn 5 even when the definition was vague or omitted. One-sided answers that still supplied useful prototype information, such as parameter/return types or “public interface,” often received 4 or 5; scores of 3 or below were mainly reserved for vague, confused, or substantially incorrect contrasts. Header-file or public-interface wording was not penalized by itself.",
+      "evidence": "The raters gave 4 or 5 on 39 of 46 ratings; this included 4/5 for two interface-only answers and 5/5 for an answer that described the prototype but never explained the definition."
+    },
+    {
+      "id": "q2.3-1",
+      "criterion": "q2.3",
+      "round": 1,
+      "note": "Q3: Raters treated the reference distinctions as independent sources of credit rather than a two-part checklist: one clear difference could earn 4, and an answer stating only the return-type difference could receive either 3 or 5. Bare initialization or object-creation descriptions with little explicit contrast generally received 2-3, occasionally 4, whereas answers combining creation or initialization with the absence of a return type received 5 even without stating that ordinary functions require explicit calls. They were lenient about incomplete wording and minor overstatements when a usable constructor-versus-function contrast was present, so omitting one reference point did not itself cap the score at 3.",
+      "evidence": "Across 23 responses, the raters gave 26 of 46 scores at 4 or 5, including 10 at 5, for a mean of 3.65; all four return-type-only responses received 5 from one rater and 3 from the other."
+    },
+    {
+      "id": "q2.2-1",
+      "criterion": "q2.2",
+      "round": 1,
+      "note": "Q2: Raters gave 5 for a clear contrast based on class-wide or member-function access versus function-local scope, and also accepted declaration location, per-object storage, or object-versus-call lifetime as the distinguishing idea. They did not require the exact phrase “accessible from any member function”; a correct but one-sided statement that a local variable is usable only within its declaring scope usually earned about 4, though scores of 3 and 5 also occurred. Imprecise wording about privacy, “global” access, or access outside the class was often tolerated when the local-variable restriction was correct, while wholly incorrect or off-target comparisons could receive 0–2 from the stricter rater. Overall, scoring was lenient toward partial and informal explanations.",
+      "evidence": "Thirty-eight of 46 human ratings were 4 or 5, while only four were below 3, showing the strong tendency to award substantial credit."
+    },
+    {
+      "id": "q2.7-1",
+      "criterion": "q2.7",
+      "round": 1,
+      "note": "Q7: Raters used 3 as the baseline for a minimal but correct answer, accepting class-definition placement, class-function declaration, reusability, or a general compilation purpose without requiring both data members and member-function prototypes. They were lenient toward generic reuse and compilation answers, while vague or incorrect responses, such as saying only that headers contain standard C++ libraries, fell at 0–2. Scores of 4–5 generally reflected fuller explanations of declarations or interfaces, reuse across files, function signatures, or separation and hiding of implementation; explicitly naming data members was not required. A bare correct statement that class definitions are placed in a header received 3, not 5.",
+      "evidence": "The raters awarded 3 or higher on 41 of 46 ratings and agreed on 3 for four responses, including generic reusability and compilation answers and the bare class-definition-placement statement."
+    },
+    {
+      "id": "q2.1-1",
+      "criterion": "q2.1",
+      "round": 1,
+      "note": "Q1: A clear statement of both data members (attributes, data, or variables) and member functions (functions or methods) earned 4–5, usually 5, and extra constructor or syntax details were not penalized. One-component answers and answers describing only the class name, braces/semicolon, or public/private sections still received partial credit rather than 0, but the raters treated them very differently: the lenient rater gave 3–5, while the stricter rater gave 1–3. Exact terminology was not required, but vague structural wording alone was not consistently treated as a complete answer.",
+      "evidence": "Twelve two-component answers received 5 from both raters and the other three received 4/5 or 5/4, whereas the eight one-component or syntax-only answers accounted for all four 1s, both 2s, and all six 3s, with no 0s awarded."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "q2.4-a5",
+      "criterion": "q2.4",
+      "score": 5,
+      "writer": "2-19",
+      "draft": 1,
+      "span": [
+        282,
+        361
+      ],
+      "comment": "This states the required no-constructor condition and earns full credit without explicitly giving the converse consequence."
+    },
+    {
+      "id": "q2.4-a5-1",
+      "criterion": "q2.4",
+      "score": 5,
+      "writer": "2-28",
+      "draft": 1,
+      "span": [
+        339,
+        378
+      ],
+      "comment": "The terse, informal wording still identifies the exact condition and therefore receives full credit."
+    },
+    {
+      "id": "q2.6-a5",
+      "criterion": "q2.6",
+      "score": 5,
+      "writer": "2-4",
+      "draft": 1,
+      "span": [
+        596,
+        741
+      ],
+      "comment": "Both raters gave 5 because the prototype description was complete and precise; omitting a separate explanation of the definition did not reduce the score."
+    },
+    {
+      "id": "q2.3-a4",
+      "criterion": "q2.3",
+      "score": 4,
+      "writer": "2-22",
+      "draft": 1,
+      "span": [
+        196,
+        354
+      ],
+      "comment": "Both raters awarded 4 for the creation and class-name contrasts, despite the missing return-type point and the overbroad claim about function names; an imperfect but substantive distinction could still earn 4."
+    },
+    {
+      "id": "q2.2-a5",
+      "criterion": "q2.2",
+      "score": 5,
+      "writer": "2-4",
+      "draft": 1,
+      "span": [
+        29,
+        266
+      ],
+      "comment": "Both raters gave 5: the local-variable restriction is exact, and the imprecise privacy wording was accepted as conveying access by class member functions."
+    },
+    {
+      "id": "q2.7-a3",
+      "criterion": "q2.7",
+      "score": 3,
+      "writer": "2-27",
+      "draft": 1,
+      "span": [
+        524,
+        557
+      ],
+      "comment": "This minimal but correct statement earned 3: it identified what belongs in a header, but offered no explanation of the interface, declarations, reuse, or implementation separation."
+    }
+  ],
+  "referenceEdits": [
+    {
+      "id": "q2.4-ref-1",
+      "criterion": "q2.4",
+      "round": 1,
+      "text": "The compiler provides a default constructor if the class does not explicitly include any constructor. This condition alone is sufficient for full credit; students do not also need to state that defining a constructor prevents the compiler from providing the default. Merely saying that it happens when the program compiles, or confusing this with passing no arguments, does not answer the question.",
+      "original": "If no constructor is provided, the compiler provides one by default. If a constructor is defined for a class, the compiler does not create a default constructor."
+    },
+    {
+      "id": "q2.6-ref-1",
+      "criterion": "q2.6",
+      "round": 1,
+      "text": "A function prototype declares a function and specifies its interface or signature—ideally its name, return type, and parameter types—while a function definition supplies its implementation or body. Accept equivalent wording such as “declaration” versus “implementation” or a description of the public interface, and do not require all three signature components to be listed for a high score. A complete, accurate prototype description may earn full credit even if the definition is not separately explained; partial but accurate distinctions should receive substantial credit.",
+      "original": "A function prototype includes the function signature, i.e., the name of the function, the return type, and the parameters' type. The function definition includes the actual body of the function."
+    },
+    {
+      "id": "q2.3-ref-1",
+      "criterion": "q2.3",
+      "round": 1,
+      "text": "A constructor is a special member function used to initialize an object when it is created; it is invoked automatically at object creation, while an ordinary function must be called explicitly. A constructor has the same name as its class and has no return type, not even void, whereas an ordinary function declares a return type. Accept initialization, automatic invocation, explicit function calls, the class-name difference, and the return-type difference as relevant distinctions. A single well-stated distinction may earn high credit, and creation or initialization combined with the return-type distinction may earn full credit even if explicit function calls are not mentioned.",
+      "original": "A constructor is called whenever an object is created, whereas a function needs to be called explicitely. Constructors do not have return type, but functions have to indicate a return type."
+    },
+    {
+      "id": "q2.2-ref-1",
+      "criterion": "q2.2",
+      "round": 1,
+      "text": "A data member is declared as part of a class and is associated with the class or an object; it is available to the class's member functions and normally lasts as long as the object. A local variable is declared inside a member function or block, is accessible only within that scope, and normally exists only during that function call. Accept a correct contrast based on access or scope, declaration location, storage, or lifetime; the exact phrase “any member function” is not required, and a clear one-sided statement of local scope may earn substantial partial credit.",
+      "original": "Data members can be accessed from any member functions inside the class defintion. Local variables can only be accessed inside the member function that defines them."
+    },
+    {
+      "id": "q2.7-ref-1",
+      "criterion": "q2.7",
+      "round": 1,
+      "text": "A header file stores reusable declarations, typically a class definition or interface containing data members and member-function prototypes, so other source files can use the code while implementation remains separate. Accept accurate explanations framed in terms of class definitions or declarations, function interfaces, reuse or modularity, compilation, or hiding implementation, with the score reflecting the answer’s specificity and completeness; do not require an explicit list of data members and prototypes for credit.",
+      "original": "To store a class interface, including data members and member function prototypes."
+    },
+    {
+      "id": "q2.1-ref-1",
+      "criterion": "q2.1",
+      "round": 1,
+      "text": "A class definition typically includes data members (attributes or variables) and member functions (methods). Accept equivalent everyday wording, and do not penalize additional constructor or syntax details. A complete answer normally identifies both components; identifying only one component, or describing only class syntax or public/private sections, earns partial credit rather than zero.",
+      "original": "Data members (attributes) and member functions."
+    }
+  ],
+  "dropped": []
+}

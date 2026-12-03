@@ -1,0 +1,158 @@
+{
+  "assignment": "saq-4",
+  "generatedFrom": {
+    "split": "backend/split.json",
+    "chunks": [
+      1
+    ],
+    "run": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-4-train-baseline",
+    "grader": "basic",
+    "method": "calibrate.py generate",
+    "model": "fireworks:kimi-k3p1-pro",
+    "date": "2026-12-02T20:20",
+    "targets": [
+      "q4.2",
+      "q4.3",
+      "q4.4",
+      "q4.5",
+      "q4.1"
+    ]
+  },
+  "notes": [
+    {
+      "id": "norms-1",
+      "criterion": null,
+      "round": 1,
+      "note": "Course norms: the raters in this course scored in the middle of the scale. Across 24 past submissions the mean total was 20 out of 25, with a range of 11 to 25. The top score of 5 was given in 19% to 69% of ratings depending on the item. Most common score per item: Q1 5, Q2 4, Q3 5, Q4 5, Q5 5. When torn between two levels, the raters chose the higher one.",
+      "evidence": "Computed from the human score distribution of 24 submissions."
+    },
+    {
+      "id": "q4.2-1",
+      "criterion": "q4.2",
+      "round": 1,
+      "note": "Q2: Raters reserved an agreed 5 for explicitly correct null-termination answers, but they did not make that point a prerequisite for high credit. A concrete, relevant distinction—fixed array capacity versus resizable string length, possible data loss from an undersized array, or string as a standard-library class with operations—typically earned 4 even without mentioning null termination. Vague storage or modification claims and off-topic whitespace or subscript discussions were treated much more leniently by one rater (often 3–5) than by the other (0–3), and even reversing which representation had the terminator drew 5 and 3 rather than an automatic zero.",
+      "evidence": "All 21 responses lacking a correct null-termination distinction still scored at least 3 with the more lenient rater, five concrete non-null answers received 4/4, and only the three explicit correct termination answers received 5/5."
+    },
+    {
+      "id": "q4.3-1",
+      "criterion": "q4.3",
+      "round": 1,
+      "note": "Q3: Raters reserved 5 for explicitly stating that arrays are passed by reference or clearly explaining that the starting address is passed. They were lenient toward answers that omitted reference terminology: coherent passing mechanics—passing the array and its size, or giving a complete parameter declaration with `[]` and a length—earned 4. Fragmentary syntax, such as mentioning only brackets or passing the array name without explaining the mechanism, earned 3. Answers that merely described reading, storing, returning, printing, or looping through values were weak, but the raters disagreed on their partial credit, splitting 1 versus 3–4.",
+      "evidence": "The 13 responses explicitly identifying pass-by-reference all received 5 from both raters, while the four agreed mechanics-only responses received 4 and the two agreed fragmentary-syntax responses received 3."
+    },
+    {
+      "id": "q4.4-1",
+      "criterion": "q4.4",
+      "round": 1,
+      "note": "Q4: Full-credit answers clearly conveyed that a static local array persists for the program’s lifetime, is initialized only once, or retains its values across function calls, often contrasting it with an ordinary local array that is recreated or reinitialized. Correct but incomplete answers earned 4, including a response limited to zero-initialization; a minimal “declared only once” attempt earned 2, while incorrect claims about fixed size, immutability, access, or object use earned 1 or 3, and only a blank answer earned 0. One rater was much more lenient and awarded 5 to every nonblank attempt, so incorrect responses did not have a consistent human-score threshold.",
+      "evidence": "Rater C gave 5 to all 23 nonblank responses, while Rater M gave 5 to 10, 4 to 3, 3 to 3, 2 to 1, and 1 to 6; both gave 0 to the single blank response."
+    },
+    {
+      "id": "q4.5-1",
+      "criterion": "q4.5",
+      "round": 1,
+      "note": "Q5: Both raters gave 5 when the answer stated the general rule that all dimensions except the first must be specified, and equivalent wording such as one less than the number of dimensions received 4–5. A correct two-dimensional example without the general rule earned 4, while a blank answer earned 0. Incorrect but relevant attempts—including saying all dimensions, only the first, both, or at least two—were not automatic zeros, but the raters disagreed sharply: one gave them 1–2 while the other gave them 3–5. Even an off-target discussion of indexing received 2 and 5, so no finer shared partial-credit threshold was applied.",
+      "evidence": "All 12 incorrect or off-target nonblank answers received 1–2 from one rater and 3–5 from the other; the one blank answer received 0/0, the example-only answer 4/4, and the eight agreed general-rule answers 5/5."
+    },
+    {
+      "id": "q4.1-1",
+      "criterion": "q4.1",
+      "round": 1,
+      "note": "Q1: Raters awarded 5 when a response gave both declaration sizing and initializer-list sizing, and they tolerated informal syntax and wording. They treated literal and variable/const sizes as forms of declaration-based sizing and gave substantial partial credit when only that approach appeared, most often splitting 5/3 even when two declaration examples were presented as the two ways. Vague “static and dynamic” answers received 2–3 rather than 0, so related but imprecise terminology was not treated as a blank response. Exact reference wording was not required, although the raters differed considerably in how leniently they scored incomplete answers.",
+      "evidence": "Static/dynamic answers received 3/2 twice, “with a number and with a variable” received 3/3, four other incomplete responses were each split 5/3, and 32 of 48 ratings were 5."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "q4.2-a4",
+      "criterion": "q4.2",
+      "score": 4,
+      "writer": "4-17",
+      "draft": 1,
+      "span": [
+        169,
+        264
+      ],
+      "comment": "This fixed-capacity versus effectively unlimited-length distinction earned 4/4: it was concrete and relevant, so omitting the null terminator did not prevent a score of 4."
+    },
+    {
+      "id": "q4.2-a4-1",
+      "criterion": "q4.2",
+      "score": 4,
+      "writer": "4-7",
+      "draft": 1,
+      "span": [
+        36,
+        169
+      ],
+      "comment": "Despite awkward wording and no mention of termination, this class-versus-array distinction with a modification comparison earned 4/4."
+    },
+    {
+      "id": "q4.3-a4",
+      "criterion": "q4.3",
+      "score": 4,
+      "writer": "4-18",
+      "draft": 1,
+      "span": [
+        304,
+        409
+      ],
+      "comment": "This accurately describes the call mechanics and includes the size, but it never states the reference/address mechanism, so it earns 4 rather than 5."
+    },
+    {
+      "id": "q4.3-a3-1",
+      "criterion": "q4.3",
+      "score": 3,
+      "writer": "4-12",
+      "draft": 1,
+      "span": [
+        157,
+        229
+      ],
+      "comment": "This supplies only fragmentary bracket syntax; it earns partial credit but does not clearly explain what is passed."
+    },
+    {
+      "id": "q4.1-a3",
+      "criterion": "q4.1",
+      "score": 3,
+      "writer": "4-22",
+      "draft": 1,
+      "span": [
+        4,
+        37
+      ],
+      "comment": "Both raters gave this 3: it showed declaration sizing through literal and variable forms but did not identify initializer-list sizing."
+    }
+  ],
+  "referenceEdits": [
+    {
+      "id": "q4.2-ref-1",
+      "criterion": "q4.2",
+      "round": 1,
+      "text": "For full credit, state that a string represented by a character array has a terminating null element at the end, whereas a string declared using the string type does not require the programmer to append that element explicitly. Award 4 for a concrete, relevant distinction even if it omits null termination, including fixed character-array capacity versus effectively resizable string length, possible data loss when the array is too small, or string being a standard-library class with operations while a character array is manipulated directly. Give partial credit rather than an automatic zero when termination is mentioned but attributed to the wrong form; vague or off-topic answers may receive little credit under the stricter reading.",
+      "original": "The strings declared using an array of characters have a null element added at the end of the array."
+    },
+    {
+      "id": "q4.3-ref-1",
+      "criterion": "q4.3",
+      "round": 1,
+      "text": "Arrays are passed by reference: the function receives the array's starting address rather than a separate copy. State this reference/address mechanism for full credit. Also award 4 for accurate passing mechanics without that terminology—passing the array name, usually with its size, and declaring the parameter with `[]`, as in `function(arrayName, arraySize)`—and 3 for fragmentary array-name or bracket syntax alone.",
+      "original": "by reference."
+    },
+    {
+      "id": "q4.4-ref-1",
+      "criterion": "q4.4",
+      "round": 1,
+      "text": "A static local array has static storage duration: it is initialized only once and remains in existence, retaining its contents, for the rest of the program, including between function calls. An ordinary local array is automatic and is created again each time its function is entered. Full credit was also given to clear answers emphasizing either persistence/value retention or one-time initialization; zero-initialization alone received partial credit, and fixed size or immutability was not an acceptable explanation.",
+      "original": "The arrays declared as static live throughout the life of the program; that is, they are initialized only once, when the function that declares the array it is first called."
+    },
+    {
+      "id": "q4.1-ref-1",
+      "criterion": "q4.1",
+      "round": 1,
+      "text": "Full credit requires two methods: specify the size explicitly in the array declaration, using either a literal or a variable, or let an initializer list determine the size. Award substantial partial credit for identifying only declaration-based sizing, even when literal and variable declarations are presented as two examples, and for imprecise static/dynamic wording; these answers should not receive zero. Informal syntax and terminology are acceptable when the intended method is clear.",
+      "original": "In the array declaration, or by using an initializer list."
+    }
+  ],
+  "dropped": []
+}

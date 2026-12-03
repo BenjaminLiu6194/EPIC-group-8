@@ -1,0 +1,57 @@
+{
+  "assignment": "saq-5",
+  "generatedFrom": {
+    "split": "backend/split.json",
+    "chunks": [
+      1
+    ],
+    "run": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-5-train-baseline",
+    "grader": "basic",
+    "method": "calibrate.py generate",
+    "model": "fireworks:kimi-k3p1-pro",
+    "date": "2026-12-02T20:25",
+    "targets": [
+      "q5.3"
+    ]
+  },
+  "notes": [
+    {
+      "id": "norms-1",
+      "criterion": null,
+      "round": 1,
+      "note": "Course norms: the raters in this course scored in the middle of the scale. Across 22 past submissions the mean total was 17 out of 20, with a range of 13.5 to 20. The top score of 5 was given in 27% to 75% of ratings depending on the item. Most common score per item: Q1 5, Q2 5, Q3 4, Q4 5. When torn between two levels, the raters chose the higher one.",
+      "evidence": "Computed from the human score distribution of 22 submissions."
+    },
+    {
+      "id": "q5.3-1",
+      "criterion": "q5.3",
+      "round": 1,
+      "note": "Q3: The consistent 5-level answer included both an already sorted array (including increasing order) and linear best-case work; N/n operations, O(n)/Θ(n), and n−1 operations or comparisons were accepted, so exact N was not required. Answers with only one of those components typically received 3–4, and identifying the sorted array still earned 3 when the operation count was wrong. Raters were lenient about extra errors: an incorrect worst case, contradictory claims, or even n−1 paired with reverse order did not force a zero and could still yield 4. Responses giving only O(1)/1 operation generally fell around 2–3, although scores on largely incorrect answers varied substantially.",
+      "evidence": "The three answers stating N/n operations plus a sorted array received 5 from both raters (6/6 top scores), the five linear-count answers omitting that scenario averaged 3.5, and the two agreed answers with a sorted array but a wrong count each received 3."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "q5.3-a4",
+      "criterion": "q5.3",
+      "score": 4,
+      "writer": "5-13",
+      "draft": 1,
+      "span": [
+        240,
+        317
+      ],
+      "comment": "The linear n−1 count earned substantial credit even though reverse order is the worst case, showing that an incorrect scenario did not force a low score."
+    }
+  ],
+  "referenceEdits": [
+    {
+      "id": "q5.3-ref-1",
+      "criterion": "q5.3",
+      "round": 1,
+      "text": "The best case is an already sorted array (for example, values in increasing order), and the work is linear: N/n operations, O(n), or Θ(n). Treat n−1 operations or comparisons as an acceptable linear count. Award substantial partial credit for either the linear count or the sorted-array scenario alone; do not zero an answer solely because of an incorrect worst-case statement or other contradictory extra claims.",
+      "original": "N (the length of the array) operations achieved for a sorted array."
+    }
+  ],
+  "dropped": []
+}

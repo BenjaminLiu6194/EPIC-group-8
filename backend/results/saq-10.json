@@ -1,0 +1,589 @@
+{
+ "assignment": "saq-10",
+ "source": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-10-final-test (ladder, 2026-12-02)",
+ "config": {
+  "assignment": "saq-10",
+  "draft": 1,
+  "writers": [
+   "10-2",
+   "10-4",
+   "10-10",
+   "10-12",
+   "10-15"
+  ],
+  "chunks": [
+   "test"
+  ],
+  "model": "fireworks:kimi-k3p1-pro",
+  "metadata": true,
+  "metadataPath": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/backend/metadata/saq-10.json",
+  "metadataEntries": 16,
+  "both": true,
+  "date": "2026-12-02T20:48"
+ },
+ "summary": {
+  "n": 5,
+  "basic": {
+   "mae": 4.5,
+   "signed": -4.5,
+   "qwk": 0.5973367152821814,
+   "spearman": 0.9,
+   "ci95": {
+    "qwkVsMean": [
+     0.05090137857900323,
+     0.8092643051771117
+    ],
+    "maeVsMean": [
+     2.8,
+     6.1
+    ],
+    "spearmanVsMean": [
+     0.1111111111111111,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "aligned": {
+   "mae": 1.7,
+   "signed": -1.5,
+   "qwk": 0.8072562358276644,
+   "spearman": 0.6668859288553503,
+   "ci95": {
+    "qwkVsMean": [
+     -0.33217993079584773,
+     0.9753694581280788
+    ],
+    "maeVsMean": [
+     0.5,
+     3.2
+    ],
+    "spearmanVsMean": [
+     -0.9682458365518541,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "humanHuman": {
+   "mae": 7.4,
+   "qwk": 0.20042643923240944,
+   "spearman": 0.7631578947368421
+  }
+ },
+ "results": {
+  "10-2": {
+   "basic": {
+    "items": [
+     {
+      "id": "q10.1",
+      "score": 2,
+      "explanation": "Identifies the specially designated root, but omits that the remaining nodes are partitioned into disjoint sets that are themselves trees."
+     },
+     {
+      "id": "q10.2",
+      "score": 4,
+      "explanation": "Correctly describes the longest root-to-leaf path, but defines height as the number of nodes rather than the path length, creating a possible off-by-one discrepancy."
+     },
+     {
+      "id": "q10.3",
+      "score": 5,
+      "explanation": "Exactly matches the reference: a leaf is a node with no children."
+     },
+     {
+      "id": "q10.4",
+      "score": 5,
+      "explanation": "Correctly explains that each node has at most two children and gives a valid recursive description of a binary tree."
+     },
+     {
+      "id": "q10.5",
+      "score": 5,
+      "explanation": "Correctly states the binary-search-tree ordering property for every node\u2019s left and right subtrees."
+     },
+     {
+      "id": "q10.6",
+      "score": 2,
+      "explanation": "Mentions visiting nodes in data-value order, but does not give the required sequence: left subtree, root, then right subtree."
+     },
+     {
+      "id": "q10.7",
+      "score": 0,
+      "explanation": "The expression 'n-1/2' does not match the required answer that the number of comparisons is based on the tree\u2019s height, or logarithmic in the number of elements for a balanced tree."
+     }
+    ],
+    "feedback": "Q3\u2013Q5 are fully correct. Q1 and Q6 are incomplete, Q2 has a minor height-definition issue, and Q7 is incorrect.",
+    "usedMetadata": [],
+    "total": 23
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q10.1",
+      "score": 2,
+      "explanation": "The answer identifies a finite set of nodes and a designated root, but omits the hierarchical parent/child structure or recursive partitioning into subtrees required by the Q1 reference."
+     },
+     {
+      "id": "q10.2",
+      "score": 5,
+      "explanation": "This correctly defines height using the longest root-to-leaf path; counting nodes rather than edges is explicitly acceptable under Q2's accepted convention."
+     },
+     {
+      "id": "q10.3",
+      "score": 5,
+      "explanation": "This exactly matches the Q3 reference: a leaf is a node with no children."
+     },
+     {
+      "id": "q10.4",
+      "score": 5,
+      "explanation": "The answer clearly states that each node has at most two children, identifies left and right children, and gives a valid recursive description, fully satisfying Q4."
+     },
+     {
+      "id": "q10.5",
+      "score": 5,
+      "explanation": "The answer correctly states the essential Q5 ordering rule: left-subtree values are smaller than the node and right-subtree values are larger."
+     },
+     {
+      "id": "q10.6",
+      "score": 3,
+      "explanation": "Visiting nodes in sorted data order is a correct consequence of inorder traversal, but the answer omits the defining left subtree\u2013root\u2013right subtree sequence, so it earns partial credit under Q6."
+     },
+     {
+      "id": "q10.7",
+      "score": 0,
+      "explanation": "The unexplained expression \u201cn-1/2\u201d does not connect comparisons to tree height or log n and provides no usable search-cost idea, so it does not satisfy Q7 or establish meaningful partial understanding."
+     }
+    ],
+    "feedback": "Q2\u2013Q5 are fully correct. Q1 needs the hierarchical or recursive subtree structure, Q6 needs the left\u2013root\u2013right traversal sequence, and Q7 should state that search takes approximately the tree height in comparisons, or O(log n) for a balanced tree.",
+    "usedMetadata": [
+     "norms-1",
+     "q10.1-1",
+     "q10.1-ref-1",
+     "q10.2-1",
+     "q10.2-ref-1",
+     "q10.4-1",
+     "q10.4-ref-1",
+     "q10.5-1",
+     "q10.5-ref-1",
+     "q10.6-1",
+     "q10.6-ref-1",
+     "q10.7-1",
+     "q10.7-ref-1"
+    ],
+    "total": 25
+   },
+   "gradedAt": "2026-12-02T20:48",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "10-4": {
+   "basic": {
+    "items": [
+     {
+      "id": "q10.1",
+      "score": 3,
+      "explanation": "Correctly identifies the root, other nodes, and the root\u2019s lack of a parent, but omits the reference\u2019s key recursive definition: the remaining nodes are partitioned into disjoint sets that are themselves trees."
+     },
+     {
+      "id": "q10.2",
+      "score": 5,
+      "explanation": "Correctly defines height as the distance from the root down to its most distant leaf, matching the longest root-to-leaf path in the reference."
+     },
+     {
+      "id": "q10.3",
+      "score": 5,
+      "explanation": "Correctly states that a leaf is a node with no children."
+     },
+     {
+      "id": "q10.4",
+      "score": 5,
+      "explanation": "Correctly states that each parent in a binary tree has at most two children."
+     },
+     {
+      "id": "q10.5",
+      "score": 5,
+      "explanation": "Correctly conveys the binary-search ordering property: smaller values are searched on the left and larger values on the right, recursively."
+     },
+     {
+      "id": "q10.6",
+      "score": 5,
+      "explanation": "Correctly gives the inorder sequence: left subtree, root, then right subtree."
+     },
+     {
+      "id": "q10.7",
+      "score": 5,
+      "explanation": "Log(n) is explicitly accepted by the reference as the logarithm of the number of elements."
+     }
+    ],
+    "feedback": "Strong answers overall. Q1 is incomplete because it describes tree components without giving the recursive, disjoint-subtree structure; all other answers capture the required definitions.",
+    "usedMetadata": [],
+    "total": 33
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q10.1",
+      "score": 5,
+      "explanation": "The answer gives a sound hierarchical description with a distinguished parentless root, internal and external nodes, node relationships, and leaves. Under the accepted equivalent definitions, exact recursive partitioning or disjointness wording is not required."
+     },
+     {
+      "id": "q10.2",
+      "score": 5,
+      "explanation": "It correctly defines height as the number of downward levels needed to reach the leaf farthest from the root, an accepted formulation of overall depth."
+     },
+     {
+      "id": "q10.3",
+      "score": 5,
+      "explanation": "It explicitly states that a leaf is a node with no children, fully matching the reference."
+     },
+     {
+      "id": "q10.4",
+      "score": 5,
+      "explanation": "It clearly states that each parent has a maximum of two children, which is the defining property of a binary tree."
+     },
+     {
+      "id": "q10.5",
+      "score": 5,
+      "explanation": "The recursive search description correctly conveys the left-smaller/right-larger ordering: smaller targets go left and larger targets go right. This rule is sufficient for full credit even without repeating 'binary tree'."
+     },
+     {
+      "id": "q10.6",
+      "score": 5,
+      "explanation": "The sequence left side, root, right side clearly and completely expresses inorder traversal."
+     },
+     {
+      "id": "q10.7",
+      "score": 5,
+      "explanation": "Log(n) is explicitly accepted as a full-credit answer for the number of comparisons."
+     }
+    ],
+    "feedback": "All seven answers demonstrate the required concepts. Q1 is somewhat less formal than the recursive reference definition, but it provides enough correct tree structure for full credit under the course's accepted equivalents.",
+    "usedMetadata": [
+     "norms-1",
+     "q10.1-1",
+     "q10.1-ref-1",
+     "q10.2-ref-1",
+     "q10.4-ref-1",
+     "q10.5-1",
+     "q10.5-ref-1",
+     "q10.6-ref-1",
+     "q10.7-ref-1",
+     "q10.7-a5"
+    ],
+    "total": 35
+   },
+   "gradedAt": "2026-12-02T20:48",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "10-10": {
+   "basic": {
+    "items": [
+     {
+      "id": "q10.1",
+      "score": 3,
+      "explanation": "Correctly describes a tree as nodes linked hierarchically, but omits the root and the recursive partition into disjoint subtrees required by the reference."
+     },
+     {
+      "id": "q10.2",
+      "score": 5,
+      "explanation": "The distance from the deepest leaf to the root is equivalent to the length of the longest root-to-leaf path."
+     },
+     {
+      "id": "q10.3",
+      "score": 5,
+      "explanation": "Exactly matches the reference: a leaf is a node with no children."
+     },
+     {
+      "id": "q10.4",
+      "score": 5,
+      "explanation": "Despite incorrectly calling it a binary search tree, the answer gives the defining property of a binary tree: at most two children per node."
+     },
+     {
+      "id": "q10.5",
+      "score": 4,
+      "explanation": "Correctly includes the two-child limit and describes smaller values going left and larger values going right, but does not clearly state the ordering property for every node and its children."
+     },
+     {
+      "id": "q10.6",
+      "score": 0,
+      "explanation": "The stated root-right-left order is incorrect; inorder traversal is left subtree, root, then right subtree."
+     },
+     {
+      "id": "q10.7",
+      "score": 0,
+      "explanation": "O(n log n) is incorrect; the reference gives the tree height, or logarithmically many comparisons for a balanced tree."
+     }
+    ],
+    "feedback": "You answered the leaf and height questions correctly and gave the essential definitions for trees, binary trees, and binary search trees. Review inorder traversal and binary-search-tree search complexity.",
+    "usedMetadata": [],
+    "total": 22
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q10.1",
+      "score": 4,
+      "explanation": "The answer correctly describes linked nodes organized hierarchically, but omits the root and recursive partitioning into subtrees; this is a sound but incomplete definition under the Q1 guidance."
+     },
+     {
+      "id": "q10.2",
+      "score": 5,
+      "explanation": "\u201cThe distance from the deepest leaf to the root\u201d is an accepted equivalent of the longest root-to-leaf path and captures the tree\u2019s overall depth."
+     },
+     {
+      "id": "q10.3",
+      "score": 5,
+      "explanation": "This exactly matches the reference: a leaf is a node with no children."
+     },
+     {
+      "id": "q10.4",
+      "score": 5,
+      "explanation": "The essential condition that each node may have at most two children is stated clearly. Calling it a binary search tree is an extraneous naming error that does not obscure the required definition."
+     },
+     {
+      "id": "q10.5",
+      "score": 5,
+      "explanation": "The answer gives the two-child condition and correctly states that smaller values go left and larger values go right, which is sufficient for full credit under the Q5 guidance."
+     },
+     {
+      "id": "q10.6",
+      "score": 1,
+      "explanation": "Inorder traversal must visit left subtree, root, then right subtree. The proposed root\u2013right\u2013left sequence is incorrect, though it shows minimal familiarity with recursive traversal and the involved components."
+     },
+     {
+      "id": "q10.7",
+      "score": 2,
+      "explanation": "O(n log n) is not the reference search cost of height h or O(log n). It is a relevant complexity attempt, so it receives limited partial credit rather than full credit."
+     }
+    ],
+    "feedback": "Strong definitions for height, leaf, binary tree, and binary search tree. Q1 is correct but incomplete. Review inorder traversal\u2014it is left, root, right\u2014and BST search complexity, which is proportional to tree height and commonly O(log n), not O(n log n).",
+    "usedMetadata": [
+     "norms-1",
+     "q10.1-1",
+     "q10.1-ref-1",
+     "q10.2-1",
+     "q10.2-ref-1",
+     "q10.4-1",
+     "q10.4-ref-1",
+     "q10.5-1",
+     "q10.5-ref-1",
+     "q10.6-1",
+     "q10.6-ref-1",
+     "q10.7-1",
+     "q10.7-ref-1"
+    ],
+    "total": 27
+   },
+   "gradedAt": "2026-12-02T20:48",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "10-12": {
+   "basic": {
+    "items": [
+     {
+      "id": "q10.1",
+      "score": 1,
+      "explanation": "The response mentions nodes and pointers but describes a binary/search-tree-like structure rather than a tree with a root and disjoint subtrees."
+     },
+     {
+      "id": "q10.2",
+      "score": 3,
+      "explanation": "The example conveys that height grows with levels below the root, but it does not define height as the longest root-to-leaf path and uses an off-by-one node-counting convention."
+     },
+     {
+      "id": "q10.3",
+      "score": 4,
+      "explanation": "It correctly states that a leaf has no children, though calling it 'the last value in the tree' is inaccurate and unnecessary."
+     },
+     {
+      "id": "q10.4",
+      "score": 0,
+      "explanation": "The response describes ordering by comparisons, not a tree in which each node has at most two children."
+     },
+     {
+      "id": "q10.5",
+      "score": 2,
+      "explanation": "It captures the general idea of search based on comparisons with prior nodes, but omits both the binary-tree requirement and the left-child < parent < right-child ordering property."
+     },
+     {
+      "id": "q10.6",
+      "score": 2,
+      "explanation": "Visiting values from lowest to highest describes a useful result for a binary search tree, but the required left-subtree, root, right-subtree traversal order is not stated."
+     },
+     {
+      "id": "q10.7",
+      "score": 5,
+      "explanation": "'logn' matches the reference's logarithmic number of comparisons for a balanced binary search tree."
+     }
+    ],
+    "feedback": "The strongest answers are Q3 and Q7. Q2 shows partial understanding, while Q1, Q4, Q5, and Q6 need more precise definitions and traversal terminology.",
+    "usedMetadata": [],
+    "total": 17
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q10.1",
+      "score": 2,
+      "explanation": "The answer mentions nodes and left/right pointers, but describes constructing an ordered binary structure rather than a general tree with a root and hierarchical descendant or subtree relationships. This fits the metadata\u2019s minimal or seriously inaccurate partial description."
+     },
+     {
+      "id": "q10.2",
+      "score": 4,
+      "explanation": "Despite the imprecise phrase \u201cintensity of the children,\u201d the example clearly connects height to the number of levels, counting the root as height one. Under the accepted depth/levels formulations, this earns substantial credit, though it does not explicitly state the longest root-to-leaf path."
+     },
+     {
+      "id": "q10.3",
+      "score": 5,
+      "explanation": "\u201cA value with no children attached\u201d gives the essential definition of a leaf. The additional phrase \u201clast value in the tree\u201d is imprecise but does not obscure that core idea."
+     },
+     {
+      "id": "q10.4",
+      "score": 0,
+      "explanation": "The answer describes value ordering during insertion but never states that each node has at most two children, so it omits the defining feature of a binary tree."
+     },
+     {
+      "id": "q10.5",
+      "score": 3,
+      "explanation": "The answer conveys that the tree is organized to support searching based on comparisons with previous nodes, but it does not state the left-smaller/right-larger ordering rule. This matches the metadata\u2019s partial-credit description of organization for searching."
+     },
+     {
+      "id": "q10.6",
+      "score": 3,
+      "explanation": "Going from lowest to highest describes the sorted result of an inorder traversal of a binary search tree, showing partial understanding, but it omits the required left subtree\u2013root\u2013right subtree sequence."
+     },
+     {
+      "id": "q10.7",
+      "score": 5,
+      "explanation": "\u201clogn\u201d is explicitly accepted for full credit as the logarithmic search-comparison count; no additional height formula or balance qualification is required."
+     }
+    ],
+    "feedback": "The response shows strong understanding of leaves and logarithmic BST search, and partial understanding of height, BST organization, and inorder traversal. The general tree and binary tree definitions need substantial improvement, especially the ideas of a root/hierarchy and at most two children per node.",
+    "usedMetadata": [
+     "norms-1",
+     "q10.1-1",
+     "q10.1-ref-1",
+     "q10.2-1",
+     "q10.2-a4",
+     "q10.2-ref-1",
+     "q10.4-1",
+     "q10.4-ref-1",
+     "q10.5-1",
+     "q10.5-ref-1",
+     "q10.6-1",
+     "q10.6-ref-1",
+     "q10.7-a5",
+     "q10.7-ref-1"
+    ],
+    "total": 22
+   },
+   "gradedAt": "2026-12-02T20:48",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "10-15": {
+   "basic": {
+    "items": [
+     {
+      "id": "q10.1",
+      "score": 5,
+      "explanation": "Matches the reference: a tree has a designated root, with remaining nodes partitioned into disjoint sets that are themselves trees."
+     },
+     {
+      "id": "q10.2",
+      "score": 4,
+      "explanation": "Correctly identifies the longest root-to-leaf path, but defines height as the number of nodes rather than the path length, creating an off-by-one difference from the reference."
+     },
+     {
+      "id": "q10.3",
+      "score": 5,
+      "explanation": "Exactly matches the reference: a leaf is a node with no children."
+     },
+     {
+      "id": "q10.4",
+      "score": 5,
+      "explanation": "Correctly explains that each node has at most two children and accurately describes the left and right binary subtrees."
+     },
+     {
+      "id": "q10.5",
+      "score": 2,
+      "explanation": "Describes the recursive structure of a binary tree but omits the essential binary-search-tree ordering property relating left children, parents, and right children."
+     },
+     {
+      "id": "q10.6",
+      "score": 5,
+      "explanation": "The code correctly traverses the left subtree, visits the root, and then traverses the right subtree, matching the reference."
+     },
+     {
+      "id": "q10.7",
+      "score": 0,
+      "explanation": "The claim of at most three comparisons is incorrect; the reference relates the number of comparisons to the tree's height, or logarithmically to the number of elements."
+     }
+    ],
+    "feedback": "Strong answers overall, especially on tree terminology and inorder traversal. Review the distinction between counting nodes and path length for height, the ordering property that defines a binary search tree, and how search comparisons depend on tree height.",
+    "usedMetadata": [],
+    "total": 26
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q10.1",
+      "score": 5,
+      "explanation": "The answer gives the recursive definition: a designated root with the remaining nodes partitioned into disjoint sets, each itself a tree. This fully satisfies Q1."
+     },
+     {
+      "id": "q10.2",
+      "score": 5,
+      "explanation": "It defines height using the longest root-to-leaf path. Counting nodes rather than edges is explicitly acceptable under Q2's accepted convention."
+     },
+     {
+      "id": "q10.3",
+      "score": 5,
+      "explanation": "The answer exactly matches Q3: a leaf is a node with no children."
+     },
+     {
+      "id": "q10.4",
+      "score": 5,
+      "explanation": "The recursive description is valid, and the answer explicitly states that each node has at most two children, left and right, fully satisfying Q4."
+     },
+     {
+      "id": "q10.5",
+      "score": 2,
+      "explanation": "The answer describes the recursive structure of a binary tree but omits the essential BST ordering rule that left values are smaller and right values are larger. It therefore earns only limited partial credit under Q5."
+     },
+     {
+      "id": "q10.6",
+      "score": 5,
+      "explanation": "The code clearly performs left-subtree traversal, then visits the current node's data, then traverses the right subtree, fully satisfying Q6."
+     },
+     {
+      "id": "q10.7",
+      "score": 0,
+      "explanation": "A fixed maximum of three comparisons is incorrect and provides no usable relationship to tree height or log n, so it earns no credit under Q7."
+     }
+    ],
+    "feedback": "Six answers are correct or fully acceptable. Q5 defines only a binary tree and needs the left-smaller/right-larger search-tree property. Q7 is incorrect: search cost depends on the tree's height (or is logarithmic for a balanced tree), not a universal maximum of three comparisons.",
+    "usedMetadata": [
+     "norms-1",
+     "q10.1-1",
+     "q10.1-ref-1",
+     "q10.2-1",
+     "q10.2-ref-1",
+     "q10.4-1",
+     "q10.4-ref-1",
+     "q10.5-1",
+     "q10.5-ref-1",
+     "q10.6-1",
+     "q10.6-ref-1",
+     "q10.7-1",
+     "q10.7-ref-1"
+    ],
+    "total": 27
+   },
+   "gradedAt": "2026-12-02T20:48",
+   "mode": "replay",
+   "metadataUsed": true
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+  "assignment": "saq-6",
+  "generatedFrom": {
+    "split": "backend/split.json",
+    "chunks": [
+      1
+    ],
+    "run": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-6-train-baseline",
+    "grader": "basic",
+    "method": "calibrate.py generate",
+    "model": "fireworks:kimi-k3p1-pro",
+    "date": "2026-12-02T20:27",
+    "targets": [
+      "q6.6",
+      "q6.7"
+    ]
+  },
+  "notes": [
+    {
+      "id": "norms-1",
+      "criterion": null,
+      "round": 1,
+      "note": "Course norms: the raters in this course scored generously. Across 21 past submissions the mean total was 30 out of 35, with a range of 21.5 to 34. The top score of 5 was given in 36% to 88% of ratings depending on the item. Most common score per item: Q1 5, Q2 5, Q3 5, Q4 5, Q5 5, Q6 5, Q7 5. When torn between two levels, the raters chose the higher one.",
+      "evidence": "Computed from the human score distribution of 21 submissions."
+    },
+    {
+      "id": "q6.6-1",
+      "criterion": "q6.6",
+      "round": 1,
+      "note": "Q6: The raters generally reserved 5 for responses naming all four constant/nonconstant pointer-and-data combinations, accepting clear shorthand and minor typographical errors. They were lenient with relevant but off-target attempts: answers about pass-by-value/pass-by-reference, pointer or reference arguments, or pointers to pointers typically earned 2–3 rather than 0. They did not use 4, and a score of 1 appeared only once, so there was no established 0-for-mismatch or 4-for-nearly-complete convention.",
+      "evidence": "Eleven all-four-combination responses were scored 5 by both raters and one was scored 3/5; eight relevant mechanism-based responses were scored 3/2, one other attempt was scored 3/1, and neither rater used 0 or 4."
+    },
+    {
+      "id": "q6.7-1",
+      "criterion": "q6.7",
+      "round": 1,
+      "note": "Q7: Raters awarded 5 when the answer defined a function pointer as a pointer or variable holding or pointing to a function’s address in memory; they did not require the exact phrase “where the function code resides,” and accurate additional explanation did not lower the score. A correct answer describing only dereferencing behavior—calling or invoking the function with zero or more arguments—still earned 3–4 rather than 1–2, with 4 given for a fuller accurate explanation. The address-based definition distinguished full credit from these invocation-only partial-credit answers.",
+      "evidence": "Thirty-seven of 42 human ratings were 5, while the two invocation-only answers with visible text received 4/4 and 3/4, showing substantial partial credit despite omission of the address definition."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "q6.7-a5",
+      "criterion": "q6.7",
+      "score": 5,
+      "writer": "6-2",
+      "draft": 1,
+      "span": [
+        453,
+        542
+      ],
+      "comment": "This concise address-based definition earned full credit; explicitly stating that the code resides there was unnecessary."
+    },
+    {
+      "id": "q6.7-a4-1",
+      "criterion": "q6.7",
+      "score": 4,
+      "writer": "6-25",
+      "draft": 1,
+      "span": [
+        695,
+        939
+      ],
+      "comment": "The accurate invocation behavior and additional use earned substantial partial credit, but omitting that the pointer holds the function’s address prevented a 5."
+    }
+  ],
+  "referenceEdits": [
+    {
+      "id": "q6.6-ref-1",
+      "criterion": "q6.6",
+      "round": 1,
+      "text": "Award 5 for naming all four ways: nonconstant pointer to nonconstant data, nonconstant pointer to constant data, constant pointer to nonconstant data, and constant pointer to constant data. Equivalent shorthand and minor wording or typographical errors are acceptable. Award partial credit, normally 2–3, for a relevant attempt that instead discusses pointer-passing mechanisms such as pass by value, pass by reference, pointer or reference arguments, or pointers to pointers; do not automatically award 0 for omitting the four combinations.",
+      "original": "There are four ways: nonconstant pointer to constant data, nonconstant pointer to nonconstant data, constant pointer to constant data, constant pointer to nonconstant data."
+    },
+    {
+      "id": "q6.7-ref-1",
+      "criterion": "q6.7",
+      "round": 1,
+      "text": "For full credit (5), a function pointer is a pointer or variable that stores or points to a function’s address in memory, where its code resides. A response that only states that dereferencing it calls or invokes the function, passing zero or more arguments, demonstrates partial understanding and earns 3–4 points; a fuller, accurate explanation of invocation and use can earn 4 even without mentioning the address.",
+      "original": "The address of the location in memory where the function code resides."
+    }
+  ],
+  "dropped": []
+}

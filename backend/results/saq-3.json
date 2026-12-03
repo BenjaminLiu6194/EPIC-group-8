@@ -1,0 +1,665 @@
+{
+ "assignment": "saq-3",
+ "source": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-3-final-test (ladder, 2026-12-02)",
+ "config": {
+  "assignment": "saq-3",
+  "draft": 1,
+  "writers": [
+   "3-2",
+   "3-6",
+   "3-21",
+   "3-23",
+   "3-28",
+   "3-29"
+  ],
+  "chunks": [
+   "test"
+  ],
+  "model": "fireworks:kimi-k3p1-pro",
+  "metadata": true,
+  "metadataPath": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/backend/metadata/saq-3.json",
+  "metadataEntries": 16,
+  "both": true,
+  "date": "2026-12-02T18:11"
+ },
+ "summary": {
+  "n": 6,
+  "basic": {
+   "mae": 2.75,
+   "signed": -2.75,
+   "qwk": 0.49466950959488276,
+   "spearman": 0.9856107606091623,
+   "ci95": {
+    "qwkVsMean": [
+     0.14117647058823524,
+     0.6923076923076923
+    ],
+    "maeVsMean": [
+     1.25,
+     4.583333333333333
+    ],
+    "spearmanVsMean": [
+     0.8703882797784892,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "aligned": {
+   "mae": 1.75,
+   "signed": 0.5833333333333334,
+   "qwk": 0.35199999999999987,
+   "spearman": 0.46381682852195877,
+   "ci95": {
+    "qwkVsMean": [
+     -0.5211267605633805,
+     0.7555555555555555
+    ],
+    "maeVsMean": [
+     1.0833333333333333,
+     2.3333333333333335
+    ],
+    "spearmanVsMean": [
+     -0.5,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "humanHuman": {
+   "mae": 3.5,
+   "qwk": 0.17215189873417724,
+   "spearman": 0.9258200997725515
+  }
+ },
+ "results": {
+  "3-2": {
+   "basic": {
+    "items": [
+     {
+      "id": "q3.1",
+      "score": 5,
+      "explanation": "Correctly identifies both the function name and parameter types, matching the reference."
+     },
+     {
+      "id": "q3.2",
+      "score": 5,
+      "explanation": "Correctly states that global variables have file scope."
+     },
+     {
+      "id": "q3.3",
+      "score": 5,
+      "explanation": "Correctly explains that inline functions are handled by copying the function code at call sites; the added compiler-discretion detail is accurate."
+     },
+     {
+      "id": "q3.4",
+      "score": 5,
+      "explanation": "Correctly identifies avoiding the copying overhead for large data as the main advantage."
+     },
+     {
+      "id": "q3.5",
+      "score": 5,
+      "explanation": "Correctly states that signatures distinguish overloads and explains how parameter information ensures the proper function is selected."
+     },
+     {
+      "id": "q3.6",
+      "score": 5,
+      "explanation": "Includes both reference causes: an omitted base case and an incorrect recursion step that fails to converge."
+     },
+     {
+      "id": "q3.7",
+      "score": 4,
+      "explanation": "Correctly mentions repetition and indefinite occurrence, but omits the reference point that both have termination tests."
+     }
+    ],
+    "feedback": "Excellent answers overall. Q7 is nearly complete but should also state that both iteration and recursion have termination tests.",
+    "usedMetadata": [],
+    "total": 34
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q3.1",
+      "score": 5,
+      "explanation": "Correctly identifies both the function name and the types of its arguments/parameters, fully matching the rubric."
+     },
+     {
+      "id": "q3.2",
+      "score": 5,
+      "explanation": "Explicitly states file scope, exactly matching the accepted answer."
+     },
+     {
+      "id": "q3.3",
+      "score": 5,
+      "explanation": "Explains inline expansion by copying the function code in place to avoid a function call; the additional note about the compiler ignoring the qualifier is accurate."
+     },
+     {
+      "id": "q3.4",
+      "score": 5,
+      "explanation": "Clearly identifies the main advantage: eliminating the overhead of copying large amounts of data."
+     },
+     {
+      "id": "q3.5",
+      "score": 5,
+      "explanation": "Correctly states that overloads are distinguished by signature and specifies parameter number and types; no further closest-match explanation is required."
+     },
+     {
+      "id": "q3.6",
+      "score": 5,
+      "explanation": "Includes both required causes: an omitted base case and an incorrect recursion step that fails to converge on it."
+     },
+     {
+      "id": "q3.7",
+      "score": 4,
+      "explanation": "Correctly identifies repetition and the possibility of indefinite execution, but omits the third required similarity: both have termination tests."
+     }
+    ],
+    "feedback": "Excellent responses overall. Q1\u2013Q6 are complete and correct. Q7 covers two of the three similarities but should also mention that both iteration and recursion have termination tests.",
+    "usedMetadata": [
+     "q3.1-ref-1",
+     "q3.2-ref-1",
+     "q3.3-ref-1",
+     "q3.4-ref-1",
+     "q3.5-ref-1"
+    ],
+    "total": 34
+   },
+   "gradedAt": "2026-12-02T18:11",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "3-6": {
+   "basic": {
+    "items": [
+     {
+      "id": "q3.1",
+      "score": 4,
+      "explanation": "Correctly identifies the function name and parameter list and excludes the return type, but does not explicitly state that parameter types are part of the signature."
+     },
+     {
+      "id": "q3.2",
+      "score": 4,
+      "explanation": "The second sentence accurately describes file scope after declaration or definition, though 'any part of the program' is somewhat overbroad."
+     },
+     {
+      "id": "q3.3",
+      "score": 4,
+      "explanation": "Correctly conveys inline expansion and its typical size/speed tradeoff, but does not explicitly state that the compiler copies the function code at each call site."
+     },
+     {
+      "id": "q3.4",
+      "score": 5,
+      "explanation": "Correctly identifies the main advantage: avoiding copies when passing arguments, including large data structures."
+     },
+     {
+      "id": "q3.5",
+      "score": 5,
+      "explanation": "Correctly explains that overload resolution uses the number, types, and order of arguments to select the appropriate function signature."
+     },
+     {
+      "id": "q3.6",
+      "score": 5,
+      "explanation": "Covers both an incorrect or missing base case and failure of the recursive step to converge toward that base case."
+     },
+     {
+      "id": "q3.7",
+      "score": 5,
+      "explanation": "Identifies all three similarities: repetition, termination conditions, and the possibility of infinite execution."
+     }
+    ],
+    "feedback": "Strong answers overall. Q1\u2013Q3 would be fully complete with explicit mention of parameter types, a more precise statement of file scope, and code substitution at every inline function call site.",
+    "usedMetadata": [],
+    "total": 32
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q3.1",
+      "score": 5,
+      "explanation": "Identifies the function name and parameter list and correctly excludes the return type; explicit parameter types were not required for full credit."
+     },
+     {
+      "id": "q3.2",
+      "score": 5,
+      "explanation": "Accurately describes broad program access and, more precisely, visibility to functions following the declaration or definition in the source file."
+     },
+     {
+      "id": "q3.3",
+      "score": 5,
+      "explanation": "Clearly describes inline expansion and its tradeoff of longer code for faster execution, satisfying the call-site code-expansion requirement."
+     },
+     {
+      "id": "q3.4",
+      "score": 5,
+      "explanation": "Directly states the central advantage: pass-by-reference avoids making copies of arguments."
+     },
+     {
+      "id": "q3.5",
+      "score": 5,
+      "explanation": "Correctly explains that overload selection uses the number, types, and order of arguments in the call; no additional closest-match explanation was needed."
+     },
+     {
+      "id": "q3.6",
+      "score": 5,
+      "explanation": "Identifies an incorrect or missing base case and explains that recursive calls must become simpler and converge toward that base case, covering faulty recursion progress."
+     },
+     {
+      "id": "q3.7",
+      "score": 5,
+      "explanation": "Covers all three similarities: repetition, termination through a condition, and the possibility of infinite repetition."
+     }
+    ],
+    "feedback": "All seven answers are correct and complete, earning 35/35.",
+    "usedMetadata": [
+     "q3.1-1",
+     "q3.1-ref-1",
+     "q3.2-1",
+     "q3.2-ref-1",
+     "q3.3-1",
+     "q3.3-ref-1",
+     "q3.4-1",
+     "q3.4-ref-1",
+     "q3.5-1",
+     "q3.5-ref-1"
+    ],
+    "total": 35
+   },
+   "gradedAt": "2026-12-02T18:11",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "3-21": {
+   "basic": {
+    "items": [
+     {
+      "id": "q3.1",
+      "score": 1,
+      "explanation": "The response mentions parameters but omits the function name and parameter types, and incorrectly includes the return type and semicolon."
+     },
+     {
+      "id": "q3.2",
+      "score": 2,
+      "explanation": "\u201cThe entire program\u201d conveys broad accessibility but does not match the reference\u2019s specific answer of file scope."
+     },
+     {
+      "id": "q3.3",
+      "score": 5,
+      "explanation": "Correctly states that multiple copies of the function code are inserted into the program, consistent with copying the code at each call site."
+     },
+     {
+      "id": "q3.4",
+      "score": 4,
+      "explanation": "Correctly identifies reduced overhead compared with pass-by-value, but \u201clarge numbers\u201d is less precise than avoiding copies of large data structures."
+     },
+     {
+      "id": "q3.5",
+      "score": 4,
+      "explanation": "Correctly identifies the number, types, and order of arguments as differentiators, but omits that the compiler selects the signature closest to the call."
+     },
+     {
+      "id": "q3.6",
+      "score": 5,
+      "explanation": "Correctly gives both causes: omitting the base case and defining a recursive step that does not converge toward it."
+     },
+     {
+      "id": "q3.7",
+      "score": 5,
+      "explanation": "Includes all required similarities: repetition, termination tests, and the potential to continue infinitely; the additional similarities are also valid."
+     }
+    ],
+    "feedback": "Strong answers overall, especially for inline functions, recursion, and iteration/recursion similarities. Review the precise definition of a function signature, file scope for global variables, and the compiler\u2019s best-match selection for overloaded functions.",
+    "usedMetadata": [],
+    "total": 26
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q3.1",
+      "score": 3,
+      "explanation": "The answer identifies parameters but omits the function name and instead includes the return type and semicolon, so it only partially matches the required name-and-parameters signature."
+     },
+     {
+      "id": "q3.2",
+      "score": 5,
+      "explanation": "\u201cThe entire program\u201d receives full credit under the course\u2019s lenient treatment of broad program-scope wording; the exact phrase \u201cfile scope\u201d is not required."
+     },
+     {
+      "id": "q3.3",
+      "score": 5,
+      "explanation": "The answer correctly explains inline expansion: multiple copies of the function code are inserted into the program."
+     },
+     {
+      "id": "q3.4",
+      "score": 4,
+      "explanation": "The answer identifies reduced overhead, especially for large arguments, but does not explicitly explain that pass-by-reference avoids copying the data."
+     },
+     {
+      "id": "q3.5",
+      "score": 5,
+      "explanation": "The number, types, and order of arguments are precisely the signature differences used to distinguish overloaded functions; no closest-match explanation is required."
+     },
+     {
+      "id": "q3.6",
+      "score": 5,
+      "explanation": "Both reference causes are covered: omitting the base case and defining a recursive call that fails to converge toward it."
+     },
+     {
+      "id": "q3.7",
+      "score": 5,
+      "explanation": "The answer includes all required similarities\u2014repetition, termination tests, and the possibility of infinite occurrence\u2014plus accurate additional commonalities."
+     }
+    ],
+    "feedback": "Strong responses overall. Q1 is incomplete because it omits the function name, and Q4 would be complete with an explicit statement that passing by reference avoids copying large data.",
+    "usedMetadata": [
+     "norms-1",
+     "q3.1-1",
+     "q3.1-ref-1",
+     "q3.2-1",
+     "q3.2-ref-1",
+     "q3.3-ref-1",
+     "q3.4-1",
+     "q3.4-ref-1",
+     "q3.5-ref-1"
+    ],
+    "total": 32
+   },
+   "gradedAt": "2026-12-02T18:11",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "3-23": {
+   "basic": {
+    "items": [
+     {
+      "id": "q3.1",
+      "score": 4,
+      "explanation": "Correctly identifies the function name and parameters, but omits that the parameter types are part of the signature."
+     },
+     {
+      "id": "q3.2",
+      "score": 3,
+      "explanation": "Conveys broad accessibility of a global variable, but does not specifically state the reference answer's file scope and overgeneralizes accessibility."
+     },
+     {
+      "id": "q3.3",
+      "score": 3,
+      "explanation": "Correctly mentions copying the function code, but 'if it is needed again' is incomplete compared with copying the code at every function call site."
+     },
+     {
+      "id": "q3.4",
+      "score": 5,
+      "explanation": "Fully explains that pass-by-reference avoids copying data and improves performance for large data structures."
+     },
+     {
+      "id": "q3.5",
+      "score": 4,
+      "explanation": "Correctly states that signatures differentiate overloaded functions, but omits how the compiler selects the closest matching signature for a call."
+     },
+     {
+      "id": "q3.6",
+      "score": 5,
+      "explanation": "Identifies both required causes: a missing base case and an unvarying or incorrectly defined recursive step."
+     },
+     {
+      "id": "q3.7",
+      "score": 5,
+      "explanation": "Includes all three similarities: repetition, termination tests, and the possibility of infinite repetition."
+     }
+    ],
+    "feedback": "Strong answers overall. The main improvements are to specify parameter types in a function signature, state that global variables have file scope, and clarify that inline code is copied at each call site.",
+    "usedMetadata": [],
+    "total": 29
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q3.1",
+      "score": 5,
+      "explanation": "Identifies both the function name and parameters, which the accepted answer treats as complete even without explicitly mentioning parameter types."
+     },
+     {
+      "id": "q3.2",
+      "score": 5,
+      "explanation": "Accurately conveys broad visibility to functions and classes throughout the program; the accepted answer allows such program-wide wording for high or full credit."
+     },
+     {
+      "id": "q3.3",
+      "score": 4,
+      "explanation": "Mentions generating a copy of the function, capturing the central copying idea, but does not clearly explain insertion of the code at each call site instead of an ordinary call."
+     },
+     {
+      "id": "q3.4",
+      "score": 5,
+      "explanation": "Explicitly explains avoiding a data copy and connects this to improved execution time for large amounts of data."
+     },
+     {
+      "id": "q3.5",
+      "score": 5,
+      "explanation": "Correctly states that overloaded functions are differentiated by signature; a closest-match explanation is not required."
+     },
+     {
+      "id": "q3.6",
+      "score": 5,
+      "explanation": "Gives both accepted causes: omitting the base case and failing to vary the recursive call, which amounts to an incorrect recursion step."
+     },
+     {
+      "id": "q3.7",
+      "score": 5,
+      "explanation": "Includes all three similarities: repetition, a termination test, and the possibility of infinite repetition."
+     }
+    ],
+    "feedback": "Strong, complete responses overall. Q3 could be improved by stating explicitly that the compiler inserts the inline function\u2019s code at each call site rather than performing an ordinary function call.",
+    "usedMetadata": [
+     "norms-1",
+     "q3.1-ref-1",
+     "q3.2-ref-1",
+     "q3.3-ref-1",
+     "q3.4-ref-1",
+     "q3.5-ref-1"
+    ],
+    "total": 34
+   },
+   "gradedAt": "2026-12-02T18:11",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "3-28": {
+   "basic": {
+    "items": [
+     {
+      "id": "q3.1",
+      "score": 5,
+      "explanation": "Correctly identifies the function name and parameter/argument types, matching the reference."
+     },
+     {
+      "id": "q3.2",
+      "score": 5,
+      "explanation": "Correctly describes file scope: global variables are accessible to subsequent functions in the source file after declaration or definition."
+     },
+     {
+      "id": "q3.3",
+      "score": 5,
+      "explanation": "Correctly states that the compiler inserts a copy of the function code at the call site, avoiding a function call."
+     },
+     {
+      "id": "q3.4",
+      "score": 2,
+      "explanation": "Describes a real benefit of pass-by-reference\u2014modifying the caller's value\u2014but misses the reference's main advantage: avoiding copies of large data structures."
+     },
+     {
+      "id": "q3.5",
+      "score": 5,
+      "explanation": "Correctly explains that overloads are differentiated by argument number and type, which captures the relevant function-signature distinction."
+     },
+     {
+      "id": "q3.6",
+      "score": 5,
+      "explanation": "Correctly explains that infinite recursion occurs when the base case is never reached, encompassing a missing base case or an incorrect recursive step."
+     },
+     {
+      "id": "q3.7",
+      "score": 5,
+      "explanation": "Includes repetition, termination tests, and the possibility of infinite occurrence, covering all similarities in the reference."
+     }
+    ],
+    "feedback": "Strong answers overall. Q4 identifies a valid benefit of pass-by-reference but not the main efficiency advantage requested: avoiding expensive copies of large data structures.",
+    "usedMetadata": [],
+    "total": 32
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q3.1",
+      "score": 5,
+      "explanation": "Identifies both the function name and argument types, fully matching the rubric reference."
+     },
+     {
+      "id": "q3.2",
+      "score": 5,
+      "explanation": "Accurately describes file scope as visibility to functions following the declaration or definition in the source file."
+     },
+     {
+      "id": "q3.3",
+      "score": 5,
+      "explanation": "Correctly explains that the compiler copies the function code at the call location instead of making a function call."
+     },
+     {
+      "id": "q3.4",
+      "score": 3,
+      "explanation": "Describes modification of the caller\u2019s value, a real capability of pass-by-reference, but omits the main advantage of avoiding copies of large data structures."
+     },
+     {
+      "id": "q3.5",
+      "score": 5,
+      "explanation": "Correctly identifies the number and type of arguments as the signature characteristics used to distinguish overloaded functions."
+     },
+     {
+      "id": "q3.6",
+      "score": 3,
+      "explanation": "Correctly indicates that failure to reach the base case can cause infinite recursion, but does not address an incorrectly defined recursion step or a missing base case."
+     },
+     {
+      "id": "q3.7",
+      "score": 5,
+      "explanation": "Includes repetition, termination tests, and the possibility of infinite occurrence, covering all similarities in the reference."
+     }
+    ],
+    "feedback": "Strong responses overall. Q4 needs the efficiency advantage of avoiding argument copies, and Q6 should more explicitly identify both an incorrect recursion step and an omitted base case as possible causes.",
+    "usedMetadata": [
+     "norms-1",
+     "q3.1-ref-1",
+     "q3.2-ref-1",
+     "q3.3-ref-1",
+     "q3.4-ref-1",
+     "q3.4-a3",
+     "q3.5-ref-1"
+    ],
+    "total": 31
+   },
+   "gradedAt": "2026-12-02T18:11",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "3-29": {
+   "basic": {
+    "items": [
+     {
+      "id": "q3.1",
+      "score": 2,
+      "explanation": "The parameter list is relevant, but the response incorrectly substitutes return type for the function name and does not specify parameter types."
+     },
+     {
+      "id": "q3.2",
+      "score": 1,
+      "explanation": "The response conveys broad accessibility but gives program scope rather than the reference answer's file scope."
+     },
+     {
+      "id": "q3.3",
+      "score": 5,
+      "explanation": "Correctly explains that each inline function call is replaced with a copy of the function's code."
+     },
+     {
+      "id": "q3.4",
+      "score": 5,
+      "explanation": "Correctly identifies avoiding object copies and adds valid speed and memory benefits."
+     },
+     {
+      "id": "q3.5",
+      "score": 3,
+      "explanation": "Correctly identifies differentiation by signature and mentions the argument list, but incorrectly includes return type and omits selection of the closest matching signature for a call."
+     },
+     {
+      "id": "q3.6",
+      "score": 5,
+      "explanation": "Both an omitted base case and a base case that is never reached cover the reference causes of infinite recursion."
+     },
+     {
+      "id": "q3.7",
+      "score": 2,
+      "explanation": "The termination condition is a valid similarity, but the response omits repetition and the possibility of infinite iteration or recursion."
+     }
+    ],
+    "feedback": "Q3, Q4, and Q6 are complete. The main issues are confusing return type with part of a function signature, giving program scope instead of file scope, and providing only one of the three similarities between iteration and recursion.",
+    "usedMetadata": [],
+    "total": 23
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q3.1",
+      "score": 3,
+      "explanation": "The parameter list is correctly included, but the function name is omitted and the return type is not part of the signature under the reference answer."
+     },
+     {
+      "id": "q3.2",
+      "score": 5,
+      "explanation": "\u201cProgram scope (accessible anywhere in program)\u201d earns full credit under the course\u2019s lenient treatment of broad program-scope wording."
+     },
+     {
+      "id": "q3.3",
+      "score": 5,
+      "explanation": "Correctly explains inline expansion: the call is replaced by the inline function\u2019s code."
+     },
+     {
+      "id": "q3.4",
+      "score": 5,
+      "explanation": "Explicitly states that only an address is passed, avoiding a copy and saving time and memory."
+     },
+     {
+      "id": "q3.5",
+      "score": 5,
+      "explanation": "Identifying differentiation by function signature and argument list is sufficient for full credit; the extra return-type mention does not warrant a deduction here."
+     },
+     {
+      "id": "q3.6",
+      "score": 5,
+      "explanation": "Correctly identifies both a missing base case and a base case that is never reached as causes of infinite recursion."
+     },
+     {
+      "id": "q3.7",
+      "score": 2,
+      "explanation": "Correctly identifies a termination condition as a similarity, but omits that both involve repetition and that both can continue infinitely."
+     }
+    ],
+    "feedback": "Strong answers overall. Q1 needs the function name, and Q7 should also mention repetition and the possibility of infinite iteration or recursion.",
+    "usedMetadata": [
+     "norms-1",
+     "q3.1-1",
+     "q3.1-ref-1",
+     "q3.2-1",
+     "q3.2-ref-1",
+     "q3.3-1",
+     "q3.3-ref-1",
+     "q3.4-1",
+     "q3.4-ref-1",
+     "q3.5-1",
+     "q3.5-ref-1"
+    ],
+    "total": 30
+   },
+   "gradedAt": "2026-12-02T18:11",
+   "mode": "replay",
+   "metadataUsed": true
+  }
+ }
+}

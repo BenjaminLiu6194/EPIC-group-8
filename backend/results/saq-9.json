@@ -1,0 +1,452 @@
+{
+ "assignment": "saq-9",
+ "source": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-9-final-test (ladder, 2026-12-02)",
+ "config": {
+  "assignment": "saq-9",
+  "draft": 1,
+  "writers": [
+   "9-3",
+   "9-8",
+   "9-10",
+   "9-20",
+   "9-22"
+  ],
+  "chunks": [
+   "test"
+  ],
+  "model": "fireworks:kimi-k3p1-pro",
+  "metadata": true,
+  "metadataPath": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/backend/metadata/saq-9.json",
+  "metadataEntries": 12,
+  "both": true,
+  "date": "2026-12-02T20:42"
+ },
+ "summary": {
+  "n": 5,
+  "basic": {
+   "mae": 2.7,
+   "signed": -2.7,
+   "qwk": 0.4444444444444444,
+   "spearman": 0.8207826816681233,
+   "ci95": {
+    "qwkVsMean": [
+     0.0,
+     0.6666666666666667
+    ],
+    "maeVsMean": [
+     2.0,
+     3.5
+    ],
+    "spearmanVsMean": [
+     0.0,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "aligned": {
+   "mae": 0.7,
+   "signed": -0.1,
+   "qwk": 0.9201277955271565,
+   "spearman": 0.9746794344808964,
+   "ci95": {
+    "qwkVsMean": [
+     0.5454545454545455,
+     1.0
+    ],
+    "maeVsMean": [
+     0.1,
+     1.4
+    ],
+    "spearmanVsMean": [
+     0.7453559924999299,
+     1.0
+    ],
+    "resamples": 1000
+   }
+  },
+  "humanHuman": {
+   "mae": 2.2,
+   "qwk": 0.33242506811989114,
+   "spearman": 0.8029550685469661
+  }
+ },
+ "results": {
+  "9-3": {
+   "basic": {
+    "items": [
+     {
+      "id": "q9.1",
+      "score": 5,
+      "explanation": "Correctly defines a queue as storing elements and operating first-in-first-out, matching the reference."
+     },
+     {
+      "id": "q9.2",
+      "score": 5,
+      "explanation": "Correctly identifies both main functions as enqueue and dequeue."
+     },
+     {
+      "id": "q9.3",
+      "score": 1,
+      "explanation": "Correctly notes that an array can represent a fixed-size queue, but omits the circular array, front/rear positions, and wraparound required by the reference."
+     },
+     {
+      "id": "q9.4",
+      "score": 1,
+      "explanation": "Correctly states that a list can store queue items, but omits enqueueing at the tail/rear and dequeueing at the head/front."
+     },
+     {
+      "id": "q9.6",
+      "score": 5,
+      "explanation": "Correctly identifies push as the stack operation corresponding to enqueue and accurately explains that both insert an item."
+     }
+    ],
+    "feedback": "Q1, Q2, and Q6 are fully correct. Q3 and Q4 identify the appropriate underlying structures but lack the implementation details needed for substantial credit.",
+    "usedMetadata": [],
+    "total": 17
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q9.1",
+      "score": 5,
+      "explanation": "Correctly states that a queue stores elements and follows FIFO, with the first inserted element removed first."
+     },
+     {
+      "id": "q9.2",
+      "score": 5,
+      "explanation": "Names both required functions, enqueue and dequeue, which is sufficient for full credit under the rubric."
+     },
+     {
+      "id": "q9.3",
+      "score": 1,
+      "explanation": "Mentions using a fixed-size array but gives no front/rear management, enqueue/dequeue mechanics, or circular reuse; fixed capacity alone is incomplete."
+     },
+     {
+      "id": "q9.4",
+      "score": 1,
+      "explanation": "Identifies a list as the underlying representation but provides no pointers, ends, or enqueue/dequeue implementation details, so only minimal credit is warranted."
+     },
+     {
+      "id": "q9.6",
+      "score": 5,
+      "explanation": "Correctly identifies push as the stack operation corresponding to enqueue and accurately notes that both insert an item."
+     }
+    ],
+    "feedback": "Q1, Q2, and Q6 are fully correct. Q3 and Q4 identify appropriate underlying data structures but lack the implementation mechanics needed for substantial credit.",
+    "usedMetadata": [
+     "norms-1",
+     "q9.2-1",
+     "q9.2-ref-1",
+     "q9.3-1",
+     "q9.3-ref-1",
+     "q9.4-1",
+     "q9.4-ref-1"
+    ],
+    "total": 17
+   },
+   "gradedAt": "2026-12-02T20:42",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "9-8": {
+   "basic": {
+    "items": [
+     {
+      "id": "q9.1",
+      "score": 4,
+      "explanation": "Correctly identifies FIFO behavior, but the comparison to an array and claim that data can only be accessed sequentially are imprecise and do not clearly describe a queue as a data structure that stores elements."
+     },
+     {
+      "id": "q9.2",
+      "score": 5,
+      "explanation": "Correctly names both required operations: enqueue and dequeue."
+     },
+     {
+      "id": "q9.3",
+      "score": 3,
+      "explanation": "Correctly describes front and rear indices and their updates, but omits the essential circular-array implementation and wraparound behavior."
+     },
+     {
+      "id": "q9.4",
+      "score": 5,
+      "explanation": "Correctly describes a linked list with enqueueing at the tail and dequeueing from the head."
+     },
+     {
+      "id": "q9.6",
+      "score": 5,
+      "explanation": "Correctly identifies push as the stack operation corresponding to enqueue."
+     }
+    ],
+    "feedback": "Strong answers overall. The array-based queue answer needs to explain circular indexing and wraparound; the queue definition could also avoid the misleading array and sequential-access comparison.",
+    "usedMetadata": [],
+    "total": 22
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q9.1",
+      "score": 5,
+      "explanation": "Correctly identifies a queue as a sequentially accessed data structure following first-in, first-out (FIFO) ordering."
+     },
+     {
+      "id": "q9.2",
+      "score": 5,
+      "explanation": "Names both required functions, enqueue and dequeue, which is sufficient for full credit."
+     },
+     {
+      "id": "q9.3",
+      "score": 4,
+      "explanation": "Provides a workable array implementation by tracking front and rear, enqueueing at the rear, and dequeueing by advancing the front. It omits circular wraparound, so it earns high but not full credit under the accepted answer."
+     },
+     {
+      "id": "q9.4",
+      "score": 5,
+      "explanation": "Clearly specifies a linked list with additions (enqueue) at the tail and retrievals (dequeue) at the head, identifying both operation locations."
+     },
+     {
+      "id": "q9.6",
+      "score": 5,
+      "explanation": "Correctly identifies push as the stack operation corresponding to enqueue."
+     }
+    ],
+    "feedback": "Excellent responses overall. Q3 demonstrates the essential front/rear array mechanics; adding index wraparound or modulo arithmetic to reuse freed slots would make it a complete circular-array implementation.",
+    "usedMetadata": [
+     "norms-1",
+     "q9.2-ref-1",
+     "q9.3-1",
+     "q9.3-a4",
+     "q9.3-ref-1",
+     "q9.4-ref-1"
+    ],
+    "total": 24
+   },
+   "gradedAt": "2026-12-02T20:42",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "9-10": {
+   "basic": {
+    "items": [
+     {
+      "id": "q9.1",
+      "score": 3,
+      "explanation": "Correctly identifies FIFO behavior, but describing a queue as \u201clike a linked list\u201d is imprecise and omits that it is a data structure for storing elements."
+     },
+     {
+      "id": "q9.2",
+      "score": 5,
+      "explanation": "Correctly gives both main queue operations: enqueue and dequeue."
+     },
+     {
+      "id": "q9.3",
+      "score": 3,
+      "explanation": "Describes a fixed-size array with tracked front and rear positions, but omits the key circular-array implementation and wraparound behavior."
+     },
+     {
+      "id": "q9.4",
+      "score": 5,
+      "explanation": "Correctly describes using a linked list, tracking both ends, enqueuing at one end, and dequeuing at the other; the reversed orientation is equivalent to the reference."
+     },
+     {
+      "id": "q9.6",
+      "score": 5,
+      "explanation": "Correctly identifies push as the stack operation corresponding to enqueue."
+     }
+    ],
+    "feedback": "You answered Q2, Q4, and Q6 fully. For Q1, define a queue as a data structure rather than a kind of linked list. For Q3, include the circular array and rear-pointer wraparound.",
+    "usedMetadata": [],
+    "total": 21
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q9.1",
+      "score": 5,
+      "explanation": "The response correctly identifies the defining first-in-first-out behavior of a queue; comparison to a linked list does not undermine this core answer."
+     },
+     {
+      "id": "q9.2",
+      "score": 5,
+      "explanation": "It names both required functions, enqueue and dequeue, which is sufficient for full credit."
+     },
+     {
+      "id": "q9.3",
+      "score": 4,
+      "explanation": "It gives a workable array-based approach with insertion and removal at opposite ends and tracking of both positions, including capacity. It earns high credit under the accepted front/rear management standard, but omits circular reuse or wraparound."
+     },
+     {
+      "id": "q9.4",
+      "score": 5,
+      "explanation": "It clearly specifies a linked list, tracking both ends, enqueueing at the front, and dequeueing at the back. This reversed orientation is explicitly accepted when stated coherently."
+     },
+     {
+      "id": "q9.6",
+      "score": 5,
+      "explanation": "Push is exactly the stack operation corresponding to enqueue."
+     }
+    ],
+    "feedback": "Strong responses overall. Q3 would be fully complete with circular-array wraparound or modulo-based index reuse; all other answers capture the required concepts.",
+    "usedMetadata": [
+     "norms-1",
+     "q9.2-ref-1",
+     "q9.3-ref-1",
+     "q9.4-ref-1"
+    ],
+    "total": 24
+   },
+   "gradedAt": "2026-12-02T20:42",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "9-20": {
+   "basic": {
+    "items": [
+     {
+      "id": "q9.1",
+      "score": 5,
+      "explanation": "Correctly defines a queue as first-in-first-out, with the first element added also being the first removed."
+     },
+     {
+      "id": "q9.2",
+      "score": 5,
+      "explanation": "Correctly identifies enqueue and dequeue and their roles in adding and removing elements."
+     },
+     {
+      "id": "q9.3",
+      "score": 5,
+      "explanation": "Correctly describes an array-based queue that tracks the front and back and allows positions to wrap around, capturing the circular-array implementation."
+     },
+     {
+      "id": "q9.4",
+      "score": 1,
+      "explanation": "Correctly mentions storing elements in linked-list nodes, but reverses the reference implementation: enqueue should occur at the tail and dequeue at the head, not enqueue at the head and dequeue at the tail."
+     },
+     {
+      "id": "q9.6",
+      "score": 5,
+      "explanation": "Correctly identifies push as the stack operation corresponding to enqueue."
+     }
+    ],
+    "feedback": "Strong answers overall. The main error is Q4, where the enqueue and dequeue ends of the linked list are reversed relative to the reference implementation.",
+    "usedMetadata": [],
+    "total": 21
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q9.1",
+      "score": 5,
+      "explanation": "Correctly defines a queue as a first-in-first-out data structure where the first element added is the first removed."
+     },
+     {
+      "id": "q9.2",
+      "score": 5,
+      "explanation": "Names both required functions, enqueue and dequeue, and correctly identifies them as adding and removing elements."
+     },
+     {
+      "id": "q9.3",
+      "score": 5,
+      "explanation": "Describes an array-based queue that tracks the front and back and allows wraparound, satisfying the accepted circular-array implementation."
+     },
+     {
+      "id": "q9.4",
+      "score": 5,
+      "explanation": "Coherently specifies the accepted reverse linked-list orientation: enqueue at the head and dequeue at the tail."
+     },
+     {
+      "id": "q9.6",
+      "score": 5,
+      "explanation": "Correctly identifies push as the stack operation corresponding to enqueue."
+     }
+    ],
+    "feedback": "All answers are correct and complete. The queue implementations are clearly described, including array wraparound and a valid linked-list orientation.",
+    "usedMetadata": [
+     "q9.2-ref-1",
+     "q9.3-ref-1",
+     "q9.4-ref-1"
+    ],
+    "total": 25
+   },
+   "gradedAt": "2026-12-02T20:42",
+   "mode": "replay",
+   "metadataUsed": true
+  },
+  "9-22": {
+   "basic": {
+    "items": [
+     {
+      "id": "q9.1",
+      "score": 5,
+      "explanation": "Correctly defines a queue as storing elements with first-in-first-out removal, matching the reference."
+     },
+     {
+      "id": "q9.2",
+      "score": 5,
+      "explanation": "Correctly identifies both main queue operations: dequeue and enqueue."
+     },
+     {
+      "id": "q9.3",
+      "score": 1,
+      "explanation": "Describes removal by shifting array elements, but omits the reference's circular-array approach, front and rear positions, and wraparound; enqueueing is also not explained."
+     },
+     {
+      "id": "q9.4",
+      "score": 2,
+      "explanation": "Correctly describes dequeuing from the head and updating the head reference, but omits keeping the rear at the tail and enqueueing at the end of the linked list."
+     },
+     {
+      "id": "q9.6",
+      "score": 5,
+      "explanation": "Correctly identifies push as the stack operation corresponding to enqueue."
+     }
+    ],
+    "feedback": "Q1, Q2, and Q6 are fully correct. Q3 needs the circular-array implementation with wraparound, and Q4 needs both the tail-based enqueue and head-based dequeue behavior.",
+    "usedMetadata": [],
+    "total": 18
+   },
+   "aligned": {
+    "items": [
+     {
+      "id": "q9.1",
+      "score": 5,
+      "explanation": "Correctly defines a queue as storing elements with first-in-first-out removal."
+     },
+     {
+      "id": "q9.2",
+      "score": 5,
+      "explanation": "Names both required functions, dequeue and enqueue, which is sufficient for full credit."
+     },
+     {
+      "id": "q9.3",
+      "score": 3,
+      "explanation": "Describes a workable array-based dequeue by removing an element and shifting the rest, but omits enqueue mechanics and front/rear management; the rubric awards partial credit for such shifting/FIFO mechanics."
+     },
+     {
+      "id": "q9.4",
+      "score": 4,
+      "explanation": "Gives a coherent linked-list dequeue operation by removing the head and updating it to the second element, but omits enqueue and rear/tail handling; a relevant incomplete list implementation earns substantial partial credit."
+     },
+     {
+      "id": "q9.6",
+      "score": 5,
+      "explanation": "Correctly identifies push as the stack operation corresponding to enqueue."
+     }
+    ],
+    "feedback": "Strong responses overall. Q1, Q2, and Q6 are fully correct. Q3 shows partial array-based queue mechanics, while Q4 explains dequeue clearly but needs the enqueue operation and tail/rear handling for a complete implementation.",
+    "usedMetadata": [
+     "norms-1",
+     "q9.2-ref-1",
+     "q9.3-1",
+     "q9.3-ref-1",
+     "q9.4-1",
+     "q9.4-ref-1"
+    ],
+    "total": 22
+   },
+   "gradedAt": "2026-12-02T20:42",
+   "mode": "replay",
+   "metadataUsed": true
+  }
+ }
+}

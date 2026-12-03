@@ -1,0 +1,165 @@
+{
+  "assignment": "saq-3",
+  "generatedFrom": {
+    "split": "backend/split.json",
+    "chunks": [
+      1
+    ],
+    "run": "/Users/dlcguo/Desktop/CMU/17-200/EPIC-group-8/data/runs/saq-3-train-baseline",
+    "grader": "basic",
+    "method": "calibrate.py generate",
+    "model": "fireworks:kimi-k3p1-pro",
+    "date": "2026-12-02T18:05",
+    "targets": [
+      "q3.2",
+      "q3.4",
+      "q3.3",
+      "q3.1",
+      "q3.5"
+    ]
+  },
+  "notes": [
+    {
+      "id": "norms-1",
+      "criterion": null,
+      "round": 1,
+      "note": "Course norms: the raters in this course scored generously. Across 25 past submissions the mean total was 30 out of 35, with a range of 21 to 35. The top score of 5 was given in 42% to 84% of ratings depending on the item. Most common score per item: Q1 5, Q2 5, Q3 5, Q4 5, Q5 5, Q6 5, Q7 5. When torn between two levels, the raters chose the higher one.",
+      "evidence": "Computed from the human score distribution of 25 submissions."
+    },
+    {
+      "id": "q3.2-1",
+      "criterion": "q3.2",
+      "round": 1,
+      "note": "Q2: Explicit “file scope,” or an accurate description of visibility from the declaration through the rest of the source file, normally earned 5. The raters were lenient toward imprecise breadth: “globally, anywhere in the program,” “the entire program,” and similar wording generally earned 4–5 rather than 0, and “throughout the execution of the program” also earned 4–5 despite describing lifetime rather than scope. Answers framed only in terms of class/object access received 1 from the more discriminating rater, while tying access to inclusion of a header received 3; however, the other rater gave every response 5, so those low scores were not shared conventions. Do not require the exact phrase “file scope” or zero an answer merely for saying “program” instead of “file.”",
+      "evidence": "One rater awarded 5 to all 25 responses; the other awarded eleven 5s, nine 4s, one 3, two 1s, and two 0s, with broad “anywhere/entire program” answers and the lifetime-only answer clustered at 4."
+    },
+    {
+      "id": "q3.4-1",
+      "criterion": "q3.4",
+      "round": 1,
+      "note": "Q4: The raters treated 3 as the effective floor for every attempted answer, even when the response was incorrect or discussed argument correspondence instead of an advantage. Answers limited to direct access to or modification of the caller’s original data earned 3 or 4, while reduced memory use or improved speed without an explicit no-copy explanation usually earned 4. Explicitly stating that pass-by-reference avoids copying large data, or passes an address instead, earned 5; additional inaccuracies were treated leniently and did not automatically cap the score.",
+      "evidence": "Across 50 human ratings, 18 were 3, 11 were 4, and 21 were 5; all 10 explicit no-copy/address-passing answers received 5/5, while seven modification-only answers with disagreement were each split 4/3."
+    },
+    {
+      "id": "q3.3-1",
+      "criterion": "q3.3",
+      "round": 1,
+      "note": "Q3: Full-credit answers stated that the compiler copies, inserts, substitutes, or expands the inline function’s code or body at the call site, rather than making an ordinary function call; exact reference wording was not required. Clear expansion answers earned 4–5, with explicit copying at each call site normally earning 5. Answers saying only that the compiler can ignore the inline qualifier, typically except for the smallest functions, were treated as relevant but incomplete and usually earned 2, though some raters gave 3–4; a vague statement that the function is not treated as a separate unit also earned 3–4. Blank or wholly nonresponsive answers earned 0.",
+      "evidence": "All 16 answers describing expansion, insertion, substitution, or copying received only human 4s and 5s, whereas the four available answers limited to ignoring the inline qualifier each received a 2 from one rater and a 3 or 4 from the other."
+    },
+    {
+      "id": "q3.1-1",
+      "criterion": "q3.1",
+      "round": 1,
+      "note": "Q1: Agreed 5s identified the function name and its parameters, but explicit mention of parameter types was not required; accurate additions such as parameter number/order or exclusion of the return type were not penalized. Raters were also lenient about imprecise wording and extra description, with such answers receiving 5/4 rather than an automatic low score. Answers mentioning only return/result types, thrown errors, or parameters without a function name had no stable partial-credit rule: they drew 1s from one rater but 3s or 5s from the other, so no fixed deduction for those omissions was established.",
+      "evidence": "Eighteen of 25 answers received 5 from both raters, including three that named the function and parameters without explicitly saying \"types\"; overall, 42 of 50 ratings were 5, with three 4s, one 3, and four 1s."
+    },
+    {
+      "id": "q3.5-1",
+      "criterion": "q3.5",
+      "round": 1,
+      "note": "Q5: The raters awarded 5 for identifying the function signature or the number, types, and order of parameters/arguments, and they did not require an explicit statement that the compiler selected the closest matching signature. They were often lenient with terse answers: a one-word answer identifying parameters drew 4–5, parameter types alone drew 2–4, and a vague appeal to conditions or inputs drew 2–4. Relevant candidate/viable-function terminology without a signature explanation earned 3, while a blank earned 0. They did not apply a consistent penalty for extra incorrect material: answers adding a same-return-type claim or conflating overloading with overriding split the raters 1 versus 5.",
+      "evidence": "Thirty-five of 50 human ratings were 5, and six of seven correct signature/parameter answers without a closest-match explanation received 5/5, with the seventh receiving 5/4."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "q3.2-a5",
+      "criterion": "q3.2",
+      "score": 5,
+      "writer": "3-24",
+      "draft": 1,
+      "span": [
+        66,
+        92
+      ],
+      "comment": "This wording earned full credit because it included file-wide visibility; the precise term “file scope” was not required."
+    },
+    {
+      "id": "q3.4-a3",
+      "criterion": "q3.4",
+      "score": 3,
+      "writer": "3-18",
+      "draft": 1,
+      "span": [
+        327,
+        414
+      ],
+      "comment": "This states a genuine capability of pass-by-reference but omits the no-copy efficiency advantage, so it received partial credit rather than zero."
+    },
+    {
+      "id": "q3.4-a3-1",
+      "criterion": "q3.4",
+      "score": 3,
+      "writer": "3-5",
+      "draft": 1,
+      "span": [
+        357,
+        425
+      ],
+      "comment": "Even this incorrect claim received the effective minimum score of 3, illustrating the raters’ lenient treatment of unsuccessful attempts."
+    },
+    {
+      "id": "q3.1-a5",
+      "criterion": "q3.1",
+      "score": 5,
+      "writer": "3-17",
+      "draft": 1,
+      "span": [
+        4,
+        39
+      ],
+      "comment": "Both raters treated the function name plus input parameters as complete; explicitly stating parameter types was unnecessary."
+    },
+    {
+      "id": "q3.5-a5",
+      "criterion": "q3.5",
+      "score": 5,
+      "writer": "3-8",
+      "draft": 1,
+      "span": [
+        360,
+        430
+      ],
+      "comment": "Identifying the argument characteristics used to distinguish overloads was sufficient for full credit; a separate closest-match explanation was not required."
+    }
+  ],
+  "referenceEdits": [
+    {
+      "id": "q3.2-ref-1",
+      "criterion": "q3.2",
+      "round": 1,
+      "text": "File scope: a global variable is declared outside all functions and is visible from its declaration to the end of the source file. The exact phrase “file scope” is not required; broad wording such as “globally, anywhere in the program,” “the entire program,” or “the whole code” earned high credit, typically 4–5, and should not be zeroed merely for overstating file scope as program scope. “Throughout the execution of the program” describes lifetime rather than scope but also earned 4–5; answers based only on class/object access or public visibility were not consistently credited.",
+      "original": "File scope."
+    },
+    {
+      "id": "q3.4-ref-1",
+      "criterion": "q3.4",
+      "round": 1,
+      "text": "Full credit: Passing by reference avoids copying a large argument—the function receives a reference or address instead—so it saves the time and memory that duplication would require. Partial credit: Saying only that the called function can access or modify the caller’s original data states a real capability but not the main efficiency advantage; general claims about using less memory or running faster also earn partial credit when they do not explain avoided copying.",
+      "original": "It avoids making copies of large data structures when calling functions."
+    },
+    {
+      "id": "q3.3-ref-1",
+      "criterion": "q3.3",
+      "round": 1,
+      "text": "A complete answer explains inline expansion: when the compiler inlines a call, it places a copy of the function’s code or body at the call site instead of making an ordinary function call; equivalent wording such as inserting, substituting, or expanding the code into the caller is acceptable. Mentioning reduced function-call overhead is optional. An answer that only says the compiler may ignore the inline qualifier, typically for all but the smallest functions, is relevant but incomplete and should receive partial credit rather than zero.",
+      "original": "It makes a copy of the function code in every place where a function call is made."
+    },
+    {
+      "id": "q3.1-ref-1",
+      "criterion": "q3.1",
+      "round": 1,
+      "text": "A complete answer identifies the function's name and its parameters, normally including the parameter types; their number and order may also be mentioned. Accept \"function name and input parameters\" for full credit even when parameter types are only implicit. Do not require a statement about the return type, and do not subtract for accurate additional detail.",
+      "original": "The name of the function and the types of the parameters."
+    },
+    {
+      "id": "q3.5-ref-1",
+      "criterion": "q3.5",
+      "round": 1,
+      "text": "The compiler differentiates overloaded functions by their function signatures, particularly the number, types, and order of their parameters or the arguments supplied in a call. Identifying the signature or these parameter/argument differences is sufficient for full credit; students do not need to add that the compiler chooses the closest matching signature.",
+      "original": "Based on the function signature. When an overloaded function is called, the compiler will find the function whose signature is closest to the given function call."
+    }
+  ],
+  "dropped": []
+}
