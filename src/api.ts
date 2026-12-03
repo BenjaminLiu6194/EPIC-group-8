@@ -96,8 +96,8 @@ export const api = {
   gradeOne: (aid: string, sid: string) => post<Comparison & { id: string }>(`/api/assignments/${aid}/grade`, { submissionId: sid }),
   gradeAll: (aid: string, replay: boolean) =>
     post<{ mode: string; results: Record<string, Comparison>; summary?: unknown }>(`/api/assignments/${aid}/grade`, { all: true, replay }),
-  compare: (aid: string, body: { submissionId?: string; response?: string }) =>
-    post<Comparison & { human: HumanScores | null }>(`/api/assignments/${aid}/compare`, body),
+  compare: (aid: string, body: { submissionId?: string; response?: string; replay?: boolean }) =>
+    post<Comparison & { human: HumanScores | null; replayed?: boolean }>(`/api/assignments/${aid}/compare`, body),
   calibrate: (aid: string, replay: boolean, files: string[]) =>
     post<{ steps: string[]; metadata: Metadata }>(`/api/assignments/${aid}/calibrate`, { replay, files }),
   calibrateLive: async (aid: string, file: File) => {

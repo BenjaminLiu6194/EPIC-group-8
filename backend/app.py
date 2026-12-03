@@ -591,10 +591,21 @@ def compare_route(aid):
     if 'submissionId' in body:
         if needs_data(a):
             return data_missing_response(a)
-        d = submission_detail(a, str(body['submissionId']), load_state(aid))
+        sid = str(body['submissionId'])
+        d = submission_detail(a, sid, load_state(aid))
         if not d:
             return jsonify(error='Unknown submission'), 404
         text, human = d['text'], d['human']
+        if body.get('replay'):
+            # Stored results for this student: the saved state first, then the committed pre-run file. No model call.
+            stored = d['result']
+            if not stored:
+                src = PRERUN_RESULTS / f'{aid}.json'
+                stored = json.loads(src.read_text())['results'].get(sid) if src.exists() else None
+            if not stored:
+                return jsonify(error='No pre-run result for this submission. Turn the demo switch off to grade it live.'), 404
+            return jsonify({'mode': 'Replayed from pre-run results', 'human': human, 'metadataUsed': True,
+                            'basic': stored['basic'], 'aligned': stored['aligned'], 'replayed': True})
     if not isinstance(text, str) or not text.strip() or len(text) > 20000:
         return jsonify(error='Enter a response of 1–20,000 characters.'), 400
     if not has_credentials():

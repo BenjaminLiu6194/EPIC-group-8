@@ -257,6 +257,19 @@ class MetadataTests(Base):
             self.assertEqual(resolved['droppedAnchors'], 0)
             self.assertTrue(all(len(a['excerpt']) > 20 for a in resolved['anchors']))
 
+    def test_compare_replay_uses_prerun_without_a_key(self):
+        res = {'basic': {'total': 20, 'items': [], 'feedback': 'b', 'usedMetadata': []}, 'aligned': {'total': 25, 'items': [], 'feedback': 'a', 'usedMetadata': ['n1']}}
+        (self.prerun / 'essay-1.json').write_text(json.dumps({'results': {'1': res}}))
+        with patch.object(appmod, 'PRERUN_RESULTS', self.prerun):
+            r = self.client.post('/api/assignments/essay-1/compare', json={'submissionId': '1', 'replay': True})
+            self.assertEqual(r.status_code, 200, r.json)
+            self.assertTrue(r.json['replayed'])
+            self.assertEqual(r.json['aligned']['total'], 25)
+            self.assertEqual(r.json['human']['totals']['mean'], fake_human(1)['totals']['mean'])
+            self.assertEqual(self.client.post('/api/assignments/essay-1/compare', json={'submissionId': '2', 'replay': True}).status_code, 404)
+        # pasted text ignores replay and needs a key
+        self.assertEqual(self.client.post('/api/assignments/essay-1/compare', json={'response': 'pasted', 'replay': True}).status_code, 503)
+
     def test_grade_replay_without_prerun_is_404(self):
         with patch.object(appmod, 'PRERUN_RESULTS', self.prerun):
             self.assertEqual(self.client.post('/api/assignments/essay-1/grade', json={'all': True, 'replay': True}).status_code, 404)

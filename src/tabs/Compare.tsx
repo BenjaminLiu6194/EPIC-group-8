@@ -1,7 +1,7 @@
 // The original comparison page, now a tab. Always live: it calls the model .
 import React, { useEffect, useState } from 'react';
 import { Assignment, Comparison, HumanScores, Note, RubricItem, api } from '../api';
-import { ErrorBox, GraderCard, HumanCard, QuestionList, useAsync } from '../ui';
+import { ErrorBox, GraderCard, HumanCard, QuestionList, useAsync, useDemo } from '../ui';
 
 export default function Compare({ a, sid }: { a: Assignment; sid?: string }) {
   return <EssayCompare a={a} initialSid={sid} />;
@@ -23,6 +23,7 @@ function Results({ result, rubric, notes, human, busy, error }: { result: Compar
 
 function EssayCompare({ a, initialSid }: { a: Assignment; initialSid?: string }) {
   const rubric = a.rubric || [];
+  const { replay } = useDemo();
   const { data: rows, error: rowsError } = useAsync(() => api.submissions(a.id), [a.id]);
   const { data: md } = useAsync(() => api.metadata(a.id), [a.id, a.hasMetadata]);
   const [sid, setSid] = useState(initialSid || '');
@@ -41,7 +42,7 @@ function EssayCompare({ a, initialSid }: { a: Assignment; initialSid?: string })
   async function run() {
     setBusy(true); setError(''); setResult(null);
     try {
-      const r = await api.compare(a.id, edited || !sid ? { response: text } : { submissionId: sid });
+      const r = await api.compare(a.id, edited || !sid ? { response: text } : { submissionId: sid, replay });
       setResult(r);
       if (edited) setHuman(null); else if (r.human) setHuman(r.human);
     } catch (e) {
@@ -53,7 +54,7 @@ function EssayCompare({ a, initialSid }: { a: Assignment; initialSid?: string })
   return (
     <>
       <h1>Compare graders</h1>
-      <p className="small">Both graders read the same {a.unit || 'submission'}. {a.hasMetadata ? 'The aligned grader also receives the saved calibration metadata.' : 'No calibration metadata is saved yet, so the two graders should behave alike until you calibrate.'}</p>
+      <p className="small">Both graders read the same {a.unit || 'submission'}. {a.hasMetadata ? 'The aligned grader also receives the saved calibration metadata.' : 'No calibration metadata is saved yet, so the two graders should behave alike until you calibrate.'} {replay ? 'Demo switch is on: a chosen student shows the stored pre-run results instantly; edited or pasted text is always graded live.' : 'Demo switch is off: every comparison calls the model.'}</p>
       <div className="workspace stacked">
         <section className="picker">
           <label htmlFor="student">Choose a submission</label>
@@ -69,7 +70,7 @@ function EssayCompare({ a, initialSid }: { a: Assignment; initialSid?: string })
           </div>
           <textarea id="essay" value={text} maxLength={20000} onChange={e => { setText(e.target.value); setResult(null); }} placeholder={`Paste a ${a.unit || 'submission'}…`} />
           {edited && sid && <p className="small">Edited: human scores no longer apply and are hidden.</p>}
-          <button className="primary narrow" disabled={busy || !text.trim()} onClick={run}>{busy ? 'Comparing graders…' : 'Compare graders'}</button>
+          <button className="primary narrow" disabled={busy || !text.trim()} onClick={run}>{busy ? 'Comparing graders…' : replay && sid && !edited ? 'Show pre-run comparison' : 'Compare graders'}</button>
         </section>
         <hr className="divider" />
         <Results result={result} rubric={rubric} notes={md?.notes || []} human={!edited && result ? human : null} busy={busy} error={error} />
