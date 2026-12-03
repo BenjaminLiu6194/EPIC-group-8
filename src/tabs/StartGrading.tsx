@@ -8,6 +8,7 @@ const FAKE_SECONDS = 10;
 export default function StartGrading({ a, aid, reload }: { a: Assignment; aid: string; reload: () => void }) {
   const { replay } = useDemo();
   const { data: rows, error, loading, reload: reloadRows } = useAsync(() => api.submissions(aid), [aid]);
+  const { data: saved, reload: reloadSaved } = useAsync(() => api.results(aid), [aid, a.gradedCount]);
   const [phase, setPhase] = useState<'idle' | 'running' | 'done'>('idle');
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
   const [remaining, setRemaining] = useState(FAKE_SECONDS);
@@ -31,11 +32,11 @@ export default function StartGrading({ a, aid, reload }: { a: Assignment; aid: s
         rows.forEach((row, i) => timers.current.push(window.setTimeout(() => setRevealed(s => new Set(s).add(row.id)), step * (i + 1))));
         const countdown = window.setInterval(() => setRemaining(x => Math.max(0, x - 1)), 1000);
         timers.current.push(countdown);
-        timers.current.push(window.setTimeout(() => { clearInterval(countdown); clearInterval(tick); setResults(r.results); setPhase('done'); reload(); reloadRows(); }, FAKE_SECONDS * 1000 + 200));
+        timers.current.push(window.setTimeout(() => { clearInterval(countdown); clearInterval(tick); setResults(r.results); setPhase('done'); reload(); reloadRows(); reloadSaved(); }, FAKE_SECONDS * 1000 + 200));
       } else {
         clearInterval(tick);
         setRevealed(new Set(Object.keys(r.results)));
-        setResults(r.results); setPhase('done'); reload(); reloadRows();
+        setResults(r.results); setPhase('done'); reload(); reloadRows(); reloadSaved();
       }
     } catch (e) {
       clearInterval(tick);
@@ -63,7 +64,7 @@ export default function StartGrading({ a, aid, reload }: { a: Assignment; aid: s
             </button>
             <span className="small">{rows.length} submissions · {graded} already graded</span>
             {(graded > 0 || a.hasMetadata) && phase !== 'running' && (
-              <button className="link" onClick={async () => { await api.reset(aid); reload(); reloadRows(); setPhase('idle'); setResults(null); }}>Reset demo state</button>
+              <button className="link" onClick={async () => { await api.reset(aid); reload(); reloadRows(); reloadSaved(); setPhase('idle'); setResults(null); }}>Reset demo state</button>
             )}
           </div>
           {phase === 'running' && (
@@ -87,7 +88,7 @@ export default function StartGrading({ a, aid, reload }: { a: Assignment; aid: s
               );
             })}
           </ul>
-          {phase === 'done' && results && <Summary rows={rows} results={results} max={maxTotal(a.rubric || [])} />}
+          {phase !== 'running' && (results || (saved && Object.keys(saved).length > 0)) && <Summary rows={rows} results={results || saved!} max={maxTotal(a.rubric || [])} />}
         </>
       )}
     </>
